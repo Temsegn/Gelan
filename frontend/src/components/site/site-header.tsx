@@ -147,6 +147,13 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
             <Phone aria-hidden className="size-3.5" strokeWidth={1.5} />
             <span className="tabular">{t.phone}</span>
           </a>
+          {nav
+            .filter((i) => i.secondary)
+            .map((i) => (
+              <Link key={i.id} href={i.href} className="hover:text-white">
+                {i.label}
+              </Link>
+            ))}
           <Link href="/contact" className="hover:text-white">{t.contact}</Link>
           <Link href="/helpdesk" className="hover:text-white">{t.helpdesk}</Link>
           <Link href="/portal/employee" className="hover:text-white">{t.employeePortal}</Link>
