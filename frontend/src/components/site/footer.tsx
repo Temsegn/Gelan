@@ -5,7 +5,7 @@ import { loc } from "@/lib/utils";
 import { contact, portals } from "@/mocks/data/park";
 import { Logo } from "./logo";
 
-/** Institutional footer: closing invitation, navigation, languages, legal. */
+/** Institutional footer: closing invitation, navigation, languages, legal, and a full-width wordmark. */
 export async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("footer");
@@ -105,7 +105,12 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="mt-10 border-t border-white/10">
+      {/* Wordmark */}
+      <div aria-hidden className="container-gg select-none pt-4">
+        <p className="display-xl whitespace-nowrap text-[clamp(64px,15.5vw,236px)] leading-[0.8] text-white/[0.06]">Gelan Gura</p>
+      </div>
+
+      <div className="border-t border-white/10">
         <div className="container-gg flex flex-col gap-4 py-6 text-[13px] md:flex-row md:items-center md:justify-between">
           <p>{t("rights", { year: new Date().getFullYear() })}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
