@@ -308,6 +308,12 @@ function DemoBar({ user }: { user: DemoUser }) {
           ))}
         </select>
       </label>
+      {user.previewBy && (
+        <span className="flex items-center gap-3 text-white">
+          <span>Administrator preview by {user.previewBy}</span>
+          <Link href="/admin" className="underline underline-offset-2 hover:text-accent">Back to back office →</Link>
+        </span>
+      )}
       <button
         type="button"
         onClick={() => {
