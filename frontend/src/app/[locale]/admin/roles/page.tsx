@@ -82,7 +82,7 @@ export default function Page() {
                     role="option"
                     aria-selected={role === r}
                     onClick={() => setRole(r)}
-                    className={cn("flex w-full items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-left text-[13.5px]", role === r ? "bg-primary-tint font-medium text-primary" : "hover:bg-paper")}
+                    className={cn("flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left text-[13.5px]", role === r ? "bg-primary-tint font-medium text-primary" : "hover:bg-paper")}
                   >
                     <span className="truncate">{roleLabels[r]}</span>
                     <span className="num text-[12px] text-muted">{n}</span>
@@ -161,7 +161,7 @@ export default function Page() {
                                 disabled={!editable || locked}
                                 onClick={() => toggle(m, a.id)}
                                 className={cn(
-                                  "mx-auto grid size-[22px] place-items-center rounded-[4px] border transition-colors",
+                                  "mx-auto grid size-[22px] place-items-center rounded-md border transition-colors",
                                   checked ? "border-primary bg-primary text-white" : "border-rule-strong bg-white hover:border-primary/60",
                                   (!editable || locked) && "cursor-not-allowed opacity-70",
                                 )}

@@ -30,7 +30,7 @@ export default function EmployeeOverview() {
 
   return (
     <div>
-      <section className="rounded-[8px] bg-primary px-6 py-7 text-white md:px-8">
+      <section className="rounded-xl bg-primary px-6 py-7 text-white md:px-8">
         <p className="text-[13px] text-white/70">{new Date(TODAY).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
         <h1 className="mt-1 text-[26px] font-semibold tracking-[-0.02em] !text-white">
           {greet}, {user.name.split(" ")[0]}
@@ -40,7 +40,7 @@ export default function EmployeeOverview() {
         </p>
         <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-4">
           {actions.map((a) => (
-            <Link key={a.href} href={a.href} className="group flex items-center gap-2.5 rounded-[6px] bg-white/10 px-3.5 py-3 text-[13.5px] font-medium transition-colors hover:bg-white/20">
+            <Link key={a.href} href={a.href} className="group flex items-center gap-2.5 rounded-xl bg-white/10 px-3.5 py-3 text-[13.5px] font-medium transition-colors hover:bg-white/20">
               <a.icon className="size-4 shrink-0" strokeWidth={1.75} />
               <span className="flex-1">{a.label}</span>
               <ArrowRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -60,7 +60,7 @@ export default function EmployeeOverview() {
             </div>
             <ul className="space-y-3">
               {internalAnnouncements.slice(0, 3).map((a) => (
-                <li key={a.id} className="rounded-[6px] border border-rule bg-white px-5 py-4">
+                <li key={a.id} className="rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] px-5 py-4">
                   <p className="flex items-center gap-2 text-[12px] text-muted">
                     {a.pinned && (
                       <span className="inline-flex items-center gap-1 font-medium text-primary">
@@ -78,7 +78,7 @@ export default function EmployeeOverview() {
 
           <section>
             <h2 className="mb-3 text-[16px] font-semibold">HR documents</h2>
-            <ul className="divide-y divide-rule rounded-[6px] border border-rule bg-white">
+            <ul className="divide-y divide-rule rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]">
               {internalDocuments.slice(0, 4).map((d) => (
                 <li key={d.id} className="flex items-center gap-3 px-5 py-2.5 text-[13.5px]">
                   <FileText className="size-4 text-subtle" strokeWidth={1.75} />
@@ -93,7 +93,7 @@ export default function EmployeeOverview() {
         </div>
 
         <aside className="space-y-6">
-          <section className="rounded-[6px] border border-rule bg-white p-5">
+          <section className="rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] p-5">
             <h2 className="text-[14px] font-semibold">My leave balance</h2>
             <ul className="mt-4 space-y-4">
               {balances.map((b) => (
@@ -112,7 +112,7 @@ export default function EmployeeOverview() {
             </ul>
           </section>
 
-          <section className="rounded-[6px] border border-rule bg-white">
+          <section className="rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]">
             <h2 className="border-b border-rule px-5 py-3 text-[14px] font-semibold">My leave requests</h2>
             {myLeave.length ? (
               <ul className="divide-y divide-rule">
@@ -133,7 +133,7 @@ export default function EmployeeOverview() {
             )}
           </section>
 
-          <section className="rounded-[6px] border border-rule bg-white">
+          <section className="rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]">
             <h2 className="border-b border-rule px-5 py-3 text-[14px] font-semibold">Administrative notices</h2>
             <ul className="divide-y divide-rule">
               {adminNotices.map((n) => (

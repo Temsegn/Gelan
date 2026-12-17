@@ -51,10 +51,10 @@ export default function Page() {
         {sel && (
           <div className="space-y-6">
             <div className="flex flex-wrap gap-2 text-[13px]">
-              <a href={`mailto:${sel.email}`} className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-rule-strong px-2.5 hover:bg-paper">
+              <a href={`mailto:${sel.email}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-rule-strong px-2.5 hover:bg-paper">
                 <Mail className="size-3.5" /> {sel.email}
               </a>
-              <a href={`tel:${sel.phone.replace(/\s/g, "")}`} className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-rule-strong px-2.5 hover:bg-paper">
+              <a href={`tel:${sel.phone.replace(/\s/g, "")}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-rule-strong px-2.5 hover:bg-paper">
                 <Phone className="size-3.5" /> {sel.phone}
               </a>
             </div>
@@ -69,7 +69,7 @@ export default function Page() {
             <section>
               <h3 className="text-[13.5px] font-semibold">Leave history</h3>
               {leaveFor(sel.id).length ? (
-                <ul className="mt-2 divide-y divide-rule rounded-[5px] border border-rule">
+                <ul className="mt-2 divide-y divide-rule rounded-lg border border-rule">
                   {leaveFor(sel.id).map((c) => (
                     <li key={c.ref} className="flex items-center justify-between gap-3 px-3 py-2 text-[13px]">
                       <span>

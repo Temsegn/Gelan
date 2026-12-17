@@ -1,6 +1,8 @@
 "use client";
 
-import { AlertOctagon, AlertTriangle, ArrowRight, ArrowUpRight, CheckCircle2, CircleDot, Inbox, Info, Printer, Download } from "lucide-react";
+import { AlertOctagon, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown, CircleDot, Download, Inbox, Info, Printer, TrendingDown, TrendingUp } from "lucide-react";
+import { Segmented } from "@/components/app/kit";
+import { TODAY } from "@/mocks/data/portal";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "@/i18n/navigation";
 import { SlaTag } from "@/components/portal/cases";
@@ -22,69 +24,49 @@ export const STATE = {
 
 /* ───────────── header ───────────── */
 
-export function DashHeader({
-  title,
-  subtitle,
-  period,
-  onPeriod,
-  dept,
-  onDept,
-  deptLocked,
-  onExport,
-  canExport,
-}: {
-  title: string;
-  subtitle: React.ReactNode;
-  period: PeriodId;
-  onPeriod: (p: PeriodId) => void;
-  dept?: string;
-  onDept?: (d: string) => void;
-  deptLocked?: string | null;
-  onExport?: () => void;
-  canExport?: boolean;
+const SHORT: Record<PeriodId, string> = { "7": "7D", "30": "30D", "90": "90D", "365": "12M" };
+
+export function DashHeader({ title, subtitle, period, onPeriod, dept, onDept, deptLocked, onExport, canExport, greeting }: {
+  title: string; subtitle: React.ReactNode; period: PeriodId; onPeriod: (p: PeriodId) => void; dept?: string; onDept?: (d: string) => void;
+  deptLocked?: string | null; onExport?: () => void; canExport?: boolean; greeting?: string;
 }) {
-  const sel = "h-8 rounded-[4px] border border-rule-strong bg-white pl-2.5 pr-7 text-[13px] outline-none focus:border-primary";
+  const now = new Date(TODAY);
+  const hour = new Date().getHours();
+  const part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   return (
-    <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+    <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
       <div className="min-w-0">
-        <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.018em] md:text-[24px]">{title}</h1>
-        <p className="mt-1 text-[13.5px] text-muted">{subtitle}</p>
+        <p className="text-[13px] font-medium text-muted">{now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+        <h1 className="mt-1 text-[24px] font-semibold leading-tight tracking-[-0.022em] md:text-[28px]">{greeting ? `${part}, ${greeting}` : title}</h1>
+        <p className="mt-1 text-[13.5px] text-muted">{greeting ? <>{title} · {subtitle}</> : subtitle}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <label className="flex items-center gap-1.5">
-          <span className="sr-only">Reporting period</span>
-          <select value={period} onChange={(e) => onPeriod(e.target.value as PeriodId)} className={sel}>
-            {PERIODS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <Segmented label="Reporting period" value={period} onChange={onPeriod} options={PERIODS.map((p) => ({ id: p.id, label: <span title={p.label}>{SHORT[p.id]}</span> }))} />
         {onDept && (
-          <label>
+          <label className="relative">
             <span className="sr-only">Department</span>
-            <select value={deptLocked ?? dept} disabled={!!deptLocked} onChange={(e) => onDept(e.target.value)} className={cn(sel, deptLocked && "bg-paper text-muted")} title={deptLocked ? "Your role is limited to this department" : undefined}>
+            <select value={deptLocked ?? dept} disabled={!!deptLocked} onChange={(e) => onDept(e.target.value)} className={cn("h-9 appearance-none rounded-lg border border-rule bg-white pl-3 pr-8 text-[13px] font-medium shadow-[var(--shadow-card)] outline-none focus:border-primary", deptLocked && "text-muted")} title={deptLocked ? "Your role is limited to this department" : undefined}>
               {(deptLocked ? [deptLocked] : DEPARTMENTS).map((d) => (
                 <option key={d}>{d}</option>
               ))}
             </select>
+            <ChevronDown aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-subtle" />
           </label>
         )}
         {onExport && canExport && (
-          <Btn size="sm" variant="outline" onClick={onExport}>
-            <Download className="size-3.5" /> Export CSV
+          <Btn size="sm" variant="outline" onClick={onExport} className="h-9 rounded-lg bg-white shadow-[var(--shadow-card)]">
+            <Download className="size-3.5" /> Export
           </Btn>
         )}
-        <Btn size="sm" variant="outline" onClick={() => window.print()}>
-          <Printer className="size-3.5" /> Print / PDF
+        <Btn size="sm" variant="outline" onClick={() => window.print()} className="h-9 rounded-lg bg-white shadow-[var(--shadow-card)]" aria-label="Print or save as PDF">
+          <Printer className="size-3.5" />
         </Btn>
       </div>
     </div>
   );
 }
 
-/* ───────────── KPI band — one ruled strip, cells differ by what they carry ───────────── */
+/* ───────────── KPI cards ───────────── */
 
 export interface Metric {
   label: string;
@@ -95,12 +77,14 @@ export interface Metric {
   /** Only when a previous period actually has data. */
   delta?: { now: number; prev: number };
   visual?: React.ReactNode;
+  /** Counts per bucket over the period, drawn as a sparkline. */
+  spark?: number[];
   tone?: "warn" | "bad";
 }
 
 export function KpiBand({ items, lead }: { items: Metric[]; lead?: boolean }) {
   return (
-    <div className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-rule bg-rule md:grid-cols-3", items.length >= 6 ? "2xl:grid-cols-6" : items.length === 5 ? "xl:grid-cols-5" : "xl:grid-cols-4")}>
+    <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4", items.length >= 6 ? "lg:grid-cols-3" : items.length === 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4")}>
       {items.map((m, i) => (
         <MetricCell key={m.label} m={m} emphasis={lead && i === 0} />
       ))}
@@ -108,33 +92,64 @@ export function KpiBand({ items, lead }: { items: Metric[]; lead?: boolean }) {
   );
 }
 
+export function Sparkline({ data, color = "#176b52", label }: { data: number[]; color?: string; label: string }) {
+  const w = 120;
+  const h = 32;
+  const max = Math.max(1, ...data);
+  const step = data.length > 1 ? w / (data.length - 1) : w;
+  const pts = data.map((v, i) => [i * step, h - 3 - (v / max) * (h - 6)] as const);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const id = `sp-${label.replace(/[^a-z]/gi, "")}`;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-9 w-full" preserveAspectRatio="none" role="img" aria-label={`${label}: ${data.join(", ")}`}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity={0.22} />
+          <stop offset="100%" stopColor={color} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <path d={`${line} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} />
+      <path d={line} fill="none" stroke={color} strokeWidth={1.75} vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function MetricCell({ m, emphasis }: { m: Metric; emphasis?: boolean }) {
   const Icon = m.icon;
   const d = m.delta && m.delta.prev > 0 ? m.delta.now - m.delta.prev : null;
+  const pct = d !== null ? Math.round((d / m.delta!.prev) * 100) : null;
   const body = (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <p className="flex min-w-0 items-center gap-1.5 text-[12.5px] font-medium text-muted">
-          {Icon && <Icon className="size-3.5 shrink-0 text-subtle" strokeWidth={1.75} />}
-          <span className="truncate">{m.label}</span>
-        </p>
-        {m.href && <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-subtle opacity-0 transition-opacity group-hover:opacity-100" />}
-      </div>
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className={cn("num font-semibold leading-none tracking-[-0.025em]", emphasis ? "text-[32px]" : "text-[28px]", m.tone === "bad" && "text-danger", m.tone === "warn" && "text-warning")}>{m.value}</span>
-        {d !== null && (
-          <span className={cn("num text-[12px] font-medium", d > 0 ? "text-success" : d < 0 ? "text-danger" : "text-muted")} title={`Previous period: ${m.delta!.prev}`}>
-            {d > 0 ? "▲" : d < 0 ? "▼" : "●"} {Math.abs(d)} vs prev.
+      <div className="flex items-start justify-between gap-3">
+        <p className="min-w-0 text-[13px] font-medium leading-snug text-muted">{m.label}</p>
+        {Icon && (
+          <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", m.tone === "bad" ? "bg-danger/10 text-danger" : m.tone === "warn" ? "bg-[#d39b2a]/15 text-warning" : "bg-primary-tint text-primary")}>
+            <Icon className="size-[18px]" strokeWidth={1.9} />
           </span>
         )}
       </div>
-      {m.visual && <div className="mt-2.5">{m.visual}</div>}
-      {m.context && <p className="mt-2 text-[12.5px] leading-snug text-muted">{m.context}</p>}
+      <div className="mt-1 flex flex-wrap items-center gap-2">
+        <span className={cn("num font-semibold leading-none tracking-[-0.03em]", emphasis ? "text-[34px]" : "text-[30px]", m.tone === "bad" && "text-danger", m.tone === "warn" && "text-warning")}>{m.value}</span>
+        {pct !== null && (
+          <span className={cn("num inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11.5px] font-semibold", d! > 0 ? "bg-success/10 text-success" : d! < 0 ? "bg-danger/10 text-danger" : "bg-paper text-muted")} title={`Previous period: ${m.delta!.prev}`}>
+            {d! > 0 ? <TrendingUp className="size-3" /> : d! < 0 ? <TrendingDown className="size-3" /> : null}
+            {d! > 0 ? "+" : ""}
+            {pct}%
+          </span>
+        )}
+      </div>
+      {m.spark && m.spark.length > 1 && (
+        <div className="mt-3">
+          <Sparkline data={m.spark} label={m.label} />
+        </div>
+      )}
+      {m.visual && <div className="mt-3.5">{m.visual}</div>}
+      {m.context && <p className="mt-auto pt-2.5 text-[12.5px] leading-snug text-muted">{m.context}</p>}
     </>
   );
-  const cls = "group relative block min-w-0 bg-white px-4 py-3.5 md:px-5 md:py-4";
+  const cls = "group relative flex min-w-0 flex-col rounded-xl border border-rule bg-white p-4 shadow-[var(--shadow-card)] md:p-5";
   return m.href ? (
-    <Link href={m.href} className={cn(cls, "transition-colors hover:bg-[#fbfcfb]")}>
+    <Link href={m.href} className={cn(cls, "transition-[box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-[var(--shadow-card-hover)]")}>
       {body}
     </Link>
   ) : (
@@ -146,11 +161,11 @@ function MetricCell({ m, emphasis }: { m: Metric; emphasis?: boolean }) {
 export function MiniBar({ parts, label }: { parts: { value: number; color: string; label: string }[]; label: string }) {
   const total = parts.reduce((s, p) => s + p.value, 0) || 1;
   return (
-    <div className="flex h-1.5 w-full gap-[2px] overflow-hidden rounded-full" role="img" aria-label={label}>
+    <div className="flex h-2 w-full gap-[3px] overflow-hidden rounded-full" role="img" aria-label={label}>
       {parts
         .filter((p) => p.value > 0)
         .map((p) => (
-          <span key={p.label} title={`${p.label}: ${p.value}`} style={{ width: `${(p.value / total) * 100}%`, background: p.color }} />
+          <span key={p.label} title={`${p.label}: ${p.value}`} className="rounded-full" style={{ width: `${(p.value / total) * 100}%`, background: p.color }} />
         ))}
     </div>
   );
@@ -165,33 +180,52 @@ export interface Attention {
   action?: string;
 }
 
-export function AttentionList({ items, title = "Needs attention" }: { items: Attention[]; title?: string }) {
-  if (items.length === 0)
-    return (
-      <div className="flex items-center gap-2 rounded-[6px] border border-rule bg-white px-4 py-2.5 text-[13px] text-muted">
-        <CheckCircle2 className="size-4 text-success" /> Nothing needs attention right now.
-      </div>
-    );
+export function AttentionList({ items, title = "Needs attention", className }: { items: Attention[]; title?: string; className?: string }) {
   return (
-    <section aria-label={title} className="overflow-hidden rounded-[6px] border border-rule bg-white">
-      <ul className="divide-y divide-rule">
-        {items.map((it, i) => {
-          const Icon = it.tone === "bad" ? AlertOctagon : it.tone === "warn" ? AlertTriangle : Info;
-          return (
-            <li key={i} className="relative flex items-center gap-3 px-4 py-2.5 text-[13.5px]">
-              <span aria-hidden className={cn("absolute inset-y-0 left-0 w-[3px]", it.tone === "bad" ? "bg-danger" : it.tone === "warn" ? "bg-[#d39b2a]" : "bg-info")} />
-              <Icon className={cn("size-4 shrink-0", it.tone === "bad" ? "text-danger" : it.tone === "warn" ? "text-warning" : "text-info")} strokeWidth={1.75} />
-              <span className="sr-only">{it.tone === "bad" ? "Critical:" : it.tone === "warn" ? "Warning:" : "Info:"}</span>
-              <span className="min-w-0 flex-1">{it.text}</span>
-              {it.href && (
-                <Link href={it.href} className="shrink-0 text-[12.5px] font-medium text-primary hover:underline">
-                  {it.action ?? "Review"} →
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+    <section aria-label={title} className={cn("flex min-w-0 flex-col rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]", className)}>
+      <header className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
+        <h2 className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em]">
+          {title}
+          {items.length > 0 && <span className="num rounded-full bg-danger/10 px-2 py-px text-[11.5px] font-semibold text-danger">{items.length}</span>}
+        </h2>
+      </header>
+      {items.length === 0 ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-10 text-center text-[13px] text-muted">
+          <span className="grid size-10 place-items-center rounded-full bg-success/10">
+            <CheckCircle2 className="size-5 text-success" />
+          </span>
+          Nothing needs attention right now.
+        </div>
+      ) : (
+        <ul className="scroll-thin flex-1 space-y-0.5 overflow-y-auto px-2.5 pb-3">
+          {items.map((it, i) => {
+            const Icon = it.tone === "bad" ? AlertOctagon : it.tone === "warn" ? AlertTriangle : Info;
+            const inner = (
+              <>
+                <span className={cn("mt-px grid size-7 shrink-0 place-items-center rounded-lg", it.tone === "bad" ? "bg-danger/10 text-danger" : it.tone === "warn" ? "bg-[#d39b2a]/15 text-warning" : "bg-info/10 text-info")}>
+                  <Icon className="size-3.5" strokeWidth={2} />
+                </span>
+                <span className="sr-only">{it.tone === "bad" ? "Critical:" : it.tone === "warn" ? "Warning:" : "Info:"}</span>
+                <span className="min-w-0 flex-1 text-[13px] leading-snug">
+                  {it.text}
+                  {it.href && <span className="mt-0.5 block text-[12px] font-medium text-primary">{it.action ?? "Review"} →</span>}
+                </span>
+              </>
+            );
+            return (
+              <li key={i}>
+                {it.href ? (
+                  <Link href={it.href} className="flex items-start gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-paper">
+                    {inner}
+                  </Link>
+                ) : (
+                  <div className="flex items-start gap-3 px-2.5 py-2">{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }
@@ -219,12 +253,12 @@ export function OccupancyUnits({ occ }: { occ: { operational: number; occupied: 
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]">
           {legend.map((l) => (
             <li key={l.k} className="flex items-center gap-1.5">
-              <span aria-hidden className={cn("size-2.5 rounded-[2px]", l.sw)} />
+              <span aria-hidden className={cn("size-2.5 rounded-full", l.sw)} />
               {l.k} <span className="num font-medium">{l.v}</span>
             </li>
           ))}
           <li className="flex items-center gap-1.5 text-muted">
-            <span aria-hidden className="size-2.5 rounded-[2px] border border-[#b9c1bc] bg-[repeating-linear-gradient(45deg,#b9c1bc_0_1px,transparent_1px_3px)]" />
+            <span aria-hidden className="size-2.5 rounded-full border border-[#b9c1bc] bg-[repeating-linear-gradient(45deg,#b9c1bc_0_1px,transparent_1px_3px)]" />
             Under construction <span className="num font-medium">{occ.construction}</span>
           </li>
         </ul>
@@ -250,7 +284,7 @@ export function OccupancyUnits({ occ }: { occ: { operational: number; occupied: 
                     y={1}
                     width={23}
                     height={22}
-                    rx={3}
+                    rx={5}
                     fill={shedFill(s.status, z.zone)}
                     stroke={s.status === "available" ? "#176b52" : s.status === "under-construction" ? "#b9c1bc" : "none"}
                     strokeWidth={1}
@@ -285,7 +319,7 @@ export function Breakdown({ data, unit = "tenants" }: { data: { name: string; va
   const reduce = useReducedMotion();
   return (
     <div>
-      <div className="flex h-3 w-full gap-[2px] overflow-hidden rounded-[3px]" role="img" aria-label={data.map((d) => `${d.name} ${d.value}`).join(", ")}>
+      <div className="flex h-3 w-full gap-[2px] overflow-hidden rounded" role="img" aria-label={data.map((d) => `${d.name} ${d.value}`).join(", ")}>
         {data.map((d, i) => (
           <motion.span key={d.name} initial={reduce ? false : { width: 0 }} animate={{ width: `${(d.value / total) * 100}%` }} transition={{ duration: 0.5, delay: i * 0.05 }} style={{ background: SERIES_ORDER[i] }} title={`${d.name}: ${d.value}`} />
         ))}
@@ -303,7 +337,7 @@ export function Breakdown({ data, unit = "tenants" }: { data: { name: string; va
             <tr key={d.name} className="border-b border-rule last:border-0">
               <td className="py-2">
                 <span className="flex items-center gap-2">
-                  <span aria-hidden className="size-2.5 shrink-0 rounded-[2px]" style={{ background: SERIES_ORDER[i] }} />
+                  <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: SERIES_ORDER[i] }} />
                   {d.name}
                 </span>
               </td>
@@ -330,16 +364,16 @@ export function Pipeline({ stages, total }: { stages: { id: string; name: string
   const reduce = useReducedMotion();
   return (
     <div>
-      <div className="flex h-3 w-full gap-[2px] overflow-hidden rounded-[3px] bg-paper" role="img" aria-label={stages.map((s) => `${s.name} ${s.value}`).join(", ")}>
+      <div className="flex h-2.5 w-full gap-[3px] overflow-hidden rounded-full bg-paper" role="img" aria-label={stages.map((s) => `${s.name} ${s.value}`).join(", ")}>
         {stages
           .filter((s) => s.value > 0)
           .map((s, i) => (
-            <motion.span key={s.id} initial={reduce ? false : { width: 0 }} animate={{ width: `${(s.value / (total || 1)) * 100}%` }} transition={{ duration: 0.45, delay: i * 0.05 }} style={{ background: STATE[stateOf(s.id)] }} title={`${s.name}: ${s.value}`} />
+            <motion.span key={s.id} initial={reduce ? false : { width: 0 }} animate={{ width: `${(s.value / (total || 1)) * 100}%` }} transition={{ duration: 0.45, delay: i * 0.05 }} className="rounded-full" style={{ background: STATE[stateOf(s.id)] }} title={`${s.name}: ${s.value}`} />
           ))}
       </div>
-      <ol className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-rule bg-rule sm:grid-cols-3 lg:grid-cols-5">
+      <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {stages.map((s) => (
-          <li key={s.id} className="bg-white px-3 py-2.5">
+          <li key={s.id} className="rounded-lg bg-paper px-3 py-2.5">
             <p className="flex items-center gap-1.5 text-[12px] text-muted">
               <span aria-hidden className="size-2 rounded-full" style={{ background: STATE[stateOf(s.id)] }} />
               {s.name}
@@ -401,7 +435,7 @@ export function InfraTable({ items, compact }: { items: { system: string; status
 
 export function Figures({ items }: { items: { label: string; value: number | string; href?: string; tone?: "warn" }[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-rule bg-rule">
+    <dl className="grid grid-cols-2 gap-2.5">
       {items.map((it) => {
         const inner = (
           <>
@@ -410,11 +444,11 @@ export function Figures({ items }: { items: { label: string; value: number | str
           </>
         );
         return it.href ? (
-          <Link key={it.label} href={it.href} className="block bg-white px-4 py-3 hover:bg-[#fbfcfb]">
+          <Link key={it.label} href={it.href} className="block rounded-lg bg-paper px-4 py-3 transition-colors hover:bg-primary-tint">
             {inner}
           </Link>
         ) : (
-          <div key={it.label} className="bg-white px-4 py-3">
+          <div key={it.label} className="rounded-lg bg-paper px-4 py-3">
             {inner}
           </div>
         );
@@ -512,7 +546,7 @@ export function ActivityFeed({ entries }: { entries: { id: string; at: string; a
         <li key={a.id} className="grid grid-cols-[1fr_auto] gap-3 px-5 py-2.5">
           <span className="min-w-0">
             <span className="block truncate text-[13px]">
-              <span className="font-medium">{a.actor}</span> <span className="text-muted">·</span> <code className="rounded-[3px] bg-paper px-1 font-mono text-[11.5px]">{a.action}</code>
+              <span className="font-medium">{a.actor}</span> <span className="text-muted">·</span> <code className="rounded bg-paper px-1 font-mono text-[11.5px]">{a.action}</code>
             </span>
             <span className="block truncate text-[12px] text-muted">{a.detail}</span>
           </span>

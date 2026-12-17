@@ -4,7 +4,8 @@ import { Building2, CalendarClock, CircleAlert, Clock3, Factory, FileCheck2, Fil
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
-import { ChartPanel, HBar, MultiLine, NotIntegrated, SERIES, TrendLine } from "@/components/portal/charts";
+import { ChartPanel, Donut, HBar, MultiLine, NotIntegrated, SERIES, TrendLine } from "@/components/portal/charts";
+import { Segmented } from "@/components/app/kit";
 import { useSession } from "@/components/portal/session";
 import { Btn, DataTable, fmtDate, fmtETB, Panel, Skeleton, Status } from "@/components/portal/ui";
 import { allAccounts, canWith } from "@/lib/auth/access";
@@ -16,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { employees, TODAY, websiteTraffic } from "@/mocks/data/portal";
 import { tenants } from "@/mocks/data/content";
 import { sheds } from "@/mocks/data/sheds";
-import { ActivityFeed, AssignedToMe, AttentionList, Breakdown, DashHeader, EmploymentTable, Figures, InfraTable, KpiBand, MiniBar, OccupancyUnits, PanelLink, Pipeline, QueueList, STATE, type Attention, type Metric } from "./widgets";
+import { ActivityFeed, AssignedToMe, AttentionList, DashHeader, EmploymentTable, Figures, InfraTable, KpiBand, MiniBar, OccupancyUnits, PanelLink, Pipeline, QueueList, STATE, type Attention, type Metric } from "./widgets";
 import { DEPARTMENTS, PERIODS, useDashboard, type Dash, type PeriodId } from "./use-dashboard";
 
 const MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -25,7 +26,7 @@ const MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function SectionLabel({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
-    <h2 id={id} className="col-span-full mb-[-4px] mt-3 flex items-center gap-3 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-subtle">
+    <h2 id={id} className="col-span-full -mb-1 mt-4 flex items-center gap-3 text-[13px] font-semibold text-ink-soft">
       {children}
       <span aria-hidden className="h-px flex-1 bg-rule" />
     </h2>
@@ -70,6 +71,7 @@ function institutionalMetrics(d: Dash): Metric[] {
       ),
       href: "/admin/investment?kind=investment-inquiry",
       delta: { now: d.inquiries.length, prev: d.prevCount("investment-inquiry") },
+      spark: d.trend.map((t) => t.inquiries),
     },
     { label: "Registered investors", icon: Users, value: d.investors, context: "With an inquiry or application on file" },
     {
@@ -81,6 +83,7 @@ function institutionalMetrics(d: Dash): Metric[] {
           <span className="num font-medium text-ink">{inProcess}</span> in process
         </>
       ),
+      spark: d.trend.map((t) => t.applications),
       visual: <MiniBar label="Applications by stage" parts={d.appStatus.map((s, i) => ({ label: s.name, value: s.value, color: [STATE.info, STATE.warn, STATE.bad, STATE.warn, STATE.good, STATE.good, STATE.idle][i] }))} />,
       href: "/admin/investment?kind=investment-application",
       delta: { now: d.apps.length, prev: d.prevCount("investment-application") },
@@ -171,7 +174,7 @@ function exportIndicators(d: Dash, period: PeriodId, dept: string, role: Role) {
 
 const TrendBlock = ({ d, period, className }: { d: Dash; period: PeriodId; className?: string }) => (
   <ChartPanel className={className} title="Inquiries and applications received" sub={`${periodLabel(period)} · ${period === "7" ? "daily" : period === "30" ? "weekly" : period === "90" ? "fortnightly" : "monthly"}`} table={{ columns: ["Period ending", "Inquiries", "Applications"], rows: d.trend.map((t) => [t.name, t.inquiries, t.applications]) }}>
-    <MultiLine data={d.trend} series={[{ key: "inquiries", label: "Inquiries", color: SERIES[0] }, { key: "applications", label: "Applications", color: SERIES[2] }]} height={230} />
+    <MultiLine data={d.trend} series={[{ key: "inquiries", label: "Inquiries", color: SERIES[0] }, { key: "applications", label: "Applications", color: SERIES[2] }]} height={290} />
   </ChartPanel>
 );
 
@@ -189,7 +192,7 @@ const OccupancyBlock = ({ d, className }: { d: Dash; className?: string }) => (
 
 const SectorBlock = ({ d, className }: { d: Dash; className?: string }) => (
   <Panel className={className} title="Industrial sector distribution" sub={`${tenants.length} registered tenants`}>
-    <Breakdown data={d.sectorDist} />
+    <Donut data={d.sectorDist} centerValue={tenants.length} centerLabel="tenants" />
   </Panel>
 );
 
@@ -223,16 +226,19 @@ const InfraBlock = ({ d, className, compact }: { d: Dash; className?: string; co
   </Panel>
 );
 
-const ElectricityBlock = ({ className }: { className?: string }) => (
-  <Panel className={className} title="Electricity consumption" sub="MWh per month · Park total · If integrated">
-    <NotIntegrated months={MONTHS} unit="metered electricity" source="the utility metering system" />
-  </Panel>
-);
-const WaterBlock = ({ className }: { className?: string }) => (
-  <Panel className={className} title="Water consumption" sub="Thousand m³ per month · If integrated">
-    <NotIntegrated months={MONTHS} unit="metered water" source="the water metering system" />
-  </Panel>
-);
+function UtilitiesBlock({ className }: { className?: string }) {
+  const [u, setU] = useState<"power" | "water">("power");
+  return (
+    <Panel
+      className={className}
+      title="Utility consumption"
+      sub={u === "power" ? "MWh per month · Park total" : "Thousand m³ per month · Park total"}
+      actions={<Segmented size="sm" label="Utility" value={u} onChange={setU} options={[{ id: "power", label: "Electricity" }, { id: "water", label: "Water" }]} />}
+    >
+      {u === "power" ? <NotIntegrated months={MONTHS} unit="metered electricity" source="the utility metering system" /> : <NotIntegrated months={MONTHS} unit="metered water" source="the water metering system" />}
+    </Panel>
+  );
+}
 
 const MarketBlock = ({ d, className }: { d: Dash; className?: string }) => (
   <Panel className={className} title="Product and marketplace activity" sub="All time">
@@ -244,7 +250,7 @@ const MarketBlock = ({ d, className }: { d: Dash; className?: string }) => (
         { label: "Connection requests", value: d.market.connections, href: "/admin/marketplace/inquiries" },
       ]}
     />
-    <Link href="/admin/marketplace" className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-rule-strong px-2.5 text-[13px] font-medium hover:bg-paper">
+    <Link href="/admin/marketplace" className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-md border border-rule-strong px-2.5 text-[13px] font-medium hover:bg-paper">
       <FileCheck2 className="size-3.5" /> Approvals
     </Link>
   </Panel>
@@ -285,7 +291,7 @@ export function SystemAdminDashboard() {
 
   return (
     <div className="print:text-[12px]">
-      <DashHeader
+      <DashHeader greeting={user.name.split(" ")[0]}
         title="Management Dashboard"
         subtitle={`${roleLabels[user.role]} · Indicators shown according to your role.`}
         period={period}
@@ -296,25 +302,21 @@ export function SystemAdminDashboard() {
         canExport
       />
       <KpiBand items={institutionalMetrics(d)} />
-      <div className="mt-4">
-        <AttentionList items={attentionFor(d, user.role)} />
-      </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-12">
-        <SectionLabel>Investment</SectionLabel>
-        <TrendBlock d={d} period={period} className="xl:col-span-7" />
+      <div className="mt-4 grid gap-4 md:mt-5 md:gap-5 xl:grid-cols-12">
+        <TrendBlock d={d} period={period} className="xl:col-span-8" />
+        <AttentionList items={attentionFor(d, user.role)} className="max-h-[400px] xl:col-span-4" />
+
+        <SectionLabel>Investment and industrial development</SectionLabel>
         <AppStatusBlock d={d} className="xl:col-span-5" />
         <OccupancyBlock d={d} className="xl:col-span-7" />
         <SectorBlock d={d} className="xl:col-span-5" />
+        <RequestsBlock d={d} className="xl:col-span-7" />
 
-        <SectionLabel>Tenant operations</SectionLabel>
-        <RequestsBlock d={d} className="xl:col-span-5" />
-        <ComplaintBlock d={d} className="xl:col-span-7" />
-
-        <SectionLabel>Infrastructure</SectionLabel>
-        <InfraBlock d={d} className="xl:col-span-12" />
-        <ElectricityBlock className="md:col-span-1 xl:col-span-6" />
-        <WaterBlock className="xl:col-span-6" />
+        <SectionLabel>Operations</SectionLabel>
+        <ComplaintBlock d={d} className="xl:col-span-12" />
+        <InfraBlock d={d} compact className="xl:col-span-7" />
+        <UtilitiesBlock className="xl:col-span-5" />
 
         <SectionLabel>Marketplace, website and employment</SectionLabel>
         <MarketBlock d={d} className="xl:col-span-5" />
@@ -368,7 +370,7 @@ export function ExecutiveDashboard() {
   metrics.splice(4, 0, { label: "Jobs created by tenants", icon: UserCheck, value: d.employmentTotal.toLocaleString(), context: `Across ${tenants.length} tenant companies` });
   return (
     <div>
-      <DashHeader title="Management Dashboard" subtitle={`${roleLabels[user.role]} · Executive overview of the park.`} period={period} onPeriod={setPeriod} onExport={() => exportIndicators(d, period, "All departments", user.role)} canExport={canWith(d.db, user.role, "dashboard", "export")} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Management Dashboard" subtitle={`${roleLabels[user.role]} · Executive overview of the park.`} period={period} onPeriod={setPeriod} onExport={() => exportIndicators(d, period, "All departments", user.role)} canExport={canWith(d.db, user.role, "dashboard", "export")} />
       <KpiBand items={metrics} lead />
 
       <div className="mt-4 grid gap-4 xl:grid-cols-12">
@@ -466,7 +468,7 @@ export function InvestmentDashboard() {
 
   return (
     <div>
-      <DashHeader title="Investment Dashboard" subtitle={`${roleLabels[user.role]} · Investment department workload.`} period={period} onPeriod={setPeriod} deptLocked="Investment" onDept={() => undefined} onExport={() => exportIndicators(d, period, "Investment", user.role)} canExport={canWith(d.db, user.role, "investment", "export")} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Investment Dashboard" subtitle={`${roleLabels[user.role]} · Investment department workload.`} period={period} onPeriod={setPeriod} deptLocked="Investment" onDept={() => undefined} onExport={() => exportIndicators(d, period, "Investment", user.role)} canExport={canWith(d.db, user.role, "investment", "export")} />
       <KpiBand
         items={[
           { label: "New inquiries", icon: Inbox, value: newInq.length, context: `${open(allInq).length} awaiting response`, href: "/admin/investment?kind=investment-inquiry", tone: newInq.length ? "warn" : undefined },
@@ -485,12 +487,12 @@ export function InvestmentDashboard() {
             return (
               <div key={s} className="min-w-0 border-r border-rule last:border-r-0">
                 <p className="flex items-center justify-between border-b border-rule bg-[#fafbfa] px-4 py-2 text-[12.5px] font-medium">
-                  {statusLabel(s)} <span className="num rounded-[3px] bg-white px-1.5 text-muted ring-1 ring-rule">{rows.length}</span>
+                  {statusLabel(s)} <span className="num rounded bg-white px-1.5 text-muted ring-1 ring-rule">{rows.length}</span>
                 </p>
                 <ul className="min-h-[96px] space-y-1.5 p-2">
                   {rows.map((c) => (
                     <li key={c.ref}>
-                      <Link href={`/admin/investment/${c.ref}`} className="block rounded-[5px] border border-rule bg-white px-3 py-2 hover:border-primary/50 hover:bg-primary-tint/30">
+                      <Link href={`/admin/investment/${c.ref}`} className="block rounded-lg border border-rule bg-white px-3 py-2 hover:border-primary/50 hover:bg-primary-tint/30">
                         <span className="block truncate text-[13px] font-medium">{c.ownerOrg ?? c.ownerName}</span>
                         <span className="num block truncate text-[11.5px] text-muted">{c.ref}</span>
                         <span className="mt-1 block">
@@ -547,7 +549,7 @@ export function TenantServicesDashboard() {
   const awaitingTenant = o.filter((c) => c.status === "awaiting-customer" || c.status === "documents-requested");
   return (
     <div>
-      <DashHeader title="Tenant Services Dashboard" subtitle={`${roleLabels[user.role]} · Requests, approvals and tenant relations.`} period={period} onPeriod={setPeriod} deptLocked="Tenant Services" onDept={() => undefined} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Tenant Services Dashboard" subtitle={`${roleLabels[user.role]} · Requests, approvals and tenant relations.`} period={period} onPeriod={setPeriod} deptLocked="Tenant Services" onDept={() => undefined} />
       <KpiBand
         items={[
           { label: "Open service requests", icon: Wrench, value: o.length, context: `${d.tenantReqs.length} received in period`, href: "/admin/tenant-services" },
@@ -623,8 +625,8 @@ export function InfrastructureDashboard() {
   const scheduled = d.infra.items.filter((i) => /scheduled/i.test(i.note));
   return (
     <div>
-      <DashHeader title="Infrastructure Dashboard" subtitle={`${roleLabels[user.role]} · Utilities, incidents and maintenance.`} period={period} onPeriod={setPeriod} deptLocked="Infrastructure" onDept={() => undefined} />
-      <section aria-label="System status" className="grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-rule bg-rule md:grid-cols-3 xl:grid-cols-6">
+      <DashHeader greeting={user.name.split(" ")[0]} title="Infrastructure Dashboard" subtitle={`${roleLabels[user.role]} · Utilities, incidents and maintenance.`} period={period} onPeriod={setPeriod} deptLocked="Infrastructure" onDept={() => undefined} />
+      <section aria-label="System status" className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule md:grid-cols-3 xl:grid-cols-6">
         {SYSTEMS.map((s) => {
           const items = d.infra.items.filter((i) => s.match.test(i.system));
           const worst = items.some((i) => i.status === "outage") ? "outage" : items.some((i) => i.status === "degraded") ? "degraded" : "operational";
@@ -663,8 +665,7 @@ export function InfrastructureDashboard() {
         <div className="xl:col-span-5">
           <AssignedToMe cases={mine} />
         </div>
-        <ElectricityBlock className="xl:col-span-6" />
-        <WaterBlock className="xl:col-span-6" />
+        <UtilitiesBlock className="xl:col-span-12" />
       </div>
     </div>
   );
@@ -686,7 +687,7 @@ export function SupportDashboard() {
   const byCat = Array.from(all.reduce((m, c) => m.set(c.category ?? (c.kind === "complaint" ? "Complaint" : "General"), (m.get(c.category ?? (c.kind === "complaint" ? "Complaint" : "General")) ?? 0) + 1), new Map<string, number>())).map(([name, value]) => ({ name, value }));
   return (
     <div>
-      <DashHeader title="Helpdesk Dashboard" subtitle={`${roleLabels[user.role]} · Tickets, complaints and service levels.`} period={period} onPeriod={setPeriod} deptLocked="Customer Service" onDept={() => undefined} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Helpdesk Dashboard" subtitle={`${roleLabels[user.role]} · Tickets, complaints and service levels.`} period={period} onPeriod={setPeriod} deptLocked="Customer Service" onDept={() => undefined} />
       <KpiBand
         items={[
           { label: "Open tickets", icon: Headset, value: o.length, href: "/admin/helpdesk" },
@@ -734,7 +735,7 @@ export function HrDashboard() {
   const byDept = Array.from(employees.reduce((m, e) => m.set(e.department, (m.get(e.department) ?? 0) + 1), new Map<string, number>())).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value);
   return (
     <div>
-      <DashHeader title="Human Resources Dashboard" subtitle={`${roleLabels[user.role]} · Leave, people and departments.`} period={period} onPeriod={setPeriod} deptLocked="Human Resources" onDept={() => undefined} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Human Resources Dashboard" subtitle={`${roleLabels[user.role]} · Leave, people and departments.`} period={period} onPeriod={setPeriod} deptLocked="Human Resources" onDept={() => undefined} />
       <KpiBand
         items={[
           { label: "Pending leave requests", icon: CalendarClock, value: pending.length, tone: pending.length ? "warn" : undefined, href: "/admin/hr" },
@@ -767,7 +768,7 @@ export function FinanceDashboard() {
   const byTenant = Array.from(billingRows.filter((r) => r.status === "unpaid").reduce((m, r) => m.set(r.tenant, (m.get(r.tenant) ?? 0) + r.amount), new Map<string, number>())).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value);
   return (
     <div>
-      <DashHeader title="Finance Dashboard" subtitle={`${roleLabels[user.role]} · Tenant billing and receivables.`} period={period} onPeriod={setPeriod} deptLocked="Finance" onDept={() => undefined} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Finance Dashboard" subtitle={`${roleLabels[user.role]} · Tenant billing and receivables.`} period={period} onPeriod={setPeriod} deptLocked="Finance" onDept={() => undefined} />
       <KpiBand
         items={[
           { label: "Outstanding receivables", icon: Wallet, value: fmtETB(d.finance.outstanding), context: `${d.finance.unpaid} unpaid invoices`, href: "/admin/finance" },
@@ -826,7 +827,7 @@ export function ContentDashboard() {
   ] as const;
   return (
     <div>
-      <DashHeader title="Content Dashboard" subtitle={`${roleLabels[user.role]} · Website content, approvals and translations.`} period={period} onPeriod={setPeriod} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Content Dashboard" subtitle={`${roleLabels[user.role]} · Website content, approvals and translations.`} period={period} onPeriod={setPeriod} />
       <KpiBand
         items={[
           { label: "Drafts", icon: FileText, value: d.cms.draft, context: mineDrafts.length ? `${mineDrafts.length} of them yours` : undefined, href: "/admin/cms" },
@@ -897,7 +898,7 @@ export function ContentDashboard() {
               ["News and announcements", "/admin/cms"],
             ].map(([l, h]) => (
               <li key={h + l}>
-                <Link href={h} className="flex h-10 items-center rounded-[5px] border border-rule px-3 font-medium hover:border-primary/40 hover:bg-primary-tint/30">
+                <Link href={h} className="flex h-10 items-center rounded-lg border border-rule px-3 font-medium hover:border-primary/40 hover:bg-primary-tint/30">
                   {l}
                 </Link>
               </li>

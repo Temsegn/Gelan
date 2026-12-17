@@ -125,7 +125,7 @@ export function PortalShell({ portal, user, children }: { portal: PortalId; user
     <SessionProvider user={user}>
       <ConfirmProvider>
         <div className="app-scope min-h-screen">
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-[4px] focus:bg-white focus:px-3 focus:py-2 focus:shadow-[var(--shadow-pop)]">
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-[var(--shadow-pop)]">
             Skip to content
           </a>
           <div className="flex">
@@ -155,7 +155,7 @@ export function PortalShell({ portal, user, children }: { portal: PortalId; user
                         transition={{ duration: reduce ? 0 : 0.22, ease: EASE_APP }}
                       >
                         <Dialog.Title className="sr-only">Navigation</Dialog.Title>
-                        <Dialog.Close aria-label="Close navigation" className="absolute right-3 top-4 z-10 grid size-8 place-items-center rounded-[4px] text-muted hover:bg-paper">
+                        <Dialog.Close aria-label="Close navigation" className="absolute right-3 top-4 z-10 grid size-8 place-items-center rounded-md text-muted hover:bg-paper">
                           <X className="size-4" />
                         </Dialog.Close>
                         <Sidebar portal={portal} nav={navItems} counts={counts} collapsed={false} onNavigate={() => setMobileOpen(false)} />
@@ -206,7 +206,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
     <div className="flex h-full flex-col">
       <div className={cn("flex h-14 shrink-0 items-center border-b border-rule", collapsed ? "justify-center px-2" : "px-4")}>
         <Link href={home} onClick={onNavigate} aria-label="Gelan Gura Industrial Park — home" className="min-w-0">
-          {collapsed ? <span className="grid size-8 place-items-center rounded-[5px] bg-primary text-[12px] font-bold tracking-tight text-white">GG</span> : <Logo name="Gelan Gura Industrial Park" compact />}
+          {collapsed ? <span className="grid size-8 place-items-center rounded-lg bg-primary text-[12px] font-bold tracking-tight text-white">GG</span> : <Logo name="Gelan Gura Industrial Park" compact />}
         </Link>
       </div>
       {!collapsed && (
@@ -231,7 +231,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
                     onClick={onNavigate}
                     aria-label={g.title ?? g.links[0].label}
                     aria-current={groupActive ? "page" : undefined}
-                    className={cn("relative mb-0.5 grid size-11 place-items-center rounded-[5px]", groupActive ? "bg-primary-tint text-primary" : "text-ink-soft hover:bg-paper hover:text-ink")}
+                    className={cn("relative mb-0.5 grid size-11 place-items-center rounded-lg", groupActive ? "bg-primary-tint text-primary" : "text-ink-soft hover:bg-paper hover:text-ink")}
                   >
                     {Icon ? <Icon className="size-[18px]" strokeWidth={1.75} /> : <span className="text-[12px] font-semibold">{(g.title ?? g.links[0].label).slice(0, 2)}</span>}
                     {groupCount > 0 && <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" aria-label={`${groupCount} pending`} />}
@@ -259,7 +259,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
                       else n.delete(key);
                       setClosed(n);
                     }}
-                    className={cn("flex h-9 w-full items-center gap-2.5 rounded-[5px] px-2.5 text-left text-[13.5px] font-medium", groupActive ? "text-ink" : "text-ink-soft hover:bg-paper hover:text-ink")}
+                    className={cn("flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13.5px] font-medium", groupActive ? "text-ink" : "text-ink-soft hover:bg-paper hover:text-ink")}
                   >
                     {Icon && <Icon className={cn("size-[17px] shrink-0", groupActive ? "text-primary" : "text-muted")} strokeWidth={1.75} />}
                     <span className="flex-1 truncate">{g.title}</span>
@@ -285,7 +285,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
       </nav>
       <div className={cn("shrink-0 border-t border-rule py-2", collapsed ? "px-2" : "px-3")}>
         <Tip label="Public website" disabled={!collapsed}>
-          <Link href="/" target="_blank" className={cn("flex h-9 items-center gap-2.5 rounded-[5px] text-[13px] text-muted hover:bg-paper hover:text-ink", collapsed ? "w-11 justify-center" : "px-2.5")}>
+          <Link href="/" target="_blank" className={cn("flex h-9 items-center gap-2.5 rounded-lg text-[13px] text-muted hover:bg-paper hover:text-ink", collapsed ? "w-11 justify-center" : "px-2.5")}>
             <Globe className="size-[17px]" strokeWidth={1.75} />
             {!collapsed && (
               <>
@@ -302,7 +302,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
 
 function Count({ n, tone = "muted" }: { n: number; tone?: "muted" | "primary" }) {
   return (
-    <motion.span key={n} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("num min-w-5 rounded-[4px] px-1.5 text-center text-[11px] font-semibold leading-5", tone === "primary" ? "bg-primary text-white" : "bg-paper text-ink-soft")}>
+    <motion.span key={n} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("num min-w-5 rounded-md px-1.5 text-center text-[11px] font-semibold leading-5", tone === "primary" ? "bg-primary text-white" : "bg-paper text-ink-soft")}>
       {n}
     </motion.span>
   );
@@ -315,7 +315,7 @@ function NavLink({ link, active, count, onNavigate, icon: Icon, nested, label }:
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex items-center gap-2.5 rounded-[5px] text-[13.5px]",
+        "relative flex items-center gap-2.5 rounded-lg text-[13.5px]",
         nested ? "h-8 px-2.5" : "h-9 px-2.5 font-medium",
         active ? "bg-primary-tint font-medium text-primary" : "text-ink-soft hover:bg-paper hover:text-ink",
       )}
@@ -440,11 +440,11 @@ function TopBar({
         </Link>
       ) : (
         <>
-          <button type="button" onClick={onMenu} aria-label="Open navigation" className="grid size-8 place-items-center rounded-[4px] text-ink-soft hover:bg-paper lg:hidden">
+          <button type="button" onClick={onMenu} aria-label="Open navigation" className="grid size-8 place-items-center rounded-md text-ink-soft hover:bg-paper lg:hidden">
             <MenuIcon className="size-[18px]" />
           </button>
           <Tip label={collapsed ? "Expand sidebar" : "Collapse sidebar"} side="bottom">
-            <button type="button" onClick={onCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-pressed={collapsed} className="hidden size-8 place-items-center rounded-[4px] text-muted hover:bg-paper hover:text-ink lg:grid">
+            <button type="button" onClick={onCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-pressed={collapsed} className="hidden size-8 place-items-center rounded-md text-muted hover:bg-paper hover:text-ink lg:grid">
               {collapsed ? <PanelLeftOpen className="size-[18px]" strokeWidth={1.75} /> : <PanelLeftClose className="size-[18px]" strokeWidth={1.75} />}
             </button>
           </Tip>
@@ -454,16 +454,16 @@ function TopBar({
       {!topNav && <Breadcrumbs portal={portal} nav={nav} />}
 
       <div className="ml-auto flex items-center gap-1.5 md:gap-2">
-        <button type="button" onClick={onSearch} className="flex h-8 items-center gap-2 rounded-[5px] border border-rule-strong bg-[#fafbfa] px-2.5 text-[13px] text-muted hover:border-subtle hover:text-ink md:w-[240px]">
+        <button type="button" onClick={onSearch} className="flex h-8 items-center gap-2 rounded-lg border border-rule-strong bg-[#fafbfa] px-2.5 text-[13px] text-muted hover:border-subtle hover:text-ink md:w-[240px]">
           <Search className="size-3.5" strokeWidth={1.75} />
           <span className="hidden flex-1 text-left md:inline">Search…</span>
-          <kbd className="hidden rounded-[3px] border border-rule bg-white px-1.5 font-sans text-[11px] text-subtle md:inline">Ctrl K</kbd>
+          <kbd className="hidden rounded border border-rule bg-white px-1.5 font-sans text-[11px] text-subtle md:inline">Ctrl K</kbd>
         </button>
 
-        <LanguageSwitcher label="Language" className="hidden h-8 rounded-[4px] px-2 text-[13px] text-ink-soft hover:bg-paper hover:text-ink sm:inline-flex" />
+        <LanguageSwitcher label="Language" className="hidden h-8 rounded-md px-2 text-[13px] text-ink-soft hover:bg-paper hover:text-ink sm:inline-flex" />
 
         <DropdownMenu.Root>
-          <DropdownMenu.Trigger aria-label={`Notifications (${unread} unread)`} className="relative grid size-8 place-items-center rounded-[4px] text-ink-soft outline-none hover:bg-paper hover:text-ink data-[state=open]:bg-paper">
+          <DropdownMenu.Trigger aria-label={`Notifications (${unread} unread)`} className="relative grid size-8 place-items-center rounded-md text-ink-soft outline-none hover:bg-paper hover:text-ink data-[state=open]:bg-paper">
             <Bell className="size-[18px]" strokeWidth={1.75} />
             <AnimatePresence>
               {unread > 0 && (
@@ -474,7 +474,7 @@ function TopBar({
             </AnimatePresence>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
-            <DropdownMenu.Content align="end" sideOffset={8} className="app-scope z-[60] w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-[6px] border border-rule bg-white shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_140ms_ease-out]">
+            <DropdownMenu.Content align="end" sideOffset={8} className="app-scope z-[60] w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_140ms_ease-out]">
               <div className="flex items-center justify-between border-b border-rule px-4 py-2.5">
                 <p className="text-[13.5px] font-semibold">Notifications</p>
                 {unread > 0 && (
@@ -512,7 +512,7 @@ function TopBar({
         </DropdownMenu.Root>
 
         <DropdownMenu.Root>
-          <DropdownMenu.Trigger className="flex items-center gap-2.5 rounded-[5px] py-1 pl-1 pr-1.5 outline-none hover:bg-paper data-[state=open]:bg-paper">
+          <DropdownMenu.Trigger className="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-1.5 outline-none hover:bg-paper data-[state=open]:bg-paper">
             <span aria-hidden className="grid size-8 place-items-center rounded-full bg-primary text-[12px] font-semibold text-white">
               {initials}
             </span>
@@ -523,7 +523,7 @@ function TopBar({
             <ChevronDown className="hidden size-3.5 text-muted md:block" />
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
-            <DropdownMenu.Content align="end" sideOffset={8} className="app-scope z-[60] w-[260px] rounded-[6px] border border-rule bg-white p-1 shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_140ms_ease-out]">
+            <DropdownMenu.Content align="end" sideOffset={8} className="app-scope z-[60] w-[260px] rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] p-1 shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_140ms_ease-out]">
               <div className="flex items-center gap-3 border-b border-rule px-2.5 pb-2.5 pt-1.5">
                 <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-[12.5px] font-semibold text-white">
                   {initials}
@@ -546,27 +546,27 @@ function TopBar({
               <div className="py-1">
                 {portal !== "admin" && portal !== "employee" && (
                   <DropdownMenu.Item asChild>
-                    <Link href={`/portal/${portal}/profile`} className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
+                    <Link href={`/portal/${portal}/profile`} className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
                       <User className="size-4 text-muted" /> Profile
                     </Link>
                   </DropdownMenu.Item>
                 )}
                 {portal === "admin" && (
                   <DropdownMenu.Item asChild>
-                    <Link href="/portal/employee" className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
+                    <Link href="/portal/employee" className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
                       <User className="size-4 text-muted" /> Employee self-service
                     </Link>
                   </DropdownMenu.Item>
                 )}
                 {portal === "employee" && (
                   <DropdownMenu.Item asChild>
-                    <Link href="/admin" className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
+                    <Link href="/admin" className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
                       <FileText className="size-4 text-muted" /> Back office
                     </Link>
                   </DropdownMenu.Item>
                 )}
                 <DropdownMenu.Item asChild>
-                  <Link href="/" className="flex items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
+                  <Link href="/" className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper">
                     <Globe className="size-4 text-muted" /> Public website
                   </Link>
                 </DropdownMenu.Item>
@@ -580,7 +580,7 @@ function TopBar({
                     router.refresh();
                   })
                 }
-                className={cn("mt-1 flex cursor-pointer items-center gap-2 rounded-[4px] px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper", pending && "opacity-50")}
+                className={cn("mt-1 flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-[13.5px] outline-none data-[highlighted]:bg-paper", pending && "opacity-50")}
               >
                 <LogOut className="size-4 text-muted" /> Sign out
               </DropdownMenu.Item>
@@ -653,7 +653,7 @@ function CommandPalette({ open, onOpenChange, portal, nav, user }: { open: boole
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[85] bg-[#101814]/30 data-[state=open]:animate-[fadeIn_120ms_ease-out]" />
-        <Dialog.Content aria-describedby={undefined} className="app-scope fixed left-1/2 top-[12vh] z-[86] w-[calc(100vw-24px)] max-w-[600px] -translate-x-1/2 overflow-hidden rounded-[8px] border border-rule bg-white shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_150ms_ease-out]">
+        <Dialog.Content aria-describedby={undefined} className="app-scope fixed left-1/2 top-[12vh] z-[86] w-[calc(100vw-24px)] max-w-[600px] -translate-x-1/2 overflow-hidden rounded-xl border border-rule bg-white shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_150ms_ease-out]">
           <Dialog.Title className="sr-only">Search</Dialog.Title>
           <div className="flex items-center gap-3 border-b border-rule px-4">
             <Search className="size-4 text-subtle" strokeWidth={1.75} />
@@ -680,7 +680,7 @@ function CommandPalette({ open, onOpenChange, portal, nav, user }: { open: boole
               placeholder={portal === "admin" ? "Search pages, references, tenants, people…" : "Search pages and your records…"}
               className="h-12 flex-1 bg-transparent text-[14.5px] outline-none placeholder:text-subtle"
             />
-            <kbd className="rounded-[3px] border border-rule px-1.5 text-[11px] text-subtle">Esc</kbd>
+            <kbd className="rounded border border-rule px-1.5 text-[11px] text-subtle">Esc</kbd>
           </div>
           <ul id="cmd-list" ref={listRef} role="listbox" className="scroll-thin max-h-[min(420px,60vh)] overflow-y-auto p-1.5">
             {hits.length === 0 && <li className="px-3 py-10 text-center text-[13px] text-muted">No results for “{q}”.</li>}
@@ -697,9 +697,9 @@ function CommandPalette({ open, onOpenChange, portal, nav, user }: { open: boole
                       aria-selected={h.i === idx}
                       onMouseMove={() => setIdx(h.i)}
                       onClick={() => go(h)}
-                      className={cn("flex cursor-pointer items-center gap-3 rounded-[5px] px-2.5 py-2", h.i === idx && "bg-paper")}
+                      className={cn("flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2", h.i === idx && "bg-paper")}
                     >
-                      <span className="grid size-7 shrink-0 place-items-center rounded-[4px] border border-rule bg-white text-muted">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-md border border-rule bg-white text-muted">
                         {g === "People" ? <Users className="size-3.5" /> : g === "Pages" ? <ChevronRight className="size-3.5" /> : <FileText className="size-3.5" />}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -769,7 +769,7 @@ function IdleGuard() {
     <Dialog.Root open={left !== null} onOpenChange={(o) => !o && stay()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[95] bg-[#101814]/40" />
-        <Dialog.Content role="alertdialog" className="app-scope fixed left-1/2 top-1/2 z-[96] w-[calc(100vw-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-[6px] border border-rule bg-white p-6 shadow-[var(--shadow-pop)]">
+        <Dialog.Content role="alertdialog" className="app-scope fixed left-1/2 top-1/2 z-[96] w-[calc(100vw-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] p-6 shadow-[var(--shadow-pop)]">
           <Dialog.Title className="text-[15px] font-semibold">Your session is about to expire</Dialog.Title>
           <Dialog.Description className="mt-1.5 text-[13.5px] text-muted">
             For security you will be signed out in <span className="num font-semibold text-ink">{left}</span> seconds because of inactivity. Unsaved changes may be lost.
@@ -783,11 +783,11 @@ function IdleGuard() {
                   router.refresh();
                 })
               }
-              className="h-9 rounded-[4px] border border-rule-strong px-3.5 text-[13.5px] font-medium hover:bg-paper"
+              className="h-9 rounded-md border border-rule-strong px-3.5 text-[13.5px] font-medium hover:bg-paper"
             >
               Sign out
             </button>
-            <button type="button" autoFocus onClick={stay} className="h-9 rounded-[4px] bg-primary px-3.5 text-[13.5px] font-medium text-white hover:bg-primary-deep">
+            <button type="button" autoFocus onClick={stay} className="h-9 rounded-md bg-primary px-3.5 text-[13.5px] font-medium text-white hover:bg-primary-deep">
               Stay signed in
             </button>
           </div>

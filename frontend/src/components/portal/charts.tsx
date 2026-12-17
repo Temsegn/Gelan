@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useId, useState } from "react";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,11 +19,11 @@ const axis = { stroke: GRID, tick: { fill: MUTED, fontSize: 12 }, tickLine: fals
 function Tip({ active, payload, label, unit }: { active?: boolean; payload?: { name: string; value: number; color?: string; payload?: { fill?: string } }[]; label?: string; unit?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-[5px] border border-rule bg-white px-3 py-2 text-[12px] shadow-[0_8px_24px_-10px_rgb(16_24_20/0.25)]">
+    <div className="rounded-lg border border-rule bg-white px-3 py-2 text-[12px] shadow-[var(--shadow-pop)]">
       {label && <p className="mb-1 font-medium text-ink">{label}</p>}
       {payload.map((p) => (
         <p key={p.name} className="flex items-center gap-2 text-ink-soft">
-          <span aria-hidden className="size-2" style={{ background: p.color ?? p.payload?.fill }} />
+          <span aria-hidden className="size-2 rounded-full" style={{ background: p.color ?? p.payload?.fill }} />
           {p.name}: <span className="font-medium text-ink tabular">{p.value.toLocaleString()}{unit ?? ""}</span>
         </p>
       ))}
@@ -36,7 +36,7 @@ export function Legend({ items }: { items: { label: string; color: string; value
     <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-ink-soft">
       {items.map((i) => (
         <li key={i.label} className="flex items-center gap-1.5">
-          <span aria-hidden className="size-2.5" style={{ background: i.color }} />
+          <span aria-hidden className="size-2 rounded-full" style={{ background: i.color }} />
           {i.label}
           {i.value !== undefined && <span className="font-medium text-ink tabular">{i.value}</span>}
         </li>
@@ -49,24 +49,24 @@ export function Legend({ items }: { items: { label: string; color: string; value
 export function ChartPanel({ title, sub, table, children, className, actions, id }: { title: string; sub?: React.ReactNode; table: { columns: string[]; rows: (string | number)[][] }; children: React.ReactNode; className?: string; actions?: React.ReactNode; id?: string }) {
   const [view, setView] = useState<"chart" | "table">("chart");
   return (
-    <section id={id} className={cn("flex min-w-0 flex-col rounded-[6px] border border-rule bg-white", className)}>
-      <header className="flex items-start justify-between gap-3 border-b border-rule px-5 py-3">
+    <section id={id} className={cn("flex min-w-0 flex-col rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]", className)}>
+      <header className="flex items-start justify-between gap-3 px-5 pb-1 pt-4">
         <div className="min-w-0">
-          <h2 className="text-[13.5px] font-semibold leading-6 tracking-normal">{title}</h2>
+          <h2 className="text-[15px] font-semibold leading-6 tracking-[-0.01em]">{title}</h2>
           {sub && <p className="text-[12px] leading-4 text-muted">{sub}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-2 print:hidden">
           {actions}
-          <div role="group" aria-label={`${title} view`} className="inline-flex rounded-[4px] border border-rule p-0.5 text-[12px]">
+          <div role="group" aria-label={`${title} view`} className="inline-flex rounded-lg bg-paper p-0.5 text-[12px]">
             {(["chart", "table"] as const).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn("rounded-[3px] px-2 py-0.5 capitalize", view === v ? "bg-paper font-medium text-ink" : "text-muted hover:text-ink")}>
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn("rounded-md px-2.5 py-0.5 capitalize transition-colors", view === v ? "bg-white font-medium text-ink shadow-[0_1px_2px_rgb(16_24_20/0.12)]" : "text-muted hover:text-ink")}>
                 {v}
               </button>
             ))}
           </div>
         </div>
       </header>
-      <div className="flex-1 px-5 py-4">
+      <div className="flex-1 px-5 pb-5 pt-3">
         {view === "chart" ? (
           children
         ) : (
@@ -94,21 +94,30 @@ export function ChartPanel({ title, sub, table, children, className, actions, id
   );
 }
 
-/** Two or three series over time, shared crosshair tooltip, legend above. */
+/** Two or three series over time as soft areas, shared crosshair tooltip, legend above. */
 export function MultiLine({ data, series, height = 240 }: { data: Record<string, string | number>[]; series: { key: string; label: string; color: string }[]; height?: number }) {
+  const uid = useId().replace(/:/g, "");
   return (
     <div>
       <Legend items={series.map((s) => ({ label: s.label, color: s.color, value: data.reduce((n, d) => n + Number(d[s.key] ?? 0), 0) }))} />
       <ResponsiveContainer width="100%" height={height}>
-        <LineChart data={data} margin={{ top: 12, right: 12, bottom: 0, left: -18 }}>
-          <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="name" {...axis} interval="preserveStartEnd" minTickGap={18} />
+        <AreaChart data={data} margin={{ top: 14, right: 8, bottom: 0, left: -22 }}>
+          <defs>
+            {series.map((s) => (
+              <linearGradient key={s.key} id={`g-${uid}-${s.key}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={s.color} stopOpacity={0.24} />
+                <stop offset="100%" stopColor={s.color} stopOpacity={0} />
+              </linearGradient>
+            ))}
+          </defs>
+          <CartesianGrid vertical={false} stroke={GRID} strokeDasharray="3 4" />
+          <XAxis dataKey="name" {...axis} interval="preserveStartEnd" minTickGap={18} dy={6} />
           <YAxis {...axis} allowDecimals={false} width={44} />
           <Tooltip cursor={{ stroke: MUTED, strokeDasharray: "3 3" }} content={<Tip />} />
           {series.map((s) => (
-            <Line key={s.key} type="linear" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2} dot={{ r: 3, fill: s.color, stroke: "#fff", strokeWidth: 1.5 }} activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }} isAnimationActive animationDuration={500} />
+            <Area key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color} strokeWidth={2.25} fill={`url(#g-${uid}-${s.key})`} dot={false} activeDot={{ r: 4.5, stroke: "#fff", strokeWidth: 2 }} isAnimationActive animationDuration={700} />
           ))}
-        </LineChart>
+        </AreaChart>
       </ResponsiveContainer>
     </div>
   );
@@ -129,7 +138,7 @@ export function NotIntegrated({ months, unit, source }: { months: string[]; unit
           <span key={m}>{m}</span>
         ))}
       </div>
-      <div className="absolute inset-x-0 top-6 mx-auto w-fit max-w-[90%] rounded-[5px] border border-rule bg-white/95 px-3.5 py-2 text-center">
+      <div className="absolute inset-x-0 top-6 mx-auto w-fit max-w-[90%] rounded-lg border border-rule bg-white/95 px-3.5 py-2 text-center">
         <p className="text-[12.5px] font-medium">No {unit} data yet</p>
         <p className="text-[12px] text-muted">Appears when {source} is integrated.</p>
       </div>
@@ -142,11 +151,10 @@ export function HBar({ data, color = SERIES[0], unit }: { data: { name: string; 
   return (
     <ResponsiveContainer width="100%" height={Math.max(140, data.length * 32)}>
       <BarChart data={data} layout="vertical" margin={{ top: 0, right: 64, bottom: 0, left: 0 }} barCategoryGap={8}>
-        <CartesianGrid horizontal={false} stroke={GRID} />
-        <XAxis type="number" {...axis} allowDecimals={false} tickFormatter={(v: number) => new Intl.NumberFormat("en", { notation: "compact" }).format(v)} />
-        <YAxis type="category" dataKey="name" {...axis} width={150} tick={{ fill: INK, fontSize: 12 }} />
-        <Tooltip cursor={{ fill: "#f2f5f3" }} content={<Tip unit={unit} />} />
-        <Bar dataKey="value" name="Count" fill={color} radius={[0, 4, 4, 0]} maxBarSize={18} minPointSize={0} label={{ position: "right", fill: INK, fontSize: 12, formatter: (v: unknown) => Number(v).toLocaleString() }} isAnimationActive animationDuration={450} />
+        <XAxis type="number" hide allowDecimals={false} />
+        <YAxis type="category" dataKey="name" {...axis} width={150} tick={{ fill: INK, fontSize: 12.5 }} />
+        <Tooltip cursor={{ fill: "transparent" }} content={<Tip unit={unit} />} />
+        <Bar dataKey="value" name="Count" fill={color} radius={999} background={{ fill: "#eef2f0", radius: 999 }} barSize={10} minPointSize={0} label={{ position: "right", fill: INK, fontSize: 12, formatter: (v: unknown) => Number(v).toLocaleString() }} isAnimationActive animationDuration={450} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -172,17 +180,24 @@ export function StackedBars({ data, keys, height = 240 }: { data: Record<string,
   );
 }
 
-/** Single-series line over time with crosshair tooltip. */
+/** Single-series soft area over time with crosshair tooltip. */
 export function TrendLine({ data, dataKey, label, color = SERIES[0], height = 220, unit }: { data: Record<string, string | number>[]; dataKey: string; label: string; color?: string; height?: number; unit?: string }) {
+  const uid = useId().replace(/:/g, "");
   return (
     <ResponsiveContainer width="100%" height={height}>
-      <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
-        <CartesianGrid vertical={false} stroke={GRID} />
-        <XAxis dataKey="name" {...axis} />
-        <YAxis {...axis} allowDecimals={false} />
+      <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+        <defs>
+          <linearGradient id={`t-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity={0.24} />
+            <stop offset="100%" stopColor={color} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <CartesianGrid vertical={false} stroke={GRID} strokeDasharray="3 4" />
+        <XAxis dataKey="name" {...axis} dy={6} />
+        <YAxis {...axis} allowDecimals={false} tickFormatter={(v: number) => new Intl.NumberFormat("en", { notation: "compact" }).format(v)} />
         <Tooltip cursor={{ stroke: MUTED, strokeDasharray: "3 3" }} content={<Tip unit={unit} />} />
-        <Line type="monotone" dataKey={dataKey} name={label} stroke={color} strokeWidth={2} dot={{ r: 3.5, fill: color, stroke: "#fff", strokeWidth: 1.5 }} activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }} isAnimationActive animationDuration={500} />
-      </LineChart>
+        <Area type="monotone" dataKey={dataKey} name={label} stroke={color} strokeWidth={2.25} fill={`url(#t-${uid})`} dot={false} activeDot={{ r: 4.5, stroke: "#fff", strokeWidth: 2 }} isAnimationActive animationDuration={700} />
+      </AreaChart>
     </ResponsiveContainer>
   );
 }
@@ -195,7 +210,7 @@ export function Donut({ data, centerLabel, centerValue }: { data: { name: string
       <div className="relative h-[200px]">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius={62} outerRadius={92} paddingAngle={1} stroke="#fff" strokeWidth={2} isAnimationActive={false}>
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius={64} outerRadius={88} paddingAngle={2} cornerRadius={4} stroke="#fff" strokeWidth={2} isAnimationActive={false}>
               {data.map((_, i) => (
                 <Cell key={i} fill={SERIES[i % SERIES.length]} />
               ))}
@@ -205,8 +220,8 @@ export function Donut({ data, centerLabel, centerValue }: { data: { name: string
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
           <span>
-            <span className="num block text-[24px] font-semibold">{centerValue}</span>
-            <span className="text-[11px] uppercase tracking-[0.1em] text-subtle">{centerLabel}</span>
+            <span className="num block text-[26px] font-semibold leading-none tracking-[-0.02em]">{centerValue}</span>
+            <span className="mt-1 block text-[12px] text-muted">{centerLabel}</span>
           </span>
         </div>
       </div>
@@ -214,7 +229,7 @@ export function Donut({ data, centerLabel, centerValue }: { data: { name: string
         {data.map((d, i) => (
           <li key={d.name} className="flex items-center justify-between gap-3 border-b border-rule pb-2 last:border-0">
             <span className="flex items-center gap-2">
-              <span aria-hidden className="size-2.5 shrink-0" style={{ background: SERIES[i % SERIES.length] }} />
+              <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: SERIES[i % SERIES.length] }} />
               {d.name}
             </span>
             <span className="tabular text-ink">

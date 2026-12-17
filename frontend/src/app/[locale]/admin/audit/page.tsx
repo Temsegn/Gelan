@@ -34,7 +34,7 @@ export default function Page() {
         columns={[
           { key: "t", header: "Time", cell: (a) => <span className="num whitespace-nowrap">{fmtDateTime(a.at)}</span>, value: (a) => a.at, sortable: true },
           { key: "u", header: "Actor", cell: (a) => <span><span className="block font-medium">{a.actor}</span><span className="text-[12px] text-muted">{roleName(a.role)}</span></span>, value: (a) => a.actor, sortable: true },
-          { key: "a", header: "Action", cell: (a) => <code className="rounded-[3px] bg-paper px-1.5 py-0.5 font-mono text-[12px]">{a.action}</code>, value: (a) => a.action },
+          { key: "a", header: "Action", cell: (a) => <code className="rounded bg-paper px-1.5 py-0.5 font-mono text-[12px]">{a.action}</code>, value: (a) => a.action },
           { key: "e", header: "Entity", cell: (a) => <span className="num">{a.entity}</span>, value: (a) => a.entity },
           { key: "d", header: "Detail", cell: (a) => <span className="line-clamp-1 text-muted">{a.detail}</span>, value: (a) => a.detail },
           { key: "i", header: "IP address", hidden: true, cell: (a) => <span className="num text-muted">{a.ip}</span>, value: (a) => a.ip },
@@ -58,7 +58,7 @@ export default function Page() {
             />
             <section>
               <h3 className="text-[13px] font-semibold">Change</h3>
-              <pre className="mt-2 whitespace-pre-wrap rounded-[5px] border border-rule bg-[#fafbfa] p-3 font-mono text-[12px] leading-relaxed">{sel.detail}</pre>
+              <pre className="mt-2 whitespace-pre-wrap rounded-lg border border-rule bg-[#fafbfa] p-3 font-mono text-[12px] leading-relaxed">{sel.detail}</pre>
             </section>
           </div>
         )}

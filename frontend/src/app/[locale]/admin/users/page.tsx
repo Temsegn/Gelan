@@ -202,7 +202,7 @@ function Inner() {
                     />
                   </Field>
                   {isStaff(sel.role) && (
-                    <label className="flex items-start gap-3 rounded-[5px] border border-rule px-3.5 py-3">
+                    <label className="flex items-start gap-3 rounded-lg border border-rule px-3.5 py-3">
                       <input
                         type="checkbox"
                         checked={sel.mfa}

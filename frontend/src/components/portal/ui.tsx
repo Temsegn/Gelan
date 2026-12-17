@@ -45,58 +45,63 @@ export function PageHeader({ title, description, actions, back, meta }: { title:
 
 export function Panel({ title, sub, actions, children, className, bodyClass, id }: { title?: React.ReactNode; sub?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode; className?: string; bodyClass?: string; id?: string }) {
   return (
-    <section id={id} className={cn("min-w-0 rounded-[6px] border border-rule bg-white", className)}>
+    <section id={id} className={cn("min-w-0 rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]", className)}>
       {(title || actions) && (
-        <header className="flex items-start justify-between gap-4 border-b border-rule px-5 py-3">
+        <header className="flex items-start justify-between gap-4 px-5 pb-1 pt-4">
           <div className="min-w-0">
-            {title && <h2 className="text-[13.5px] font-semibold leading-6 tracking-normal text-ink">{title}</h2>}
+            {title && <h2 className="text-[15px] font-semibold leading-6 tracking-[-0.01em] text-ink">{title}</h2>}
             {sub && <p className="text-[12px] leading-4 text-muted">{sub}</p>}
           </div>
           {actions && <div className="flex shrink-0 items-center gap-2 print:hidden">{actions}</div>}
         </header>
       )}
-      <div className={cn("p-5", bodyClass)}>{children}</div>
+      <div className={cn("p-5 pt-3", bodyClass)}>{children}</div>
     </section>
   );
 }
 
-/** Metric cell. Used in a KpiGrid strip (module pages) or standalone. */
+/** Metric card. Used in a KpiGrid (module pages) or standalone. */
 export function Kpi({ label, value, sub, tone, href, icon: Icon }: { label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: "danger" | "success" | "warning"; href?: string; icon?: React.ComponentType<{ className?: string; strokeWidth?: number }> }) {
   const body = (
     <>
-      <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-muted">
-        {Icon && <Icon className="size-3.5 text-subtle" strokeWidth={1.75} />}
-        {label}
-      </p>
-      <p className={cn("num mt-1.5 text-[26px] font-semibold leading-none tracking-[-0.02em]", tone === "danger" && "text-danger", tone === "success" && "text-success", tone === "warning" && "text-warning")}>{value}</p>
-      {sub && <p className="mt-1.5 text-[12.5px] text-muted">{sub}</p>}
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-[13px] font-medium text-muted">{label}</p>
+        {Icon && (
+          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", tone === "danger" ? "bg-danger/10 text-danger" : tone === "warning" ? "bg-warning/10 text-warning" : "bg-primary-tint text-primary")}>
+            <Icon className="size-4" strokeWidth={1.9} />
+          </span>
+        )}
+      </div>
+      <p className={cn("num mt-1 text-[28px] font-semibold leading-none tracking-[-0.025em]", tone === "danger" && "text-danger", tone === "success" && "text-success", tone === "warning" && "text-warning")}>{value}</p>
+      {sub && <p className="mt-2 text-[12.5px] text-muted">{sub}</p>}
     </>
   );
+  const cls = "group block rounded-xl border border-rule bg-white px-5 py-4 shadow-[var(--shadow-card)]";
   return href ? (
-    <Link href={href} className="group block bg-white px-5 py-4 transition-colors hover:bg-[#fbfcfb]">
+    <Link href={href} className={cn(cls, "transition-shadow hover:shadow-[var(--shadow-card-hover)]")}>
       {body}
     </Link>
   ) : (
-    <div className="bg-white px-5 py-4">{body}</div>
+    <div className={cls}>{body}</div>
   );
 }
 
 export function KpiGrid({ children, cols = 4 }: { children: React.ReactNode; cols?: 3 | 4 | 5 | 6 }) {
-  return <div className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-rule bg-rule", cols === 3 && "md:grid-cols-3", cols === 4 && "md:grid-cols-4", cols === 5 && "md:grid-cols-5", cols === 6 && "md:grid-cols-3 xl:grid-cols-6")}>{children}</div>;
+  return <div className={cn("grid grid-cols-2 gap-3 md:gap-4", cols === 3 && "md:grid-cols-3", cols === 4 && "md:grid-cols-4", cols === 5 && "md:grid-cols-5", cols === 6 && "md:grid-cols-3 xl:grid-cols-6")}>{children}</div>;
 }
 
 export function Skeleton({ rows = 6 }: { rows?: number }) {
   return (
     <div className="space-y-3" aria-busy="true" aria-label="Loading">
-      <div className="h-7 w-56 animate-pulse rounded-[4px] bg-[#eceeec]" />
-      <div className="h-4 w-80 animate-pulse rounded-[4px] bg-[#eceeec]" />
-      <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[6px] border border-rule bg-rule md:grid-cols-4">
+      <div className="h-7 w-56 animate-pulse rounded-md bg-[#eceeec]" />
+      <div className="h-4 w-80 animate-pulse rounded-md bg-[#eceeec]" />
+      <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-rule bg-rule md:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="h-[84px] animate-pulse bg-white" />
         ))}
       </div>
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-10 animate-pulse rounded-[4px] bg-[#eceeec]" style={{ opacity: 1 - i * 0.07 }} />
+        <div key={i} className="h-10 animate-pulse rounded-md bg-[#eceeec]" style={{ opacity: 1 - i * 0.07 }} />
       ))}
     </div>
   );
@@ -104,7 +109,7 @@ export function Skeleton({ rows = 6 }: { rows?: number }) {
 
 export function Empty({ title, body, action, icon: Icon, compact }: { title: string; body?: string; action?: React.ReactNode; icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>; compact?: boolean }) {
   return (
-    <div className={cn("text-center", compact ? "px-4 py-8" : "rounded-[6px] border border-dashed border-rule-strong px-6 py-12")}>
+    <div className={cn("text-center", compact ? "px-4 py-8" : "rounded-xl border border-dashed border-rule-strong px-6 py-12")}>
       {Icon && (
         <span className="mx-auto mb-3 grid size-9 place-items-center rounded-full bg-paper text-subtle">
           <Icon className="size-4" strokeWidth={1.75} />
@@ -142,7 +147,7 @@ export function DL({ items, cols = 2 }: { items: { label: string; value: React.R
 }
 
 /* ---------------- forms ---------------- */
-const inputCls = "block w-full rounded-[4px] border border-rule-strong bg-white px-3 py-2 text-[14px] outline-none transition-colors placeholder:text-subtle focus:border-primary focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-danger disabled:bg-paper disabled:text-muted";
+const inputCls = "block w-full rounded-md border border-rule-strong bg-white px-3 py-2 text-[14px] outline-none transition-colors placeholder:text-subtle focus:border-primary focus:ring-2 focus:ring-primary/15 aria-[invalid=true]:border-danger disabled:bg-paper disabled:text-muted";
 
 export function Field({ label, hint, error, children, required, htmlFor, className }: { label: string; hint?: string; error?: string; children: React.ReactNode; required?: boolean; htmlFor?: string; className?: string }) {
   return (
@@ -251,7 +256,7 @@ export function Btn({ variant = "primary", size = "md", className, ...props }: R
     <button
       {...props}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] font-medium transition-colors active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
         size === "sm" ? "h-8 px-2.5 text-[13px]" : "h-9 px-3.5 text-[13.5px]",
         variant === "primary" && "bg-primary text-white hover:bg-primary-deep",
         variant === "ink" && "bg-ink text-white hover:bg-ink-soft",
@@ -269,7 +274,7 @@ export function BtnLink({ href, variant = "primary", size = "md", children, clas
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] font-medium transition-colors",
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors",
         size === "sm" ? "h-8 px-2.5 text-[13px]" : "h-9 px-3.5 text-[13.5px]",
         variant === "primary" && "bg-primary text-white hover:bg-primary-deep",
         variant === "ink" && "bg-ink text-white hover:bg-ink-soft",
@@ -287,7 +292,7 @@ export function Modal({ open, onOpenChange, title, description, children, wide }
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#101814]/35" />
-        <Dialog.Content className={cn("app-scope fixed left-1/2 top-1/2 z-[81] max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[6px] border border-rule bg-white shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_160ms_ease-out]", wide ? "max-w-[760px]" : "max-w-[520px]")}>
+        <Dialog.Content className={cn("app-scope fixed left-1/2 top-1/2 z-[81] max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_160ms_ease-out]", wide ? "max-w-[760px]" : "max-w-[520px]")}>
           <div className="flex items-start justify-between gap-4 border-b border-rule px-6 py-4">
             <div>
               <Dialog.Title className="text-[16px] font-semibold">{title}</Dialog.Title>
@@ -574,10 +579,10 @@ export function DataTable<T>({
     setPage(0);
   };
 
-  const ctl = "h-8 rounded-[4px] border border-rule-strong bg-white px-2 text-[13px] outline-none focus:border-primary";
+  const ctl = "h-8 rounded-md border border-rule-strong bg-white px-2 text-[13px] outline-none focus:border-primary";
 
   return (
-    <div className="min-w-0 rounded-[6px] border border-rule bg-white">
+    <div className="min-w-0 rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]">
       {/* toolbar */}
       <div className="flex flex-wrap items-center gap-2 border-b border-rule px-3 py-2.5">
         <label className="relative min-w-[180px] flex-1 md:max-w-[320px]">
@@ -590,7 +595,7 @@ export function DataTable<T>({
               setPage(0);
             }}
             placeholder={searchPlaceholder}
-            className="h-8 w-full rounded-[4px] border border-rule-strong pl-8 pr-3 text-[13px] outline-none placeholder:text-subtle focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="h-8 w-full rounded-md border border-rule-strong pl-8 pr-3 text-[13px] outline-none placeholder:text-subtle focus:border-primary focus:ring-2 focus:ring-primary/15"
           />
         </label>
         {filters.map((flt) => (
@@ -631,7 +636,7 @@ export function DataTable<T>({
           <Menu
             label="Columns"
             trigger={
-              <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-rule-strong bg-white px-2.5 text-[13px] font-medium hover:bg-paper">
+              <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-rule-strong bg-white px-2.5 text-[13px] font-medium hover:bg-paper">
                 <Columns3 className="size-3.5" strokeWidth={1.75} /> <span className="hidden sm:inline">Columns</span>
               </button>
             }
@@ -723,7 +728,7 @@ export function DataTable<T>({
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i} className="border-b border-rule">
                   <td colSpan={visible.length + (bulkActions ? 1 : 0) + (rowActions ? 1 : 0)} className="px-4 py-3">
-                    <div className="h-4 animate-pulse rounded-[3px] bg-[#eceeec]" style={{ width: `${70 - i * 8}%` }} />
+                    <div className="h-4 animate-pulse rounded bg-[#eceeec]" style={{ width: `${70 - i * 8}%` }} />
                   </td>
                 </tr>
               ))
@@ -775,7 +780,7 @@ export function DataTable<T>({
                         <Menu
                           label="Row actions"
                           trigger={
-                            <button type="button" aria-label="Row actions" className="grid size-7 place-items-center rounded-[4px] text-muted hover:bg-paper hover:text-ink">
+                            <button type="button" aria-label="Row actions" className="grid size-7 place-items-center rounded-md text-muted hover:bg-paper hover:text-ink">
                               <MoreHorizontal className="size-4" />
                             </button>
                           }
@@ -800,20 +805,20 @@ export function DataTable<T>({
         <span className="flex items-center gap-3">
           <label className="flex items-center gap-1.5">
             Rows
-            <select value={size} onChange={(e) => { setSize(Number(e.target.value)); setPage(0); }} className="h-7 rounded-[4px] border border-rule-strong bg-white px-1.5 text-[12.5px]">
+            <select value={size} onChange={(e) => { setSize(Number(e.target.value)); setPage(0); }} className="h-7 rounded-md border border-rule-strong bg-white px-1.5 text-[12.5px]">
               {Array.from(new Set([10, 25, 50, pageSize])).sort((a, b) => a - b).map((n) => (
                 <option key={n} value={n}>{n}</option>
               ))}
             </select>
           </label>
           <span className="flex items-center gap-0.5">
-            <button type="button" aria-label="Previous page" disabled={cur === 0} onClick={() => setPage(cur - 1)} className="grid size-7 place-items-center rounded-[4px] hover:bg-paper disabled:opacity-30">
+            <button type="button" aria-label="Previous page" disabled={cur === 0} onClick={() => setPage(cur - 1)} className="grid size-7 place-items-center rounded-md hover:bg-paper disabled:opacity-30">
               <ChevronLeft className="size-4" />
             </button>
             <span className="num min-w-[3.5em] text-center">
               {cur + 1} / {pages}
             </span>
-            <button type="button" aria-label="Next page" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)} className="grid size-7 place-items-center rounded-[4px] hover:bg-paper disabled:opacity-30">
+            <button type="button" aria-label="Next page" disabled={cur >= pages - 1} onClick={() => setPage(cur + 1)} className="grid size-7 place-items-center rounded-md hover:bg-paper disabled:opacity-30">
               <ChevronRight className="size-4" />
             </button>
           </span>
@@ -837,7 +842,7 @@ export function TabBar({ tabs, active, onChange }: { tabs: { id: string; label: 
           className={cn("relative whitespace-nowrap pb-2.5 text-[13.5px] font-medium transition-colors", active === t.id ? "text-ink after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-primary" : "text-muted hover:text-ink")}
         >
           {t.label}
-          {t.count !== undefined && <span className="num ml-1.5 rounded-[3px] bg-paper px-1.5 py-px text-[11.5px] text-muted">{t.count}</span>}
+          {t.count !== undefined && <span className="num ml-1.5 rounded bg-paper px-1.5 py-px text-[11.5px] text-muted">{t.count}</span>}
         </button>
       ))}
     </div>

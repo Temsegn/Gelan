@@ -55,7 +55,7 @@ export function Drawer({
                     <Dialog.Title className="text-[16px] font-semibold leading-snug">{title}</Dialog.Title>
                     {description ? <Dialog.Description className="mt-0.5 text-[13px] text-muted">{description}</Dialog.Description> : <Dialog.Description className="sr-only">Details</Dialog.Description>}
                   </div>
-                  <Dialog.Close aria-label="Close panel" className="grid size-8 shrink-0 place-items-center rounded-[4px] text-muted hover:bg-paper hover:text-ink">
+                  <Dialog.Close aria-label="Close panel" className="grid size-8 shrink-0 place-items-center rounded-md text-muted hover:bg-paper hover:text-ink">
                     <X className="size-4" />
                   </Dialog.Close>
                 </header>
@@ -101,7 +101,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
       <Dialog.Root open={!!opts} onOpenChange={(o) => !o && close(false)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[90] bg-[#101814]/35" />
-          <Dialog.Content role="alertdialog" className="app-scope fixed left-1/2 top-1/2 z-[91] w-[calc(100vw-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-[6px] border border-rule bg-white p-6 shadow-[var(--shadow-pop)]">
+          <Dialog.Content role="alertdialog" className="app-scope fixed left-1/2 top-1/2 z-[91] w-[calc(100vw-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] p-6 shadow-[var(--shadow-pop)]">
             <div className="flex gap-4">
               <span className={cn("grid size-9 shrink-0 place-items-center rounded-full", danger ? "bg-danger/10 text-danger" : "bg-primary-tint text-primary")}>
                 <AlertTriangle className="size-[18px]" strokeWidth={1.75} />
@@ -114,14 +114,14 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
               </div>
             </div>
             <div className="mt-6 flex justify-end gap-2">
-              <button type="button" onClick={() => close(false)} className="h-9 rounded-[4px] border border-rule-strong bg-white px-3.5 text-[13.5px] font-medium hover:bg-paper">
+              <button type="button" onClick={() => close(false)} className="h-9 rounded-md border border-rule-strong bg-white px-3.5 text-[13.5px] font-medium hover:bg-paper">
                 Cancel
               </button>
               <button
                 type="button"
                 autoFocus
                 onClick={() => close(true)}
-                className={cn("h-9 rounded-[4px] px-3.5 text-[13.5px] font-medium text-white", danger ? "bg-danger hover:bg-[#931c13]" : "bg-primary hover:bg-primary-deep")}
+                className={cn("h-9 rounded-md px-3.5 text-[13.5px] font-medium text-white", danger ? "bg-danger hover:bg-[#931c13]" : "bg-primary hover:bg-primary-deep")}
               >
                 {opts?.confirmLabel ?? "Confirm"}
               </button>
@@ -142,7 +142,7 @@ export function useConfirm(): ConfirmFn {
 /* ---------------- Segmented control ---------------- */
 export function Segmented<T extends string>({ value, onChange, options, label, size = "md" }: { value: T; onChange: (v: T) => void; options: { id: T; label: React.ReactNode }[]; label: string; size?: "sm" | "md" }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-[5px] border border-rule-strong bg-white p-0.5">
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-lg bg-[#e9edeb] p-0.5">
       {options.map((o) => {
         const on = o.id === value;
         return (
@@ -152,9 +152,9 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.id)}
-            className={cn("relative rounded-[3px] font-medium transition-colors", size === "sm" ? "h-6 px-2 text-[12px]" : "h-7 px-2.5 text-[12.5px]", on ? "text-ink" : "text-muted hover:text-ink")}
+            className={cn("relative rounded-md font-medium transition-colors", size === "sm" ? "h-6 px-2.5 text-[12px]" : "h-8 px-3 text-[13px]", on ? "text-ink" : "text-muted hover:text-ink")}
           >
-            {on && <motion.span layoutId={`seg-${label}`} className="absolute inset-0 rounded-[3px] bg-paper ring-1 ring-rule-strong" transition={{ duration: 0.2, ease: EASE_APP }} />}
+            {on && <motion.span layoutId={`seg-${label}`} className="absolute inset-0 rounded-md bg-white shadow-[0_1px_2px_rgb(16_24_20/0.12)]" transition={{ duration: 0.2, ease: EASE_APP }} />}
             <span className="relative">{o.label}</span>
           </button>
         );
@@ -172,7 +172,7 @@ export function Tip({ label, side = "right", children, disabled }: { label: stri
       <span
         role="tooltip"
         className={cn(
-          "pointer-events-none absolute z-[70] whitespace-nowrap rounded-[4px] bg-ink px-2 py-1 text-[12px] font-medium text-white opacity-0 shadow-[var(--shadow-pop)] transition-opacity duration-150 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100",
+          "pointer-events-none absolute z-[70] whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[12px] font-medium text-white opacity-0 shadow-[var(--shadow-pop)] transition-opacity duration-150 group-hover/tip:opacity-100 group-focus-within/tip:opacity-100",
           side === "right" && "left-full top-1/2 ml-2.5 -translate-y-1/2",
           side === "top" && "bottom-full left-1/2 mb-2 -translate-x-1/2",
           side === "bottom" && "left-1/2 top-full mt-2 -translate-x-1/2",
@@ -196,7 +196,7 @@ export function Menu({ trigger, children, align = "end", width = 200, label }: {
           align={align}
           sideOffset={6}
           style={{ minWidth: width }}
-          className="app-scope z-[75] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-[6px] border border-rule bg-white p-1 text-[13.5px] shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_140ms_ease-out]"
+          className="app-scope z-[75] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] p-1 text-[13.5px] shadow-[var(--shadow-pop)] data-[state=open]:animate-[menuIn_140ms_ease-out]"
         >
           {children}
         </DropdownMenu.Content>
@@ -205,7 +205,7 @@ export function Menu({ trigger, children, align = "end", width = 200, label }: {
   );
 }
 export function MenuItem({ children, onSelect, href, danger, disabled }: { children: React.ReactNode; onSelect?: () => void; href?: string; danger?: boolean; disabled?: boolean }) {
-  const cls = cn("flex w-full cursor-pointer items-center gap-2 rounded-[4px] px-2.5 py-1.5 outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-paper", danger && "text-danger");
+  const cls = cn("flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-paper", danger && "text-danger");
   if (href)
     return (
       <DropdownMenu.Item asChild disabled={disabled}>
@@ -228,9 +228,9 @@ export function MenuCheck({ checked, onChange, children }: { checked: boolean; o
       checked={checked}
       onCheckedChange={(v) => onChange(!!v)}
       onSelect={(e) => e.preventDefault()}
-      className="flex cursor-pointer items-center gap-2 rounded-[4px] px-2.5 py-1.5 outline-none data-[highlighted]:bg-paper"
+      className="flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 outline-none data-[highlighted]:bg-paper"
     >
-      <span className={cn("grid size-4 place-items-center rounded-[3px] border", checked ? "border-primary bg-primary text-white" : "border-rule-strong bg-white")}>
+      <span className={cn("grid size-4 place-items-center rounded border", checked ? "border-primary bg-primary text-white" : "border-rule-strong bg-white")}>
         {checked && (
           <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
             <path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.8" />
@@ -245,13 +245,13 @@ export function MenuCheck({ checked, onChange, children }: { checked: boolean; o
 /* ---------------- Permission-denied state ---------------- */
 export function Denied({ title = "You don't have access to this", body, back = "/admin" }: { title?: string; body: React.ReactNode; back?: string }) {
   return (
-    <section role="alert" className="mx-auto mt-10 max-w-[520px] rounded-[6px] border border-rule bg-white px-8 py-10 text-center">
+    <section role="alert" className="mx-auto mt-10 max-w-[520px] rounded-xl border border-rule bg-white shadow-[var(--shadow-card)] px-8 py-10 text-center">
       <span className="mx-auto grid size-10 place-items-center rounded-full bg-paper text-muted">
         <Lock className="size-[18px]" strokeWidth={1.75} />
       </span>
       <h1 className="mt-4 text-[18px] font-semibold">{title}</h1>
       <div className="mx-auto mt-2 max-w-[42ch] text-[13.5px] text-muted">{body}</div>
-      <Link href={back} className="mt-6 inline-flex h-9 items-center rounded-[4px] border border-rule-strong px-3.5 text-[13.5px] font-medium hover:bg-paper">
+      <Link href={back} className="mt-6 inline-flex h-9 items-center rounded-md border border-rule-strong px-3.5 text-[13.5px] font-medium hover:bg-paper">
         Back to dashboard
       </Link>
     </section>
