@@ -10,9 +10,9 @@ import { TradeDirectory } from "./trade-directory";
 
 const sectorImage: Record<string, string> = {
   "agro-processing": "/images/product-milk.jpg",
-  "light-manufacturing": "/images/product-fabric.jpg",
-  "assembly-engineering": "/images/shed-interior.jpg",
-  "construction-materials": "/images/news-lead.jpg",
+  "light-manufacturing": "/images/sector-light-gg.jpg",
+  "assembly-engineering": "/images/sector-assembly-gg.jpg",
+  "construction-materials": "/images/sector-construction.jpg",
 };
 
 /** 08 — Tenants and manufacturers. */
@@ -46,7 +46,7 @@ export async function TenantsSection({ locale }: { locale: string }) {
               shed: x.shedCode,
               since: x.since,
               workforce: x.employeesBand,
-              image: sectorImage[x.sector] ?? "/images/infra-sheds.jpg",
+              image: sectorImage[x.sector] ?? "/images/infra-sheds-gg.jpg",
             }))}
           />
         </div>

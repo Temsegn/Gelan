@@ -67,7 +67,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
   const [lead, ...rest] = stories;
   const notices = news.filter((n) => n.kind === "announcement").sort((a, b) => b.date.localeCompare(a.date));
   const events = news.filter((n) => n.kind === "event");
-  const leadImg = lead.image?.src ?? "/images/news-lead.jpg";
+  const leadImg = lead.image?.src ?? "/images/news-lead-gg.jpg";
   const credit = photoCredits[leadImg];
   const day = (d: string) => new Date(d).getUTCDate().toString().padStart(2, "0");
   const month = (d: string) => new Intl.DateTimeFormat(locale !== "en" && (locales as readonly string[]).includes(locale) ? locale : "en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d));

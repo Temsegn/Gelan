@@ -29,7 +29,7 @@ export default async function ShedPage({ params }: Props) {
   if (!s) notFound();
   const tenant = tenants.find((t) => t.id === s.tenantId);
   const similar = sheds.filter((x) => x.id !== s.id && x.status === "available" && Math.abs(x.areaSqm - s.areaSqm) <= 1700).slice(0, 4);
-  const imgs = ["/images/infra-sheds.jpg", "/images/shed-interior.jpg", "/images/shed-loading.jpg"];
+  const imgs = ["/images/infra-sheds-gg.jpg", "/images/shed-interior-gg.jpg", "/images/shed-loading-gg.jpg"];
 
   return (
     <>

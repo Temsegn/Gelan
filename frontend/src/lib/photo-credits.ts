@@ -1,32 +1,21 @@
-/** Image credits. Photographs from Wikimedia Commons under their licences — illustrative, NOT photographs of Gelan Gura Industrial Park.
+/** Image credits. Entries with an empty source are photographs of Gelan Gura Industrial Park supplied by the park; the rest are Wikimedia Commons photographs under their licences, used illustratively.
  *  Entries without a licence are original illustrations made for this demo. */
 export const photoCredits: Record<string, { caption: string; author: string; license: string; source: string }> = {
+  "/images/sector-other-gg.jpg": { caption: "Printing press hall, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/sector-assembly-gg.jpg": { caption: "Engineering workshop, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/shed-interior-gg.jpg": { caption: "Woodworking shop, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/sector-light-gg.jpg": { caption: "Garment production, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/sector-sme-gg.jpg": { caption: "Multi-storey factory blocks, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/news-phase2-gg.jpg": { caption: "Multi-storey factory blocks, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/shed-loading-gg.jpg": { caption: "Multi-storey factory blocks, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/infra-security-gg.jpg": { caption: "Main gate, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/news-lead-gg.jpg": { caption: "Factory sheds, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/infra-sheds-gg.jpg": { caption: "Factory sheds, Gelan Gura Industrial Park", author: "", license: "", source: "" },
+  "/images/infra-band-gg.jpg": { caption: "Gelan Gura Industrial Park, aerial view", author: "", license: "", source: "" },
+  "/images/hero-gg.jpg": { caption: "Gelan Gura Industrial Park, aerial view", author: "", license: "", source: "" },
+  "/images/aerial-gg.jpg": { caption: "Gelan Gura Industrial Park, aerial view", author: "", license: "", source: "" },
   "/images/park-inauguration.jpg": { caption: "Gelan Gura Industrial Park inauguration", author: "", license: "", source: "" },
   "/images/park-estate-walk.jpg": { caption: "Gelan Gura Industrial Park", author: "", license: "", source: "" },
-  "/images/aerial.jpg": {
-    "caption": "Addis Ababa",
-    "author": "Ninaras",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Addis_Ababa_City_View.jpg"
-  },
-  "/images/sector-sme.jpg": {
-    "caption": "Addis Ababa",
-    "author": "Ninaras",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Addis_Ababa_City_View.jpg"
-  },
-  "/images/infra-band.jpg": {
-    "caption": "Addis Ababa Light Rail",
-    "author": "Ludger Heide",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Addis_Ababa_Light_Rail_tracks.jpg"
-  },
-  "/images/sector-assembly.jpg": {
-    "caption": "Addis Ababa Light Rail vehicle",
-    "author": "Turtlewong",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Addis_Ababa_Light_Rail_vehicle,_March_2015.jpg"
-  },
   "/images/sector-construction.jpg": {
     "caption": "Construction work, Ethiopia",
     "author": "DFID - UK Department for International Development",
@@ -38,30 +27,6 @@ export const photoCredits: Record<string, { caption: string; author: string; lic
     "author": "Rod Waddington from Kergunyah, Australia",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Coffee_Bean_Roasting,_Ethiopia_(11815309196).jpg"
-  },
-  "/images/sector-light.jpg": {
-    "caption": "Hand weaving, Ethiopia",
-    "author": "Nathan Abebe",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ethiopian_woman_weaving.jpg"
-  },
-  "/images/hero.jpg": {
-    "caption": "Landscape near Bishoftu, on the Addis Ababa–Adama corridor",
-    "author": "Mjr74",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Landscape_near_Bishoftu,_September_2022.jpg"
-  },
-  "/images/sector-other.jpg": {
-    "caption": "Village in Oromia",
-    "author": "Timothy A. Gonsalves",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Teff_Village_Oromia_Ethiopia_Oct19_R16_02202.jpg"
-  },
-  "/images/infra-sheds.jpg": {
-    "caption": "Ayka Addis textile factory, Ethiopia",
-    "author": "Ali Özduran",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:AL%C4%B0_%C3%96ZDURAN_-_panoramio.jpg"
   },
   "/images/infra-power.jpg": {
     "caption": "Electrical substation",
@@ -93,41 +58,11 @@ export const photoCredits: Record<string, { caption: string; author: string; lic
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Iggingen-Wasserturm.jpg"
   },
-  "/images/infra-security.jpg": {
-    "caption": "Factory entrance, Ethiopia",
-    "author": "Ali Özduran",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ayka_addis_-_panoramio_(1).jpg"
-  },
   "/images/infra-common.jpg": {
     "caption": "Factory offices, Ethiopia",
     "author": "Ali Özduran",
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Ayka_Addis_-_panoramio.jpg"
-  },
-  "/images/shed-interior.jpg": {
-    "caption": "Metal workshop, Ethiopia",
-    "author": "Natnael Tadele",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Mechanic_at_metal_workshop_2.jpg"
-  },
-  "/images/shed-loading.jpg": {
-    "caption": "Trucks on the Awash route, Ethiopia",
-    "author": "Ji-Elle",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Awash-Route_(5).jpg"
-  },
-  "/images/news-phase2.jpg": {
-    "caption": "Cement plant site, Ethiopia",
-    "author": "DFID - UK Department for International Development",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:From_aid_to_trade_(8756742581).jpg"
-  },
-  "/images/news-lead.jpg": {
-    "caption": "National Cement factory, Ethiopia",
-    "author": "DFID - UK Department for International Development",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Factory_of_National_Cement_Share_Company.jpg"
   },
   "/images/product-pasta.jpg": {
     "caption": "Packaged pasta",

@@ -74,7 +74,7 @@ export function InfraExplorer({ layers, sheds, t }: { layers: InfraLayer[]; shed
           sheds={sheds}
           layer={active}
           labels={t.facilityLabels}
-          fallbackImage="/images/infra-sheds.jpg"
+          fallbackImage="/images/infra-sheds-gg.jpg"
           loadingLabel={t.loading}
           dragHint={t.drag}
         />

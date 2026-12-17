@@ -6,11 +6,11 @@ import { SectorsRail, type SectorPanel } from "./sectors-rail";
 /** Each sector carries its own colour and signature word, drawn from the brand's extended palette. */
 const identity: Record<string, { tone: string; signature: string; image?: string }> = {
   "agro-processing": { tone: "#9a6a0c", signature: "Harvest → product", image: "/images/product-milk.jpg" },
-  "light-manufacturing": { tone: "#1f6b3a", signature: "Craft at scale", image: "/images/product-fabric.jpg" },
-  "assembly-engineering": { tone: "#244c70", signature: "Precision", image: "/images/shed-interior.jpg" },
-  "construction-materials": { tone: "#7a4a2e", signature: "Structure", image: "/images/news-lead.jpg" },
+  "light-manufacturing": { tone: "#1f6b3a", signature: "Craft at scale", image: "/images/sector-light-gg.jpg" },
+  "assembly-engineering": { tone: "#244c70", signature: "Precision", image: "/images/sector-assembly-gg.jpg" },
+  "construction-materials": { tone: "#7a4a2e", signature: "Structure", image: "/images/sector-construction.jpg" },
   sme: { tone: "#4f6420", signature: "Enterprise", image: "/images/infra-water.jpg" },
-  other: { tone: "#33443a", signature: "Opportunity", image: "/images/infra-common.jpg" },
+  other: { tone: "#33443a", signature: "Opportunity", image: "/images/sector-other-gg.jpg" },
 };
 
 /** 06 — Industrial sectors. */

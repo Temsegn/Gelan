@@ -14,7 +14,7 @@ export default async function InfrastructurePage({ params }: { params: Promise<{
   setRequestLocale(locale);
   return (
     <>
-      <PageHero crumbs={[{ label: "Infrastructure" }]} eyebrow="Infrastructure" title="Infrastructure ready for production" lead="Factory sheds, power, water, roads, wastewater treatment, telecom and security, planned and maintained by the park." image={{ src: "/images/infra-band.jpg", alt: "Park infrastructure", brief: "Wide view: sheds, roads and utility lines" }}>
+      <PageHero crumbs={[{ label: "Infrastructure" }]} eyebrow="Infrastructure" title="Infrastructure ready for production" lead="Factory sheds, power, water, roads, wastewater treatment, telecom and security, planned and maintained by the park." image={{ src: "/images/infra-band-gg.jpg", alt: "Park infrastructure", brief: "Wide view: sheds, roads and utility lines" }}>
         <div className="mt-8 flex flex-wrap gap-8">
           <ArrowLink href="/infrastructure/layout">Interactive park layout</ArrowLink>
           <ArrowLink href="/infrastructure/development-plan">Development plan</ArrowLink>

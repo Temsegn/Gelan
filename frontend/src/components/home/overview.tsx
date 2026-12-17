@@ -13,8 +13,8 @@ export async function Overview() {
     title: t(`pillar_${k}_title`),
     body: t(`pillar_${k}_body`),
   }));
-  const main = "/images/infra-security.jpg";
-  const inset = "/images/shed-interior.jpg";
+  const main = "/images/infra-security-gg.jpg";
+  const inset = "/images/shed-interior-gg.jpg";
 
   return (
     <section id="overview" className="relative scroll-mt-24 bg-white py-20 lg:py-28">

@@ -25,7 +25,7 @@ export async function InvestmentSection() {
         [t("inv_fact_power"), `${formatNumber(maxPower)} kVA`],
       ],
       cta: { label: t("viewAllSheds"), href: "/investment/sheds" },
-      image: { src: "/images/infra-sheds.jpg", alt: "Factory sheds along an estate road" },
+      image: { src: "/images/infra-sheds-gg.jpg", alt: "Factory sheds along an estate road" },
     },
     {
       id: "land",
@@ -33,7 +33,7 @@ export async function InvestmentSection() {
       title: t("inv_land_title"),
       body: t("inv_land_body"),
       cta: { label: t("inv_land_cta"), href: "/investment/land" },
-      image: { src: "/images/hero.jpg", alt: "Open land in the highlands of the Addis Ababa–Adama corridor" },
+      image: { src: "/images/hero-gg.jpg", alt: "Aerial view of Gelan Gura Industrial Park and the land around it" },
     },
     {
       id: "sectors",
@@ -46,7 +46,7 @@ export async function InvestmentSection() {
         [t("inv_fact_phase"), "I"],
       ],
       cta: { label: t("inv_sectors_cta"), href: "/investment/priority-sectors" },
-      image: { src: "/images/shed-interior.jpg", alt: "Machinist working in a factory workshop" },
+      image: { src: "/images/shed-interior-gg.jpg", alt: "Worker at a planing machine in a Gelan Gura factory" },
     },
     {
       id: "procedures",
@@ -63,7 +63,7 @@ export async function InvestmentSection() {
       title: t("inv_fac_title"),
       body: t("inv_fac_body"),
       cta: { label: t("submitInquiry"), href: "/investment/inquiry" },
-      image: { src: "/images/shed-loading.jpg", alt: "Container trucks on the Awash route" },
+      image: { src: "/images/shed-loading-gg.jpg", alt: "Multi-storey factory blocks with loading doors at street level" },
     },
   ];
 

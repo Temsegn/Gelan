@@ -28,7 +28,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
   const avail = sheds.filter((s) => s.status === "available").length;
   return (
     <>
-      <PageHero crumbs={[{ label: "Invest" }]} eyebrow="Invest" title="Establish your manufacturing operation in Gelan Gura" lead="Serviced land, ready-built factory sheds and one-stop support on the Addis Ababa–Adama industrial corridor." image={{ src: "/images/aerial.jpg", alt: "Addis Ababa", brief: "Aerial view of factory sheds and roads" }}>
+      <PageHero crumbs={[{ label: "Invest" }]} eyebrow="Invest" title="Establish your manufacturing operation in Gelan Gura" lead="Serviced land, ready-built factory sheds and one-stop support on the Addis Ababa–Adama industrial corridor." image={{ src: "/images/aerial-gg.jpg", alt: "Addis Ababa", brief: "Aerial view of factory sheds and roads" }}>
         <div className="mt-8 flex flex-wrap gap-4">
           <Button asChild size="lg">
             <Link href="/investment/inquiry">Make an inquiry <span aria-hidden className="arrow">→</span></Link>
@@ -62,7 +62,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
       <section className="section bg-paper">
         <div className="container-gg grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-7">
-            <Photo src="/images/infra-sheds.jpg" alt="Factory sheds" brief="Row of vacant factory sheds" available={photoAvailable("/images/infra-sheds.jpg")} ratio="4/3" />
+            <Photo src="/images/infra-sheds-gg.jpg" alt="Factory sheds" brief="Row of vacant factory sheds" available={photoAvailable("/images/infra-sheds-gg.jpg")} ratio="4/3" />
           </div>
           <div className="flex flex-col justify-center lg:col-span-5 lg:pl-10">
             <p className="eyebrow">Opportunities now</p>

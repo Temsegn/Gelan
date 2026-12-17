@@ -32,7 +32,7 @@ export const pages: Record<string, ContentPage> = {
     eyebrow: "About the park",
     title: "An industrial park built for manufacturing in Ethiopia",
     lead: "Gelan Gura Industrial Park provides serviced land, ready-built factory sheds and shared infrastructure for manufacturers, with a single point of contact for investors and tenants.",
-    image: { src: "/images/aerial.jpg", brief: "Addis Ababa" },
+    image: { src: "/images/aerial-gg.jpg", brief: "Addis Ababa" },
     blocks: [
       { type: "text", heading: "Park overview", body: ["The park is located at Gelan on the Addis Ababa–Adama industrial corridor in Oromia. It is planned and managed to host manufacturing enterprises in priority sectors, from agro-processing to light manufacturing and assembly.", "Infrastructure in the park includes factory sheds, power distribution, industrial water, internal roads, wastewater treatment and telecommunications, together with administration and one-stop service facilities."] },
       { type: "links", heading: "Learn more", items: [["Background and establishment", "/about/background", "How and why the park was established"], ["Vision, mission and values", "/about/vision-mission"], ["Strategic objectives", "/about/objectives"], ["Management and organisational structure", "/about/management"], ["Development phases", "/about/development-phases"], ["Location and accessibility", "/about/location"], ["Policies and regulations", "/about/policies"]] },

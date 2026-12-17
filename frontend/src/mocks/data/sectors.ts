@@ -41,7 +41,7 @@ export const sectors: Sector[] = [
       { en: "Plastic products" },
     ],
     requirements: [{ en: "Standard factory shed" }, { en: "Workforce access and amenities" }],
-    image: { src: "/images/sector-light.jpg", alt: { en: "Garment production floor" }, brief: "Garment / light manufacturing floor" },
+    image: { src: "/images/sector-light-gg.jpg", alt: { en: "Garment production floor" }, brief: "Garment / light manufacturing floor" },
     priority: true,
   },
   {
@@ -58,7 +58,7 @@ export const sectors: Sector[] = [
       { en: "Metal fabrication" },
     ],
     requirements: [{ en: "Higher power allocation" }, { en: "Crane-ready structure" }],
-    image: { src: "/images/sector-assembly.jpg", alt: { en: "Assembly line" }, brief: "Assembly / metal fabrication workshop" },
+    image: { src: "/images/sector-assembly-gg.jpg", alt: { en: "Drilling machine in an engineering workshop" }, brief: "Engineering workshop" },
     priority: true,
   },
   {
@@ -84,7 +84,7 @@ export const sectors: Sector[] = [
     overview: { en: "Smaller shed units and shared facilities help local enterprises link to the park's supply chains." },
     activities: [{ en: "Component supply to anchor tenants" }, { en: "Small-batch food production" }, { en: "Workshops and services" }],
     requirements: [{ en: "Small shed units" }, { en: "Business registration" }],
-    image: { src: "/images/sector-sme.jpg", alt: { en: "Small workshop" }, brief: "Small Ethiopian enterprise workshop" },
+    image: { src: "/images/sector-sme-gg.jpg", alt: { en: "Multi-storey factory blocks for small and medium enterprises" }, brief: "Multi-storey factory blocks" },
     priority: false,
   },
   {
@@ -97,7 +97,7 @@ export const sectors: Sector[] = [
     overview: { en: "Proposals in other industries are assessed against the park's eligibility criteria and environmental standards." },
     activities: [{ en: "Pharmaceutical packaging" }, { en: "Logistics-linked light processing" }],
     requirements: [{ en: "Environmental impact assessment" }],
-    image: { src: "/images/sector-other.jpg", alt: { en: "Industrial facility" }, brief: "General industrial facility exterior" },
+    image: { src: "/images/sector-other-gg.jpg", alt: { en: "Printing press hall" }, brief: "Printing press hall" },
     priority: false,
   },
 ];

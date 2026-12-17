@@ -58,14 +58,14 @@ export const infrastructure: InfrastructureItem[] = [
       { label: { en: "Formats" }, value: "1,100 / 2,750 / 5,500 m²", verified: false },
       { label: { en: "Clear height" }, value: "9 – 12 m", verified: false },
     ],
-    image: { src: "/images/infra-sheds.jpg", alt: { en: "Factory sheds" }, brief: "Row of factory sheds, exterior" },
+    image: { src: "/images/infra-sheds-gg.jpg", alt: { en: "Factory sheds" }, brief: "Row of factory sheds, exterior" },
   },
   {
     slug: "security",
     name: { en: "Security and Safety", am: "ደህንነት እና ጥበቃ" },
     summary: { en: "Perimeter fencing, controlled gates, CCTV and fire-fighting infrastructure." },
     specs: [{ label: { en: "Access control" }, value: "Controlled gates, 24/7", verified: false }],
-    image: { src: "/images/infra-security.jpg", alt: { en: "Park gate" }, brief: "Main gate / security post" },
+    image: { src: "/images/infra-security-gg.jpg", alt: { en: "Park gate" }, brief: "Main gate / security post" },
   },
   {
     slug: "common-facilities",
@@ -94,11 +94,11 @@ export const products: Product[] = [
   { id: "p-4", slug: "corrugated-cartons", name: { en: "Corrugated Cartons" }, tenantId: "t-4", category: "Packaging", market: "local", description: { en: "Custom-printed 3- and 5-ply cartons." }, specs: [{ label: "Ply", value: "3 / 5" }], moq: "5,000 units", image: { src: "/images/product-cartons.jpg", alt: { en: "Cartons" }, brief: "Stacked cartons" } },
   { id: "p-5", slug: "uht-milk", name: { en: "UHT Milk", am: "ዩኤችቲ ወተት" }, tenantId: "t-5", category: "Food & Beverage", market: "local", description: { en: "Long-life milk in 500 ml and 1 L cartons." }, specs: [{ label: "Shelf life", value: "6 months" }], image: { src: "/images/product-milk.jpg", alt: { en: "Milk" }, brief: "Milk cartons product shot" } },
   { id: "p-6", slug: "leather-briefcase", name: { en: "Leather Briefcase" }, tenantId: "t-6", category: "Leather Goods", market: "export", description: { en: "Full-grain Ethiopian highland sheepskin and cowhide briefcases." }, specs: [{ label: "Material", value: "Full-grain leather" }], moq: "200 units", image: { src: "/images/product-leather.jpg", alt: { en: "Briefcase" }, brief: "Leather briefcase product shot" } },
-  { id: "p-7", slug: "paving-blocks", name: { en: "Interlocking Paving Blocks" }, tenantId: "t-7", category: "Building Materials", market: "local", description: { en: "Vibro-pressed paving blocks in standard profiles." }, specs: [{ label: "Strength", value: "C40" }], image: { src: "/images/news-phase2.jpg", alt: { en: "Paving" }, brief: "Paving blocks" } },
+  { id: "p-7", slug: "paving-blocks", name: { en: "Interlocking Paving Blocks" }, tenantId: "t-7", category: "Building Materials", market: "local", description: { en: "Vibro-pressed paving blocks in standard profiles." }, specs: [{ label: "Strength", value: "C40" }], image: { src: "/images/news-phase2-gg.jpg", alt: { en: "Paving" }, brief: "Paving blocks" } },
 ];
 
 export const news: NewsItem[] = [
-  { id: "n-1", slug: "phase-two-design-review", kind: "news", category: "Development", date: "2026-12-08", title: { en: "Design review begins for Phase II expansion", am: "ለምዕራፍ 2 ማስፋፊያ የዲዛይን ግምገማ ተጀመረ" }, excerpt: { en: "Park administration has started the technical design review for the next development phase, covering additional sheds and serviced land.", am: "የፓርኩ አስተዳደር ለቀጣዩ የልማት ምዕራፍ የቴክኒክ ዲዛይን ግምገማ ጀምሯል።" }, body: { en: "Park administration has started the technical design review for the next development phase, covering additional sheds and serviced land. For further information, contact the Communications and Media office of the park." }, image: { src: "/images/news-phase2.jpg", alt: { en: "Site plan review" }, brief: "Engineers reviewing site plans on site" } },
+  { id: "n-1", slug: "phase-two-design-review", kind: "news", category: "Development", date: "2026-12-08", title: { en: "Design review begins for Phase II expansion", am: "ለምዕራፍ 2 ማስፋፊያ የዲዛይን ግምገማ ተጀመረ" }, excerpt: { en: "Park administration has started the technical design review for the next development phase, covering additional sheds and serviced land.", am: "የፓርኩ አስተዳደር ለቀጣዩ የልማት ምዕራፍ የቴክኒክ ዲዛይን ግምገማ ጀምሯል።" }, body: { en: "Park administration has started the technical design review for the next development phase, covering additional sheds and serviced land. For further information, contact the Communications and Media office of the park." }, image: { src: "/images/news-phase2-gg.jpg", alt: { en: "Site plan review" }, brief: "Engineers reviewing site plans on site" } },
   { id: "n-2", slug: "investor-delegation-visit", kind: "news", category: "Investment", date: "2026-11-27", title: { en: "Investor delegation tours available factory sheds" }, excerpt: { en: "A delegation of manufacturers visited the park to assess available sheds and utilities." }, body: { en: "A delegation of manufacturers visited the park to assess available sheds and utilities. For further information, contact the Communications and Media office of the park." } },
   { id: "n-3", slug: "tenant-export-milestone", kind: "news", category: "Tenants", date: "2026-11-14", title: { en: "Tenant leather manufacturer completes first export shipment" }, excerpt: { en: "Blue Nile Leather Works has shipped its first consignment of leather bags and small leather goods to buyers abroad, produced entirely in the park." }, body: { en: "Blue Nile Leather Works has shipped its first consignment of leather bags and small leather goods to buyers abroad, produced entirely in the park. For further information, contact the Communications and Media office of the park." } },
   { id: "n-4", slug: "digital-services-launch", kind: "press", category: "Press", date: "2026-11-02", title: { en: "Park launches digital services for investors and tenants" }, excerpt: { en: "Investors and tenants can now submit applications and service requests online." }, body: { en: "Investors and tenants can now submit applications and service requests online. For further information, contact the Communications and Media office of the park." } },

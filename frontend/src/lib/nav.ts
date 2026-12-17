@@ -55,7 +55,7 @@ export const mainNav: NavItem[] = [
         links: [{ label: L("Location and Accessibility", "አካባቢ እና ተደራሽነት"), href: "/about/location", desc: L("Corridor, distances and access routes") }],
       },
     ],
-    featured: { title: L("Location and Accessibility"), body: L("On the Addis Ababa–Adama industrial corridor."), href: "/about/location", image: "/images/aerial.jpg", brief: "Aerial view of the park" },
+    featured: { title: L("Location and Accessibility"), body: L("On the Addis Ababa–Adama industrial corridor."), href: "/about/location", image: "/images/aerial-gg.jpg", brief: "Aerial view of the park" },
   },
   {
     id: "investment",
@@ -89,7 +89,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    featured: { title: L("Available Factory Sheds", "ያሉ የፋብሪካ ሼዶች"), body: L("Phase I sheds from 1,100 m², ready for fit-out."), href: "/investment/sheds", image: "/images/infra-sheds.jpg", brief: "Row of factory sheds" },
+    featured: { title: L("Available Factory Sheds", "ያሉ የፋብሪካ ሼዶች"), body: L("Phase I sheds from 1,100 m², ready for fit-out."), href: "/investment/sheds", image: "/images/infra-sheds-gg.jpg", brief: "Row of factory sheds" },
   },
   {
     id: "infrastructure",
@@ -123,7 +123,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    featured: { title: L("Industrial Park Layout"), body: L("Explore zones, sheds and utilities on the site plan."), href: "/infrastructure/layout", image: "/images/aerial.jpg", brief: "Aerial / site plan" },
+    featured: { title: L("Industrial Park Layout"), body: L("Explore zones, sheds and utilities on the site plan."), href: "/infrastructure/layout", image: "/images/aerial-gg.jpg", brief: "Aerial / site plan" },
   },
   {
     id: "sectors",

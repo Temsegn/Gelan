@@ -20,7 +20,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
   const stories = news.filter((n) => n.kind === "news" || n.kind === "press");
   const [lead, ...rest] = stories;
   const notices = news.filter((n) => n.kind === "announcement");
-  const leadImg = lead.image?.src ?? "/images/news-lead.jpg";
+  const leadImg = lead.image?.src ?? "/images/news-lead-gg.jpg";
   const sect = (k: string) => (k === "press" ? "press" : k === "announcement" ? "announcements" : k === "event" ? "events" : "news");
   return (
     <>
