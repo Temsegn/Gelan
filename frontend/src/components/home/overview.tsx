@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Photo } from "@/components/shared/photo";
-import { FadeUp, Parallax, WordScrub } from "@/components/motion/primitives";
+import { FadeUp, Parallax } from "@/components/motion/primitives";
 import { photoAvailable } from "@/lib/photos.server";
 import { SectionMark } from "./section-mark";
 
@@ -17,14 +17,13 @@ export async function Overview() {
   const inset = "/images/shed-interior.jpg";
 
   return (
-    <section id="overview" className="relative scroll-mt-24 bg-white py-24 lg:py-36">
+    <section id="overview" className="relative scroll-mt-24 bg-white py-20 lg:py-28">
       <div className="container-gg">
         <SectionMark index="01" label={t("overviewEyebrow")} />
 
-        <WordScrub
-          text={t("overviewStatement")}
-          className="display-lg mt-10 max-w-[24ch] text-[clamp(30px,4.2vw,64px)] text-primary"
-        />
+        <p className="display-lg mt-6 max-w-[28ch] text-[clamp(26px,3.2vw,48px)] leading-[1.12] text-primary">
+          {t("overviewStatement")}
+        </p>
 
         <div className="mt-20 grid gap-14 lg:mt-28 lg:grid-cols-12 lg:gap-6">
           {/* Layered photography */}
