@@ -59,7 +59,7 @@ export const mainNav: NavItem[] = [
   },
   {
     id: "investment",
-    label: L("Invest", "ኢንቨስትመንት"),
+    label: L("Investment", "ኢንቨስትመንት"),
     href: "/investment",
     groups: [
       {
@@ -127,7 +127,7 @@ export const mainNav: NavItem[] = [
   },
   {
     id: "sectors",
-    label: L("Sectors", "ዘርፎች"),
+    label: L("Industrial Sectors", "የኢንዱስትሪ ዘርፎች"),
     href: "/sectors",
     groups: [
       {
@@ -150,8 +150,8 @@ export const mainNav: NavItem[] = [
     featured: { title: L("Agro-Processing and Food Production"), body: L("A priority sector for the park."), href: "/sectors/agro-processing", image: "/images/sector-agro.jpg", brief: "Food processing line" },
   },
   {
-    id: "services",
-    label: L("Services", "አገልግሎቶች"),
+    id: "tenants",
+    label: L("Investors & Tenants", "ባለሀብቶች እና ተከራዮች"),
     href: "/services",
     groups: [
       {
@@ -170,36 +170,17 @@ export const mainNav: NavItem[] = [
           { label: L("Utility Connection Requests", "የአገልግሎት ግንኙነት"), href: "/services/utilities" },
           { label: L("Construction and Installation", "ግንባታ እና ተከላ"), href: "/services/construction" },
           { label: L("Tenant Aftercare", "ድህረ-እንክብካቤ"), href: "/services/aftercare" },
+          { label: L("Tenant Registration", "የተከራይ ምዝገባ"), href: "/register?type=tenant" },
+          { label: L("Tenant Guidelines", "የተከራዮች መመሪያ"), href: "/tenants/guidelines" },
         ],
       },
       {
-        title: L("Support", "ድጋፍ"),
-        links: [
-          { label: L("Submit a Service Request", "የአገልግሎት ጥያቄ"), href: "/services/request" },
-          { label: L("Customer Support and Complaints", "ድጋፍ እና ቅሬታ"), href: "/helpdesk" },
-        ],
-      },
-    ],
-  },
-  {
-    id: "tenants",
-    label: L("Tenants", "ተከራዮች"),
-    href: "/tenants",
-    groups: [
-      {
-        title: L("Directory", "ማውጫ"),
+        title: L("Directory and Support", "ማውጫ እና ድጋፍ"),
         links: [
           { label: L("Tenant Directory", "የተከራዮች ማውጫ"), href: "/tenants" },
           { label: L("Manufacturing Activities", "የማምረቻ ሥራዎች"), href: "/tenants/activities" },
-          { label: L("Products and Services", "ምርቶች እና አገልግሎቶች"), href: "/marketplace" },
-        ],
-      },
-      {
-        title: L("For Tenants", "ለተከራዮች"),
-        links: [
-          { label: L("Tenant Registration", "የተከራይ ምዝገባ"), href: "/register?type=tenant" },
-          { label: L("Tenant Guidelines", "የተከራዮች መመሪያ"), href: "/tenants/guidelines" },
-          { label: L("Tenant Support Services", "የድጋፍ አገልግሎቶች"), href: "/services/aftercare" },
+          { label: L("Submit a Service Request", "የአገልግሎት ጥያቄ"), href: "/services/request" },
+          { label: L("Customer Support and Complaints", "ድጋፍ እና ቅሬታ"), href: "/helpdesk" },
         ],
       },
     ],
@@ -231,7 +212,7 @@ export const mainNav: NavItem[] = [
   },
   {
     id: "media",
-    label: L("News & Media", "ዜና"),
+    label: L("News & Resources", "ዜና እና ሰነዶች"),
     href: "/media",
     groups: [
       {

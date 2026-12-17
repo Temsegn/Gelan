@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Ethiopic, Noto_Serif_Ethiopic, Source_Serif_4 } from "next/font/google";
+import { Geist_Mono, Inter, Manrope, Noto_Sans_Ethiopic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,9 +8,11 @@ import { cn } from "@/lib/utils";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sourceSerif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap" });
+/** Display face: a contemporary grotesk with institutional weight. */
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+/** Survey labels: coordinates, section indices, technical readouts. */
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 const notoSansEthiopic = Noto_Sans_Ethiopic({ subsets: ["ethiopic"], variable: "--font-noto-sans-ethiopic", display: "swap", preload: false });
-const notoSerifEthiopic = Noto_Serif_Ethiopic({ subsets: ["ethiopic"], variable: "--font-noto-serif-ethiopic", display: "swap", preload: false });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -42,7 +44,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html
       lang={locale}
       dir={meta.dir}
-      className={cn(inter.variable, sourceSerif.variable, notoSansEthiopic.variable, notoSerifEthiopic.variable)}
+      className={cn(inter.variable, manrope.variable, geistMono.variable, notoSansEthiopic.variable)}
     >
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

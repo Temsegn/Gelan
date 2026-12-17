@@ -27,7 +27,10 @@
   --color-info: var(--gg-info);
 
   --font-sans: var(--font-inter), var(--font-noto-sans-ethiopic), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), var(--font-noto-serif-ethiopic), ui-serif, Georgia, serif;
+  /* "serif" is kept as the token name used across the codebase; it now maps to the display grotesk. */
+  --font-serif: var(--font-manrope), var(--font-noto-sans-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-noto-sans-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-xs: 2px;
   --radius-sm: 2px;
@@ -53,8 +56,8 @@
   h1, h2, h3, h4 {
     @apply font-serif text-primary;
     font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
   }
   ::selection {
     background: var(--gg-primary);
@@ -85,6 +88,27 @@
   .eyebrow {
     @apply text-[12px] font-semibold uppercase text-leaf;
     letter-spacing: 0.16em;
+  }
+  /* Survey label — section indices, coordinates, technical readouts */
+  .survey {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Display scale for the homepage */
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
   }
   .lead {
     @apply text-[19px] leading-[1.6] text-ink-soft;
@@ -225,4 +249,21 @@ html.lenis, html.lenis body { height: auto; }
 
 @media print {
   aside, header, .print\:hidden { display: none !important; }
+}
+
+/* Homepage hero: slide progress and scroll cue */
+.hero-progress {
+  transform-origin: left;
+  animation: heroProgress linear both;
+}
+@keyframes heroProgress {
+  from { transform: translateY(-50%) scaleX(0); }
+  to { transform: translateY(-50%) scaleX(1); }
+}
+.scroll-cue {
+  animation: scrollCue 2.4s var(--ease-gg) infinite;
+}
+@keyframes scrollCue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(260%); }
 }

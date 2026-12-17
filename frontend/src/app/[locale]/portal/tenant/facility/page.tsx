@@ -28,7 +28,7 @@ export default function Page() {
               { label: "Water meter", value: `WM-${shed.code}` },
               { label: "Electricity meter", value: `EM-${shed.code}` },
               { label: "Lease start", value: `1 March ${tenant?.since ?? 2023}` },
-              { label: "Lease term", value: "10 years (sample)" },
+              { label: "Lease term", value: "10 years" },
             ]}
           />
         </Panel>

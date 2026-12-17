@@ -63,13 +63,20 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
   // Close on route change
   useEffect(() => setOpenId(null), [pathname]);
 
+  // Homepage: the header floats transparent over the cinematic hero, then settles into a solid bar.
+  const isHome = pathname === "/";
+  const [overHero, setOverHero] = useState(isHome);
+
   // Compact on scroll
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 24);
+    const onScroll = () => {
+      setCompact(window.scrollY > 24);
+      setOverHero(isHome && window.scrollY < window.innerHeight * 0.82);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
   // Esc + ⌘K
   useEffect(() => {
@@ -118,6 +125,7 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
   );
 
   const active = nav.find((n) => n.id === openId);
+  const light = overHero && !openId;
 
   return (
     <>
@@ -125,8 +133,15 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
         {t.skip}
       </a>
 
+      <div className={cn(isHome ? "fixed inset-x-0 top-0 z-50" : "contents")}>
       {/* Utility bar */}
-      <div className="hidden bg-primary-deep text-[13px] text-white/75 md:block">
+      <div
+        className={cn(
+          "hidden overflow-hidden text-[13px] text-white/75 transition-[height,background-color] duration-500 ease-[var(--ease-gg)] md:block",
+          isHome ? (compact ? "h-0" : "h-9") : "h-9",
+          light ? "border-b border-white/15 bg-transparent" : "bg-primary-deep",
+        )}
+      >
         <div className="container-gg flex h-9 items-center justify-end gap-7">
           <a href={`tel:${t.phone.replace(/\s/g, "")}`} className="mr-auto inline-flex items-center gap-2 hover:text-white">
             <Phone aria-hidden className="size-3.5" strokeWidth={1.5} />
@@ -142,7 +157,12 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
 
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 border-b border-rule bg-white"
+        data-overlay={light || undefined}
+        className={cn(
+          "z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ease-[var(--ease-gg)]",
+          isHome ? "relative" : "sticky top-0",
+          light ? "border-white/15 bg-transparent" : "border-rule bg-white",
+        )}
         onPointerLeave={(e) => e.pointerType === "mouse" && closeWithIntent()}
         onPointerEnter={clear}
       >
@@ -153,7 +173,7 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
           )}
         >
           <Link href="/" aria-label={t.siteName} className="shrink-0">
-            <Logo name={t.siteName} compact={compact} />
+            <Logo name={t.siteName} compact={compact} light={light} />
           </Link>
 
           <nav aria-label="Main" className="hidden h-full flex-1 xl:block">
@@ -174,16 +194,18 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
                       onPointerEnter={(e) => e.pointerType === "mouse" && openWithIntent(item.id)}
                       onKeyDown={(e) => onTriggerKey(e, i)}
                       className={cn(
-                        "relative flex items-center gap-1 whitespace-nowrap px-2.5 text-[14.5px] font-medium text-ink transition-colors 2xl:px-3.5 2xl:text-[15px]",
-                        "after:absolute after:inset-x-2.5 2xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-leaf after:transition-transform after:duration-300",
-                        (isOpen || isCurrent) && "text-primary after:scale-x-100",
+                        "relative flex items-center gap-1 whitespace-nowrap px-2.5 text-[14.5px] font-medium transition-colors 2xl:px-3.5 2xl:text-[15px]",
+                        "after:absolute after:inset-x-2.5 2xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300",
+                        light ? "text-white/90 hover:text-white after:bg-accent" : "text-ink after:bg-leaf",
+                        (isOpen || isCurrent) && !light && "text-primary",
+                        (isOpen || isCurrent) && "after:scale-x-100",
                       )}
                     >
                       {item.label}
                       <ChevronDown
                         aria-hidden
                         strokeWidth={1.5}
-                        className={cn("size-3.5 text-subtle transition-transform duration-200", isOpen && "rotate-180")}
+                        className={cn("size-3.5 transition-transform duration-200", light ? "text-white/60" : "text-subtle", isOpen && "rotate-180")}
                       />
                     </button>
                   </li>
@@ -197,19 +219,19 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label={`${t.search} (Ctrl+K)`}
-              className="grid size-10 place-items-center text-ink hover:text-primary"
+              className={cn("grid size-10 place-items-center", light ? "text-white hover:text-accent" : "text-ink hover:text-primary")}
             >
               <Search aria-hidden className="size-[18px]" strokeWidth={1.5} />
             </button>
-            <Link href="/portal/tenant" className="link-draw hidden whitespace-nowrap pb-0.5 text-[15px] font-medium text-ink min-[1700px]:inline">
+            <Link href="/portal/tenant" className={cn("link-draw hidden whitespace-nowrap pb-0.5 text-[15px] font-medium min-[1700px]:inline", light ? "text-white" : "text-ink")}>
               {t.tenantPortal}
             </Link>
-            <Button asChild size="sm" className="hidden h-10 md:inline-flex">
+            <Button asChild size="sm" variant={light ? "accent" : "primary"} className="hidden h-10 md:inline-flex">
               <Link href="/portal/investor">
                 {t.investorPortal} <span aria-hidden className="arrow">→</span>
               </Link>
             </Button>
-            <MobileMenu nav={nav} t={t} />
+            <MobileMenu nav={nav} t={t} light={light} />
           </div>
         </div>
 
@@ -228,6 +250,7 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
         ))}
         {active && <div aria-hidden className="fixed inset-x-0 bottom-0 top-full -z-10 hidden bg-ink/20 xl:block" />}
       </header>
+      </div>
 
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} t={t} />
     </>
@@ -281,7 +304,7 @@ function MegaPanel({ item, placeholderLabel }: { item: ResolvedNavItem; placehol
   );
 }
 
-function MobileMenu({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderStrings }) {
+function MobileMenu({ nav, t, light }: { nav: ResolvedNavItem[]; t: HeaderStrings; light?: boolean }) {
   const [open, setOpen] = useState(false);
   const [level, setLevel] = useState<ResolvedNavItem | null>(null);
   const pathname = usePathname();
@@ -292,7 +315,7 @@ function MobileMenu({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderStrings }) {
 
   return (
     <Dialog.Root open={open} onOpenChange={(o) => { setOpen(o); if (!o) setLevel(null); }}>
-      <Dialog.Trigger aria-label={t.menu} className="grid size-10 place-items-center text-ink xl:hidden">
+      <Dialog.Trigger aria-label={t.menu} className={cn("grid size-10 place-items-center xl:hidden", light ? "text-white" : "text-ink")}>
         <Menu aria-hidden className="size-6" strokeWidth={1.5} />
       </Dialog.Trigger>
       <Dialog.Portal>

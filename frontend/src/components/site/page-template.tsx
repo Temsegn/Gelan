@@ -52,7 +52,10 @@ export function PageHero({ crumbs, eyebrow, title, lead, image, children }: { cr
 
 /** Section siblings from the main navigation, for the side rail. */
 export function sectionLinks(href: string, locale: string) {
-  const item = mainNav.find((n) => href === n.href || href.startsWith(n.href + "/"));
+  const under = (base: string) => href === base || href.startsWith(base + "/");
+  const item =
+    mainNav.find((n) => under(n.href)) ??
+    mainNav.find((n) => n.groups.some((g) => g.links.some((l) => under(l.href.split("?")[0]))));
   if (!item) return null;
   return { title: loc(item.label, locale), links: item.groups.flatMap((g) => g.links).map((l) => ({ label: loc(l.label, locale), href: l.href })) };
 }

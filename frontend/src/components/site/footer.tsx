@@ -1,9 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { localeMeta, locales } from "@/i18n/routing";
 import { loc } from "@/lib/utils";
 import { contact, portals } from "@/mocks/data/park";
 import { Logo } from "./logo";
 
+/** Institutional footer: closing invitation, navigation, languages, legal, and a full-width wordmark. */
 export async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("footer");
@@ -17,7 +19,7 @@ export async function Footer() {
         ["Infrastructure", "/infrastructure"],
         ["Industrial Sectors", "/sectors"],
         ["Tenant Directory", "/tenants"],
-        ["News and Media", "/media"],
+        ["News and Resources", "/media"],
       ],
     },
     {
@@ -46,8 +48,26 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="relative isolate overflow-hidden bg-primary text-white/75">
-      <div className="container-gg grid gap-14 py-20 lg:grid-cols-12">
+    <footer className="relative overflow-hidden bg-[#071f13] text-white/70">
+      {/* Closing invitation */}
+      <div className="border-b border-white/10">
+        <div className="container-gg grid gap-8 py-16 md:py-20 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="survey text-accent">{t("ctaKicker")}</p>
+            <p className="display-lg mt-5 text-[clamp(30px,3.6vw,54px)] text-white">{t("ctaTitle")}</p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            <Link href="/investment/inquiry" className="arrow-nudge inline-flex h-14 items-center gap-3 bg-accent px-7 text-[15px] font-semibold text-ink transition-colors hover:bg-white">
+              {t("ctaPrimary")} <span aria-hidden className="arrow">→</span>
+            </Link>
+            <Link href="/contact" className="inline-flex h-14 items-center border border-white/30 px-7 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink">
+              {t("ctaSecondary")}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-gg grid gap-14 py-16 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
           <Logo name={m("siteName")} light />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed">{t("statement")}</p>
@@ -60,7 +80,7 @@ export async function Footer() {
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:col-span-8">
           {columns.map((c) => (
             <div key={c.title}>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-lime">{c.title}</p>
+              <p className="survey text-lime">{c.title}</p>
               <ul className="mt-5 space-y-2.5 text-[14px]">
                 {c.links.map(([label, href]) => (
                   <li key={href + label}>
@@ -72,6 +92,24 @@ export async function Footer() {
           ))}
         </div>
       </div>
+
+      {/* Languages */}
+      <div className="container-gg">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 py-5 text-[13px]">
+          <span className="survey text-white/40">{t("languages")}</span>
+          {locales.map((l) => (
+            <Link key={l} href="/" locale={l} lang={l} className={l === locale ? "text-white" : "hover:text-white"} aria-current={l === locale ? "true" : undefined}>
+              {localeMeta[l].native}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Wordmark */}
+      <div aria-hidden className="container-gg select-none pt-4">
+        <p className="display-xl whitespace-nowrap text-[clamp(64px,15.5vw,236px)] leading-[0.8] text-white/[0.06]">Gelan Gura</p>
+      </div>
+
       <div className="border-t border-white/10">
         <div className="container-gg flex flex-col gap-4 py-6 text-[13px] md:flex-row md:items-center md:justify-between">
           <p>{t("rights", { year: new Date().getFullYear() })}</p>
@@ -79,6 +117,7 @@ export async function Footer() {
             <li><Link href="/privacy" className="hover:text-white">{t("privacy")}</Link></li>
             <li><Link href="/terms" className="hover:text-white">{t("terms")}</Link></li>
             <li><Link href="/accessibility" className="hover:text-white">{t("accessibility")}</Link></li>
+            <li><Link href="/credits" className="hover:text-white">{t("credits")}</Link></li>
             <li><Link href="/sitemap.xml" className="hover:text-white">{t("sitemap")}</Link></li>
           </ul>
           <ul className="flex gap-5" aria-label="Social media">
@@ -87,7 +126,6 @@ export async function Footer() {
             ))}
           </ul>
         </div>
-        <p className="container-gg pb-6 text-[12px] text-white/40"><Link href="/credits" className="text-white/70 underline underline-offset-2 hover:text-white">Photo credits</Link></p>
       </div>
     </footer>
   );
