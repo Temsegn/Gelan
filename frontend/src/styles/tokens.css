@@ -1,0 +1,41 @@
+/*
+ * Gelan Gura Industrial Park — brand tokens
+ *
+ * Palette taken from the supplied brand reference (forest green, leaf green,
+ * fresh lime, harvest gold on a soft mint paper). Change values here only —
+ * every component reads from these variables.
+ */
+:root {
+  /* Forest green — institutional primary */
+  --gg-primary: #0f4a2a;
+  --gg-primary-deep: #0a3520;
+  --gg-primary-tint: #e4f1df;
+
+  /* Leaf green & lime — secondary brand greens (icons, active marks, highlights) */
+  --gg-leaf: #2f8b4a;
+  --gg-lime: #9bd26c;
+
+  /* Harvest gold — CTAs, key figures, dates */
+  --gg-accent: #e8ae2e;
+  --gg-accent-deep: #c98f14;
+
+  /* Ink & paper (green-tinted) */
+  --gg-ink: #0b2618;
+  --gg-ink-soft: #2a4234;
+  --gg-paper: #f5fbf1;
+
+  /* Deep forest for large dark surfaces (footer, banners) */
+  --gg-forest-band: #0f4a2a;
+
+  /* Neutrals */
+  --gg-muted: #55665b;
+  --gg-subtle: #84948a;
+  --gg-rule: #dde7d8;
+  --gg-rule-strong: #c3d2bd;
+
+  /* Status */
+  --gg-success: #2f8b4a;
+  --gg-warning: #a86b12;
+  --gg-danger: #a53a2f;
+  --gg-info: #2d5a85;
+}

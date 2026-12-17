@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/*
+ * Theme mapping — Tailwind utilities read from the brand tokens in tokens.css.
+ * Swap palette in tokens.css only.
+ */
+@theme inline {
+  --color-ink: var(--gg-ink);
+  --color-ink-soft: var(--gg-ink-soft);
+  --color-paper: var(--gg-paper);
+  --color-white: #ffffff;
+  --color-primary: var(--gg-primary);
+  --color-primary-deep: var(--gg-primary-deep);
+  --color-primary-tint: var(--gg-primary-tint);
+  --color-accent: var(--gg-accent);
+  --color-accent-deep: var(--gg-accent-deep);
+  --color-leaf: var(--gg-leaf);
+  --color-lime: var(--gg-lime);
+  --color-rule: var(--gg-rule);
+  --color-rule-strong: var(--gg-rule-strong);
+  --color-muted: var(--gg-muted);
+  --color-subtle: var(--gg-subtle);
+  --color-success: var(--gg-success);
+  --color-warning: var(--gg-warning);
+  --color-danger: var(--gg-danger);
+  --color-info: var(--gg-info);
+
+  --font-sans: var(--font-inter), var(--font-noto-sans-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-serif-ethiopic), ui-serif, Georgia, serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --shadow-float: 0 12px 32px -12px rgb(15 74 42 / 0.16), 0 2px 6px -2px rgb(15 74 42 / 0.08);
+
+  --ease-gg: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans;
+    font-size: 17px;
+    line-height: 1.65;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-primary;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  ::selection {
+    background: var(--gg-primary);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gg-accent);
+    outline-offset: 2px;
+  }
+  /* Ethiopic script needs more air */
+  :lang(am), :lang(ti) {
+    line-height: 1.8;
+  }
+  :lang(am) h1, :lang(am) h2, :lang(am) h3, :lang(ti) h1, :lang(ti) h2, :lang(ti) h3 {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+}
+
+@layer components {
+  .container-gg {
+    @apply mx-auto w-full px-6 md:px-10;
+    max-width: 1320px;
+  }
+  .section {
+    @apply py-[72px] lg:py-[120px];
+  }
+  .eyebrow {
+    @apply text-[12px] font-semibold uppercase text-leaf;
+    letter-spacing: 0.16em;
+  }
+  .lead {
+    @apply text-[19px] leading-[1.6] text-ink-soft;
+    max-width: 62ch;
+  }
+  .prose-gg {
+    max-width: 70ch;
+  }
+  .prose-gg p + p {
+    margin-top: 1.1em;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Underline-draw text link */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 420ms var(--ease-gg);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Arrow nudge */
+  .arrow-nudge .arrow {
+    display: inline-block;
+    transition: transform 380ms var(--ease-gg);
+  }
+  .arrow-nudge:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* Image zoom inside fixed frame */
+  .img-frame {
+    overflow: hidden;
+    position: relative;
+  }
+  .img-frame > img,
+  .img-frame > .img-fill {
+    transition: transform 1100ms var(--ease-gg);
+  }
+  .group:hover .img-frame > img,
+  .group:hover .img-frame > .img-fill {
+    transform: scale(1.045);
+  }
+
+  /* Hide scrollbar for rails */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* One-time reveal (applied by Reveal component) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1000ms var(--ease-gg), transform 1000ms var(--ease-gg);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Page enter — every public navigation eases in */
+.page-enter {
+  animation: pageIn 700ms var(--ease-gg) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Smooth colour/background changes everywhere interactive (base layer, so utilities still win) */
+@layer base {
+  a, button, input, select, textarea, summary {
+    transition-property: color, background-color, border-color, outline-color, box-shadow, opacity;
+    transition-duration: 260ms;
+    transition-timing-function: var(--ease-gg);
+  }
+}
+
+/* Brand leaves — a slow, barely-there sway */
+.leaf-drift { animation: leafDrift 14s ease-in-out infinite alternate; }
+@keyframes leafDrift {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(2deg); }
+}
+
+@keyframes megaIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Map marker — square institutional pin */
+.gg-marker {
+  width: 18px;
+  height: 18px;
+  background: var(--gg-primary);
+  border: 3px solid #fff;
+  outline: 1px solid var(--gg-primary);
+  cursor: pointer;
+}
+.maplibregl-popup-content {
+  border-radius: 2px !important;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 8px 12px !important;
+}
+
+/* CMS rich text */
+.prose-cms h2 { font-family: var(--font-serif); font-size: 1.4em; font-weight: 600; margin: 1em 0 .4em; }
+.prose-cms p { margin: 0 0 .9em; }
+.prose-cms ul { list-style: disc; padding-left: 1.4em; margin: 0 0 .9em; }
+.prose-cms ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 .9em; }
+.prose-cms blockquote { border-left: 2px solid var(--gg-accent); padding-left: 1em; color: var(--gg-ink-soft); margin: 0 0 .9em; }
+.prose-cms a { color: var(--gg-primary); text-decoration: underline; }
+
+@media print {
+  aside, header, .print\:hidden { display: none !important; }
+}
