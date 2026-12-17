@@ -26,7 +26,7 @@ export function crumbsFor(path: string, title: string, locale: string): Crumb[] 
 
 const ctas: Record<NonNullable<ContentPage["cta"]>, { title: string; body: string; href: string; label: string }> = {
   invest: { title: "Talk to the investment office", body: "Submit an inquiry and receive a reference number to track the response.", href: "/investment/inquiry", label: "Make an inquiry" },
-  tenant: { title: "Already a tenant?", body: "Submit and track service requests, documents and messages in the Tenant Portal.", href: "/portal/tenant", label: "Open Tenant Portal" },
+  tenant: { title: "Already a company in the park?", body: "Submit and track service requests, documents and messages in the Company Portal.", href: "/portal/tenant", label: "Open Company Portal" },
   contact: { title: "Contact the park", body: "Our departments respond during office hours, Monday to Friday.", href: "/contact", label: "Contact us" },
   market: { title: "Join the B2B marketplace", body: "Register as a supplier or buyer to list products and send inquiries.", href: "/register?type=supplier", label: "Register" },
   helpdesk: { title: "Need help?", body: "Submit a helpdesk ticket and track it with your reference number.", href: "/helpdesk", label: "Open helpdesk" },

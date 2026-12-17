@@ -43,7 +43,7 @@ export interface SideGroup {
 
 export const portalNames: Record<PortalId, string> = {
   investor: "Investor Portal",
-  tenant: "Tenant Portal",
+  tenant: "Company Portal",
   supplier: "B2B Marketplace",
   employee: "Employee Portal",
   admin: "Management & Back Office",

@@ -61,7 +61,7 @@ export default async function TenantPage({ params }: Props) {
           <h2 className="text-[28px]">About the company</h2>
           <div className="prose-cms mt-5">
             <p>{loc(t.description, locale)} The company operates from {t.shedCode ? `shed ${t.shedCode}` : "the park"} and has been a tenant since {t.since}.</p>
-            <p>Profile content is supplied and maintained by the company through the Tenant Portal and approved by Tenant Services before publication.</p>
+            <p>Profile content is supplied and maintained by the company through the Company Portal and approved by Tenant Services before publication.</p>
           </div>
         </section>
         <section className="mt-12">

@@ -9,7 +9,7 @@
     "search": "Search",
     "searchPlaceholder": "Search the site",
     "investorPortal": "Investor Portal",
-    "tenantPortal": "Tenant Portal",
+    "tenantPortal": "Company Portal",
     "employeePortal": "Employee Portal",
     "helpdesk": "Helpdesk",
     "contact": "Contact",
@@ -23,7 +23,8 @@
     "access": "Access",
     "inquire": "Make an inquiry",
     "placeholderPhoto": "Photograph required",
-    "translationPending": "Translation pending — showing English"
+    "translationPending": "Translation pending — showing English",
+    "signIn": "Sign in"
   },
   "home": {
     "heroIntro": "Serviced land, ready-built factory sheds and a single point of service for manufacturers, on the Addis Ababa–Adama industrial corridor.",

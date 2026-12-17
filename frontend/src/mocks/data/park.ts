@@ -91,7 +91,7 @@ export const portals: PortalLink[] = [
   },
   {
     id: "tenant",
-    name: { en: "Tenant Portal", am: "የተከራዮች ፖርታል" },
+    name: { en: "Company Portal", am: "የኩባንያዎች ፖርታል" },
     audience: { en: "Companies operating in the park", am: "በፓርኩ ውስጥ የሚሠሩ ድርጅቶች" },
     description: {
       en: "Request utilities and maintenance, manage your profile and receive notices.",
@@ -118,16 +118,6 @@ export const portals: PortalLink[] = [
       am: "ጥያቄ ወይም ቅሬታ ያስገቡ እና እስከ መፍትሄ ይከታተሉ።",
     },
     href: "/helpdesk",
-  },
-  {
-    id: "employee",
-    name: { en: "Employee Portal", am: "የሠራተኞች ፖርታል" },
-    audience: { en: "Park staff only", am: "ለፓርኩ ሠራተኞች ብቻ" },
-    description: {
-      en: "Internal notices, staff directory, leave requests and documents.",
-      am: "የውስጥ ማስታወቂያዎች፣ የሠራተኞች ማውጫ እና የፈቃድ ጥያቄዎች።",
-    },
-    href: "/portal/employee",
   },
 ];
 

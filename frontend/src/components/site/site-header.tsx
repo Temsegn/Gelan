@@ -28,6 +28,7 @@ export interface HeaderStrings {
   investorPortal: string;
   tenantPortal: string;
   employeePortal: string;
+  signIn: string;
   helpdesk: string;
   contact: string;
   menu: string;
@@ -156,7 +157,6 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
             ))}
           <Link href="/contact" className="hover:text-white">{t.contact}</Link>
           <Link href="/helpdesk" className="hover:text-white">{t.helpdesk}</Link>
-          <Link href="/portal/employee" className="hover:text-white">{t.employeePortal}</Link>
           <span aria-hidden className="h-3.5 w-px bg-white/20" />
           <LanguageSwitcher label={t.language} className="hover:text-white" />
         </div>
@@ -230,12 +230,9 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
             >
               <Search aria-hidden className="size-[18px]" strokeWidth={1.5} />
             </button>
-            <Link href="/portal/tenant" className={cn("link-draw hidden whitespace-nowrap pb-0.5 text-[15px] font-medium min-[1700px]:inline", light ? "text-white" : "text-ink")}>
-              {t.tenantPortal}
-            </Link>
             <Button asChild size="sm" variant={light ? "accent" : "primary"} className="hidden h-10 md:inline-flex">
-              <Link href="/portal/investor">
-                {t.investorPortal} <span aria-hidden className="arrow">→</span>
+              <Link href="/login">
+                {t.signIn} <span aria-hidden className="arrow">→</span>
               </Link>
             </Button>
             <MobileMenu nav={nav} t={t} light={light} />
@@ -375,13 +372,9 @@ function MobileMenu({ nav, t, light }: { nav: ResolvedNavItem[]; t: HeaderString
           </div>
 
           <div className="shrink-0 space-y-3 border-t border-rule bg-paper px-6 py-5">
-            <div className="grid grid-cols-2 gap-3">
-              <Button asChild size="md"><Link href="/portal/investor">{t.investorPortal}</Link></Button>
-              <Button asChild size="md" variant="outline"><Link href="/portal/tenant">{t.tenantPortal}</Link></Button>
-            </div>
+            <Button asChild size="md" className="w-full"><Link href="/login">{t.signIn}</Link></Button>
             <div className="flex items-center justify-between text-[14px] text-muted">
               <Link href="/helpdesk">{t.helpdesk}</Link>
-              <Link href="/portal/employee">{t.employeePortal}</Link>
               <LanguageSwitcher label={t.language} align="end" />
             </div>
           </div>

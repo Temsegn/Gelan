@@ -1,10 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Photo } from "@/components/shared/photo";
-import { Eyebrow } from "@/components/shared/section-header";
 import { mainNav } from "@/lib/nav";
-import { photoAvailable } from "@/lib/photos.server";
 import { cn, loc } from "@/lib/utils";
 
 export interface Crumb {
@@ -12,11 +9,11 @@ export interface Crumb {
   href?: string;
 }
 
-/** Inner page header: breadcrumb, eyebrow, serif H1, lead, optional 21:9 image. */
-export function PageHero({ crumbs, eyebrow, title, lead, image, children }: { crumbs: Crumb[]; eyebrow?: string; title: string; lead?: string; image?: { src: string; alt: string; brief: string }; children?: React.ReactNode }) {
+/** Inner page header: breadcrumb and title only. eyebrow, lead and image are accepted for compatibility but not shown. */
+export function PageHero({ crumbs, title, children }: { crumbs: Crumb[]; eyebrow?: string; title: string; lead?: string; image?: { src: string; alt: string; brief: string }; children?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden border-b border-rule bg-paper">
-      <div className="container-gg relative pb-14 pt-10 lg:pb-20 lg:pt-12">
+    <section className="border-b border-rule bg-paper">
+      <div className="container-gg pb-8 pt-7 lg:pb-10 lg:pt-8">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">
             <li>
@@ -34,18 +31,9 @@ export function PageHero({ crumbs, eyebrow, title, lead, image, children }: { cr
             ))}
           </ol>
         </nav>
-        <div className="mt-10 max-w-[900px]">
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="mt-5 text-[38px] leading-[1.1] md:text-[52px]">{title}</h1>
-          {lead && <p className="lead mt-6">{lead}</p>}
-          {children}
-        </div>
+        <h1 className="mt-4 max-w-[900px] text-[30px] leading-[1.15] md:text-[38px]">{title}</h1>
+        {children && <div className="mt-5">{children}</div>}
       </div>
-      {image && (
-        <div className="container-gg pb-0">
-          <Photo src={image.src} alt={image.alt} brief={image.brief} available={photoAvailable(image.src)} ratio="21/9" sizes="(min-width: 1320px) 1320px, 100vw" className="-mb-px" />
-        </div>
-      )}
     </section>
   );
 }

@@ -125,5 +125,5 @@ export const faqs: Faq[] = [
   { id: "f-1", topic: "investment", q: { en: "Who can invest in the park?" }, a: { en: "Domestic and foreign investors in eligible manufacturing sectors may apply, subject to the park's eligibility criteria and applicable national investment law." } },
   { id: "f-2", topic: "investment", q: { en: "How do I apply for a factory shed?" }, a: { en: "Submit an investment inquiry online, register in the Investor Portal, then complete the application with the required documents. You can track progress using your reference number." } },
   { id: "f-3", topic: "investment", q: { en: "Which incentives are available?" }, a: { en: "Incentives are determined by national investment regulations. The investment office will confirm applicable incentives for your project." } },
-  { id: "f-4", topic: "tenants", q: { en: "How do tenants request maintenance or utility services?" }, a: { en: "Through the Tenant Portal. Each request receives a reference number and can be tracked until completion." } },
+  { id: "f-4", topic: "tenants", q: { en: "How do tenants request maintenance or utility services?" }, a: { en: "Through the Company Portal. Each request receives a reference number and can be tracked until completion." } },
 ];

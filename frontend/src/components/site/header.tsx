@@ -41,6 +41,7 @@ export async function Header() {
         investorPortal: t("investorPortal"),
         tenantPortal: t("tenantPortal"),
         employeePortal: t("employeePortal"),
+        signIn: t("signIn"),
         helpdesk: t("helpdesk"),
         contact: t("contact"),
         menu: t("menu"),

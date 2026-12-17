@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const detail: Record<string, string[]> = {
-  power: ["Power is supplied from the national grid through the park's substation and distributed on a medium-voltage network to each shed and plot.", "Tenants request new connections or capacity changes through the Tenant Portal. Planned maintenance is announced in advance."],
+  power: ["Power is supplied from the national grid through the park's substation and distributed on a medium-voltage network to each shed and plot.", "Tenants request new connections or capacity changes through the Company Portal. Planned maintenance is announced in advance."],
   water: ["Industrial and domestic water is supplied through a treated water network with on-site storage.", "Consumption is metered per tenant."],
   roads: ["Internal roads are asphalt and designed for heavy goods vehicles, with turning space at each shed.", "The park connects to the national road network toward Addis Ababa and the Djibouti corridor."],
   wastewater: ["A central effluent treatment plant receives wastewater from tenants. Tenants with high-strength effluent may be required to pre-treat on site.", "Discharge standards follow national environmental regulations."],

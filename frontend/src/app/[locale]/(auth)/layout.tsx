@@ -16,7 +16,7 @@ export default async function AuthLayout({ children, params }: { children: React
           <p className="mt-5 max-w-[22ch] font-serif text-[38px] font-semibold leading-tight">One account for investors, tenants, suppliers and staff.</p>
           <ul className="mt-10 space-y-3 border-t border-white/20 pt-8 text-[15px] text-white/80">
             <li>Investor Portal — inquiries, applications, tracking</li>
-            <li>Tenant Portal — utilities, maintenance, billing</li>
+            <li>Company Portal — utilities, maintenance, billing</li>
             <li>B2B Marketplace — products and business inquiries</li>
             <li>Employee Portal and Back Office — staff only</li>
           </ul>

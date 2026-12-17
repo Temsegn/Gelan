@@ -184,7 +184,7 @@ export default function Page() {
               {(
                 [
                   ["Registered Investor", "Investor Portal — own inquiries, applications, requests and messages only"],
-                  ["Registered Tenant", "Tenant Portal — own company, facility, requests and billing"],
+                  ["Registered Tenant", "Company Portal — own company, facility, requests and billing"],
                   ["Manufacturer / Supplier", "B2B Marketplace — own products, received inquiries and connections"],
                   ["Public website visitor", "Public pages, inquiry and helpdesk forms, tracking by reference and email"],
                 ] as const
