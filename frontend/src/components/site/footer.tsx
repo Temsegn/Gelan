@@ -87,7 +87,7 @@ export async function Footer() {
             ))}
           </ul>
         </div>
-        <p className="container-gg pb-6 text-[12px] text-white/40"><Link href="/demo" className="text-white/70 underline underline-offset-2 hover:text-white">Explore all features →</Link> · <Link href="/credits" className="text-white/70 underline underline-offset-2 hover:text-white">Photo credits</Link></p>
+        <p className="container-gg pb-6 text-[12px] text-white/40"><Link href="/credits" className="text-white/70 underline underline-offset-2 hover:text-white">Photo credits</Link></p>
       </div>
     </footer>
   );

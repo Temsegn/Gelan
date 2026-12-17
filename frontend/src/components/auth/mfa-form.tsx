@@ -41,7 +41,7 @@ export function MfaForm() {
       <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-leaf">Two-step verification</p>
       <h1 className="mt-3 font-serif text-[32px] font-semibold">Enter your security code</h1>
       <p className="mt-2 text-[15px] text-muted">
-        {user.name}, open your authenticator app and enter the 6-digit code. <span className="text-subtle">(Demo: any 6 digits.)</span>
+        {user.name}, open your authenticator app and enter the 6-digit code.
       </p>
       <fieldset className="mt-8">
         <legend className="sr-only">Security code</legend>

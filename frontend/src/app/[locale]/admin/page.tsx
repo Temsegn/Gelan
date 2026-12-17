@@ -279,7 +279,7 @@ export default function ManagementDashboard() {
           </Panel>
         )}
 
-        <Panel title="Assigned to me" className="xl:col-span-2" actions={<Link href="/admin/features" className="text-[13px] text-primary hover:underline">All features →</Link>}>
+        <Panel title="Assigned to me" className="xl:col-span-2">
           <CaseMiniList cases={myQueue} viewer="staff" empty="Nothing is assigned to you right now." />
         </Panel>
       </div>

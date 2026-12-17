@@ -14,7 +14,7 @@ export function ForgotForm() {
         <h1 className="font-serif text-[32px] font-semibold">Check your email</h1>
         <p className="mt-3 text-[15px] text-muted">If an account exists for <strong className="text-ink">{email}</strong>, we sent a link to reset your password. The link expires in 30 minutes.</p>
         <p className="mt-6 text-[14px]">
-          Demo: <Link href="/reset-password" className="text-primary underline">open the reset link</Link>
+          <Link href="/login" className="text-primary underline">Back to sign in</Link>
         </p>
       </div>
     );

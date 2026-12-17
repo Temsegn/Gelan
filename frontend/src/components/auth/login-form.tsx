@@ -4,11 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Btn, Field, Input } from "@/components/portal/ui";
-import { allAccounts, findAccount, needsMfa, sessionClaims } from "@/lib/auth/access";
-import { homeFor, isStaff, roleLabels, type DemoUser } from "@/lib/auth/roles";
+import { findAccount, needsMfa, sessionClaims } from "@/lib/auth/access";
+import { homeFor, type DemoUser } from "@/lib/auth/roles";
 import { signInAs } from "@/lib/auth/session";
 import { useDB } from "@/lib/db/store";
-import { cn } from "@/lib/utils";
 
 export function LoginForm() {
   const router = useRouter();
@@ -48,9 +47,6 @@ export function LoginForm() {
     go(u);
   };
 
-  const accounts = allAccounts(db);
-  const external = accounts.filter((u) => !isStaff(u.role));
-  const staff = accounts.filter((u) => isStaff(u.role));
 
   return (
     <div>
@@ -81,31 +77,6 @@ export function LoginForm() {
         </div>
       </form>
 
-      <section className="mt-12 border-t border-rule pt-8" aria-labelledby="demo-accounts">
-        <h2 id="demo-accounts" className="font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-ink">Demo accounts</h2>
-        <p className="mt-1 text-[13px] text-muted">Choose an account to explore its portal. All demo passwords are <code className="bg-paper px-1">Demo@1234</code>. Or open the <Link href="/demo" className="text-primary underline">feature map</Link> to jump straight to any feature.</p>
-        {[{ title: "Investors, tenants and suppliers", list: external }, { title: "Park staff (back office)", list: staff }].map((grp) => (
-          <div key={grp.title} className="mt-5">
-            <p className="text-[12px] uppercase tracking-[0.1em] text-subtle">{grp.title}</p>
-            <ul className="mt-2 divide-y divide-rule border border-rule">
-              {grp.list.map((u) => (
-                <li key={u.id}>
-                  <button type="button" disabled={pending} onClick={() => go(u)} className={cn("flex w-full items-center justify-between gap-4 px-4 py-2.5 text-left transition-colors hover:bg-paper", pending && "opacity-60")}>
-                    <span>
-                      <span className="block text-[14px] font-medium">{roleLabels[u.role]}</span>
-                      <span className="block text-[12px] text-muted">{u.name}{u.org ? ` · ${u.org}` : ""}</span>
-                    </span>
-                    <span className="flex items-center gap-3 text-[12px] text-subtle">
-                      {!u.active ? <span className="text-danger">Suspended</span> : needsMfa(u) && <span>MFA</span>}
-                      <span aria-hidden>→</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
     </div>
   );
 }

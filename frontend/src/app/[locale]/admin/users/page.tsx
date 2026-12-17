@@ -26,7 +26,7 @@ export default function Page() {
     setInvite(false);
     setError("");
     setForm({ name: "", email: "", role: "content-editor", department: "" });
-    toast.success(`${form.name} can now sign in with ${form.email} and password Demo@1234`);
+    toast.success(`Account created for ${form.name}. Sign-in details sent to ${form.email}.`);
   };
 
   return (
@@ -83,7 +83,7 @@ export default function Page() {
         ]}
         filters={[{ key: "r", label: "Role", options: Object.keys(roleLabels), match: (u, v) => u.role === v }]}
       />
-      <Modal open={invite} onOpenChange={setInvite} title="Invite user" description="Creates the account straight away. The user signs in with their email and the password Demo@1234.">
+      <Modal open={invite} onOpenChange={setInvite} title="Invite user" description="The account is active immediately. The user receives an email with sign-in instructions.">
         <form className="space-y-4" onSubmit={submitInvite}>
           <Field label="Full name" htmlFor="iv-n" required><Input id="iv-n" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
           <Field label="Email" htmlFor="iv-e" required><Input id="iv-e" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>

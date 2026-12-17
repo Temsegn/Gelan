@@ -2,13 +2,11 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { Btn, Field, Input, Select } from "@/components/portal/ui";
-import { homeFor, userForRole } from "@/lib/auth/roles";
-import { signInAs } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 
 const types = [
@@ -41,12 +39,9 @@ export function RegisterForm() {
   const params = useSearchParams();
   const [type, setType] = useState<(typeof types)[number]["id"]>((params.get("type") as never) ?? "investor");
   const [done, setDone] = useState<string | null>(null);
-  const router = useRouter();
-  const [pending, start] = useTransition();
   const { register, handleSubmit, formState: { errors } } = useForm<Values>({ resolver: zodResolver(schema) });
 
   if (done) {
-    const role = type === "buyer" ? "supplier" : type;
     return (
       <div>
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-success">Account created</p>
@@ -54,25 +49,7 @@ export function RegisterForm() {
         <p className="mt-3 text-[15px] text-muted">
           We sent a verification link to <strong className="text-ink">{done}</strong>. {type === "tenant" ? "Tenant accounts are activated after the Tenant Services office confirms your lease." : "Follow the link to activate your account."}
         </p>
-        <div className="mt-8 border border-rule bg-paper p-5 text-[14px]">
-          <p className="font-medium">Demo</p>
-          <p className="mt-1 text-muted">Continue into the portal using the seeded {type} demo account.</p>
-          <Btn
-            className="mt-4"
-            variant="ink"
-            disabled={pending}
-            onClick={() =>
-              start(async () => {
-                const u = userForRole(role as never);
-                await signInAs(u.id, { role: u.role });
-                router.push(homeFor(u.role));
-                router.refresh();
-              })
-            }
-          >
-            Continue to portal →
-          </Btn>
-        </div>
+        <Link href="/login" className="mt-8 inline-block text-[15px] font-medium text-primary underline underline-offset-2">Go to sign in →</Link>
       </div>
     );
   }

@@ -86,7 +86,7 @@ export function TrackLookup({ compact }: { compact?: boolean }) {
 
       {!compact && examples.length > 0 && !found && (
         <div className="mt-10 text-[13px] text-muted">
-          <p className="font-medium text-ink-soft">Demo: try one of these</p>
+          <p className="font-medium text-ink-soft">Recent references</p>
           <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
             {examples.map((c) => (
               <li key={c.ref}>

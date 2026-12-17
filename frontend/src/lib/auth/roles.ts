@@ -101,8 +101,6 @@ export interface DemoUser {
   active: boolean;
   mfa: boolean;
   lastLogin: string;
-  /** Set when the System Administrator is previewing another portal as its account. */
-  previewBy?: string;
 }
 
 export const demoUsers: DemoUser[] = [

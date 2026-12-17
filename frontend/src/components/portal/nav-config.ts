@@ -120,7 +120,7 @@ export const portalNav: Record<Exclude<PortalId, "admin">, SideGroup[]> = {
 };
 
 const adminGroups: { title?: string; module: Module; links: SideLink[] }[] = [
-  { module: "dashboard", links: [{ label: "Management dashboard", href: "/admin", exact: true }, { label: "All features", href: "/admin/features" }] },
+  { module: "dashboard", links: [{ label: "Management dashboard", href: "/admin", exact: true }] },
   {
     title: "Investment",
     module: "investment",
@@ -184,16 +184,6 @@ const adminGroups: { title?: string; module: Module; links: SideLink[] }[] = [
 export function adminNavFor(role: Role, modules?: Module[]): SideGroup[] {
   const has = (m: Module) => (modules ? modules.includes(m) : can(role, m));
   const groups: SideGroup[] = adminGroups.filter((g) => has(g.module)).map(({ title, links }) => ({ title, links }));
-  if (role === "system-admin") {
-    groups.push({
-      title: "Portals",
-      links: [
-        { label: "Investor portal", href: "/portal/investor" },
-        { label: "Tenant portal", href: "/portal/tenant" },
-        { label: "B2B supplier portal", href: "/portal/supplier" },
-        { label: "Employee portal", href: "/portal/employee" },
-      ],
-    });
-  } else groups.push({ title: "Self-service", links: [{ label: "Employee portal", href: "/portal/employee" }] });
+  groups.push({ title: "Self-service", links: [{ label: "Employee portal", href: "/portal/employee" }] });
   return groups;
 }

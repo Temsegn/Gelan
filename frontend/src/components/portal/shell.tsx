@@ -2,18 +2,18 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Bell, ChevronDown, LogOut, Menu, RotateCcw, User, X } from "lucide-react";
+import { Bell, ChevronDown, LogOut, Menu, User, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Toaster } from "sonner";
 import { useMemo, useState, useTransition } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
-import { allAccounts, modulesFor, moduleForPath, sessionClaims } from "@/lib/auth/access";
-import { homeFor, roleLabels, type DemoUser } from "@/lib/auth/roles";
-import { signInAs, signOut } from "@/lib/auth/session";
+import { modulesFor, moduleForPath } from "@/lib/auth/access";
+import { roleLabels, type DemoUser } from "@/lib/auth/roles";
+import { signOut } from "@/lib/auth/session";
 import { helpdeskKinds, isClosed, tenantServiceKinds } from "@/lib/cases";
-import { markNotificationsRead, resetDemo, useDB } from "@/lib/db/store";
+import { markNotificationsRead, useDB } from "@/lib/db/store";
 import { cn } from "@/lib/utils";
 import type { DemoDB } from "@/mocks/data/portal";
 import { adminNavFor, portalNames, type PortalId, type SideGroup } from "./nav-config";
@@ -57,7 +57,6 @@ export function PortalShell({ portal, nav, user, children }: { portal: PortalId;
   return (
     <SessionProvider user={user}>
       <div className="min-h-screen bg-[#fafaf8]">
-        <DemoBar user={user} />
         <div className="flex">
           <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 overflow-y-auto border-r border-rule bg-white lg:block">{sidebar}</aside>
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -276,53 +275,3 @@ function TopBar({ user, portal, onMenu, unread }: { user: DemoUser; portal: Port
   );
 }
 
-/** Demo-only strip: switch role instantly and reset seeded data. Removed in production. */
-function DemoBar({ user }: { user: DemoUser }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
-  const db = useDB();
-  const accounts = allAccounts(db).filter((u) => u.active);
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-ink px-5 py-1.5 text-[12px] text-white/75 md:px-8">
-      <span className="font-semibold uppercase tracking-[0.12em] text-accent">Demo</span>
-      <label className="flex items-center gap-2">
-        <span>Viewing as</span>
-        <select
-          value={user.id}
-          disabled={pending}
-          onChange={(e) => {
-            const u = accounts.find((x) => x.id === e.target.value);
-            if (!u) return;
-            start(async () => {
-              await signInAs(u.id, sessionClaims(u));
-              router.push(homeFor(u.role));
-              router.refresh();
-            });
-          }}
-          className="h-6 bg-ink-soft px-1.5 text-[12px] text-white outline-none"
-        >
-          {(accounts.some((u) => u.id === user.id) ? accounts : [user, ...accounts]).map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.name} — {roleLabels[u.role]}
-            </option>
-          ))}
-        </select>
-      </label>
-      {user.previewBy && (
-        <span className="flex items-center gap-3 text-white">
-          <span>Administrator preview by {user.previewBy}</span>
-          <Link href="/admin" className="underline underline-offset-2 hover:text-accent">Back to back office →</Link>
-        </span>
-      )}
-      <button
-        type="button"
-        onClick={() => {
-          if (confirm("Reset all demo data to the original seed?")) resetDemo();
-        }}
-        className="ml-auto inline-flex items-center gap-1.5 hover:text-white"
-      >
-        <RotateCcw className="size-3" /> Reset demo data
-      </button>
-    </div>
-  );
-}
