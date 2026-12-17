@@ -90,7 +90,25 @@ export function ShedExplorer({ sheds, sectorNames }: { sheds: Shed[]; sectorName
       {list.length === 0 ? (
         <p className="py-16 text-center text-muted">No sheds match these filters.</p>
       ) : view === "table" ? (
-        <div className="overflow-x-auto">
+        <>
+        {/* Phones: stacked rows instead of a wide table */}
+        <ul className="md:hidden">
+          {list.map((s) => (
+            <li key={s.id} className="border-b border-rule">
+              <Link href={`/investment/sheds/${s.code}`} className="flex items-center justify-between gap-4 py-4">
+                <span>
+                  <span className="block font-serif text-[20px] font-semibold text-primary">{s.code}</span>
+                  <span className="mt-1 block text-[13px] text-muted tabular">{s.areaSqm.toLocaleString("en")} m² · {s.powerKva.toLocaleString("en")} kVA · {s.zone}</span>
+                </span>
+                <span className="flex items-center gap-3">
+                  <StatusChip tone={shedTone[s.status]}>{shedLabel[s.status]}</StatusChip>
+                  <span aria-hidden className="text-primary">→</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[720px] text-left text-[15px]">
             <thead>
               <tr className="border-b border-rule text-[12px] uppercase tracking-[0.08em] text-muted">
@@ -124,6 +142,7 @@ export function ShedExplorer({ sheds, sectorNames }: { sheds: Shed[]; sectorName
             </tbody>
           </table>
         </div>
+        </>
       ) : (
         <ul className="grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
           {list.map((s) => (
