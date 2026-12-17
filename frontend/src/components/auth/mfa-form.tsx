@@ -5,7 +5,7 @@ import { useRef, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Btn } from "@/components/portal/ui";
 import { findAccount, sessionClaims } from "@/lib/auth/access";
-import { homeFor } from "@/lib/auth/roles";
+import { landingFor } from "@/lib/auth/roles";
 import { signInAs } from "@/lib/auth/session";
 import { useDB } from "@/lib/db/store";
 
@@ -31,7 +31,7 @@ export function MfaForm() {
     }
     start(async () => {
       await signInAs(user.id, sessionClaims(user));
-      router.push(next ?? homeFor(user.role));
+      router.push(landingFor(user.role, next));
       router.refresh();
     });
   };

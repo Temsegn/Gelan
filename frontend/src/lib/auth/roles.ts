@@ -132,3 +132,19 @@ export function homeFor(role: Role): string {
 }
 
 export const SESSION_COOKIE = "gg-demo-session";
+
+/** Where to go after sign-in: the requested page if this role may open it, otherwise the role's home. */
+export function landingFor(role: Role, next?: string | null): string {
+  const ok =
+    !!next &&
+    next.startsWith("/") &&
+    !next.startsWith("//") &&
+    (next.startsWith("/admin") || next.startsWith("/portal/employee")
+      ? isStaff(role)
+      : next.startsWith("/portal/investor")
+        ? role === "investor"
+        : next.startsWith("/portal/tenant") || next.startsWith("/portal/supplier")
+          ? role === "tenant" || role === "supplier"
+          : true);
+  return ok ? next! : homeFor(role);
+}

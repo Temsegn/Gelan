@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Btn, Field, Input } from "@/components/portal/ui";
 import { allAccounts, findAccount, needsMfa, sessionClaims } from "@/lib/auth/access";
-import { homeFor, roleLabels, type DemoUser } from "@/lib/auth/roles";
+import { landingFor, roleLabels, type DemoUser } from "@/lib/auth/roles";
 import { signInAs } from "@/lib/auth/session";
 import { useDB } from "@/lib/db/store";
 
@@ -34,7 +34,7 @@ export function LoginForm() {
         return;
       }
       await signInAs(u.id, sessionClaims(u));
-      router.push(next && !denied ? next : homeFor(u.role));
+      router.push(landingFor(u.role, next));
       router.refresh();
     });
 
