@@ -4,10 +4,12 @@ import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Btn, Field, Input } from "@/components/portal/ui";
-import { findAccount, needsMfa, sessionClaims } from "@/lib/auth/access";
-import { homeFor, type DemoUser } from "@/lib/auth/roles";
+import { allAccounts, findAccount, needsMfa, sessionClaims } from "@/lib/auth/access";
+import { homeFor, roleLabels, type DemoUser } from "@/lib/auth/roles";
 import { signInAs } from "@/lib/auth/session";
 import { useDB } from "@/lib/db/store";
+
+const TEST_PASSWORD = "Demo@1234";
 
 export function LoginForm() {
   const router = useRouter();
@@ -40,13 +42,13 @@ export function LoginForm() {
     e.preventDefault();
     setError("");
     const u = findAccount(db, email);
-    if (!u || password !== "Demo@1234") {
+    if (!u || password !== TEST_PASSWORD) {
       setError("Email or password is incorrect.");
       return;
     }
     go(u);
   };
-
+  const accounts = allAccounts(db).filter((u) => u.active);
 
   return (
     <div>
@@ -77,6 +79,40 @@ export function LoginForm() {
         </div>
       </form>
 
+      <section className="mt-12 border-t border-rule pt-6" aria-labelledby="test-accounts">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="test-accounts" className="font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-ink">Test accounts</h2>
+          <p className="text-[13px] text-muted">
+            Password for all: <code className="bg-paper px-1.5 py-0.5 text-ink">{TEST_PASSWORD}</code>
+          </p>
+        </div>
+        <p className="mt-1 text-[13px] text-muted">Click an account to fill in the form. Accounts marked MFA accept any 6-digit code.</p>
+        <table className="mt-3 w-full text-left text-[13px]">
+          <tbody className="divide-y divide-rule border-y border-rule">
+            {accounts.map((u) => (
+              <tr key={u.id}>
+                <td className="py-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmail(u.email);
+                      setPassword(TEST_PASSWORD);
+                      setError("");
+                    }}
+                    className="flex w-full flex-wrap items-baseline justify-between gap-x-4 py-2 text-left hover:text-primary"
+                  >
+                    <span className="font-medium">{roleLabels[u.role]}</span>
+                    <span className="flex items-baseline gap-3 text-muted">
+                      <span className="font-mono text-[12px]">{u.email}</span>
+                      {needsMfa(u) && <span className="text-[11px] uppercase tracking-[0.08em] text-subtle">MFA</span>}
+                    </span>
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </div>
   );
 }
