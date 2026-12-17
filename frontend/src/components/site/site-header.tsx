@@ -168,7 +168,7 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
       >
         <div
           className={cn(
-            "container-gg flex items-center gap-8 transition-[height] duration-200 ease-[var(--ease-gg)]",
+            "container-gg flex items-center gap-6 transition-[height] duration-200 ease-[var(--ease-gg)]",
             compact ? "h-16" : "h-20",
           )}
         >
@@ -176,13 +176,13 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
             <Logo name={t.siteName} compact={compact} light={light} />
           </Link>
 
-          <nav aria-label="Main" className="hidden h-full flex-1 xl:block">
+          <nav aria-label="Main" className="hidden h-full min-w-0 flex-1 min-[1360px]:block">
             <ul className="flex h-full items-stretch justify-center">
               {nav.map((item, i) => {
                 const isOpen = openId === item.id;
                 const isCurrent = pathname === item.href || pathname.startsWith(item.href + "/");
                 return (
-                  <li key={item.id} className={cn("flex", item.secondary && "hidden 2xl:flex", item.utility && "hidden")}>
+                  <li key={item.id} className={cn("flex", item.secondary && "hidden", item.utility && "hidden")}>
                     <button
                       ref={(el) => {
                         triggers.current[i] = el;
@@ -194,8 +194,8 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
                       onPointerEnter={(e) => e.pointerType === "mouse" && openWithIntent(item.id)}
                       onKeyDown={(e) => onTriggerKey(e, i)}
                       className={cn(
-                        "relative flex items-center gap-1 whitespace-nowrap px-2.5 text-[14.5px] font-medium transition-colors 2xl:px-3.5 2xl:text-[15px]",
-                        "after:absolute after:inset-x-2.5 2xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300",
+                        "relative flex items-center gap-1 whitespace-nowrap px-2.5 text-[14px] font-medium transition-colors",
+                        "after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:transition-transform after:duration-300",
                         light ? "text-white/90 hover:text-white after:bg-accent" : "text-ink after:bg-leaf",
                         (isOpen || isCurrent) && !light && "text-primary",
                         (isOpen || isCurrent) && "after:scale-x-100",
@@ -214,7 +214,7 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
             </ul>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-4 xl:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-4 min-[1360px]:ml-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -243,12 +243,12 @@ export function SiteHeader({ nav, t }: { nav: ResolvedNavItem[]; t: HeaderString
             role="region"
             aria-label={item.label}
             hidden={openId !== item.id}
-            className="absolute inset-x-0 top-full hidden border-b border-t border-rule bg-white shadow-float xl:block"
+            className="absolute inset-x-0 top-full hidden border-b border-t border-rule bg-white shadow-float min-[1360px]:block"
           >
             {openId === item.id && <MegaPanel item={item} placeholderLabel={t.placeholderPhoto} />}
           </div>
         ))}
-        {active && <div aria-hidden className="fixed inset-x-0 bottom-0 top-full -z-10 hidden bg-ink/20 xl:block" />}
+        {active && <div aria-hidden className="fixed inset-x-0 bottom-0 top-full -z-10 hidden bg-ink/20 min-[1360px]:block" />}
       </header>
       </div>
 
@@ -315,11 +315,11 @@ function MobileMenu({ nav, t, light }: { nav: ResolvedNavItem[]; t: HeaderString
 
   return (
     <Dialog.Root open={open} onOpenChange={(o) => { setOpen(o); if (!o) setLevel(null); }}>
-      <Dialog.Trigger aria-label={t.menu} className={cn("grid size-10 place-items-center xl:hidden", light ? "text-white" : "text-ink")}>
+      <Dialog.Trigger aria-label={t.menu} className={cn("grid size-10 place-items-center min-[1360px]:hidden", light ? "text-white" : "text-ink")}>
         <Menu aria-hidden className="size-6" strokeWidth={1.5} />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Content className="fixed inset-0 z-[70] flex flex-col bg-white xl:hidden" aria-describedby={undefined}>
+        <Dialog.Content className="fixed inset-0 z-[70] flex flex-col bg-white min-[1360px]:hidden" aria-describedby={undefined}>
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-rule px-6">
             {level ? (
               <button type="button" onClick={() => setLevel(null)} className="inline-flex items-center gap-1 text-[15px] font-medium">

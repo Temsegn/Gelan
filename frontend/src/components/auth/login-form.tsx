@@ -16,6 +16,7 @@ export function LoginForm() {
   const params = useSearchParams();
   const next = params.get("next");
   const denied = params.get("denied");
+  const expired = params.get("expired");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -59,6 +60,7 @@ export function LoginForm() {
           Register
         </Link>
       </p>
+      {expired && <p role="status" className="mt-6 border-l-2 border-warning bg-warning/5 px-4 py-3 text-[14px]">Your session expired after a period of inactivity. Sign in again to continue.</p>}
       {denied && <p role="alert" className="mt-6 border-l-2 border-danger bg-danger/5 px-4 py-3 text-[14px]">Your current account does not have access to that area. Sign in with an authorised account.</p>}
 
       <form onSubmit={submit} noValidate className="mt-8 space-y-5">

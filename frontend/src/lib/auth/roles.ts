@@ -2,6 +2,7 @@
  * Roles, demo users and access rules. Mirrors the RBAC model the NestJS backend will enforce
  * (the server is the source of truth; the UI only hides what a role cannot use).
  */
+import { defaultPerms, modulesOf } from "./permissions";
 
 export type Role =
   | "system-admin"
@@ -27,7 +28,6 @@ export type Module =
   | "helpdesk"
   | "marketplace"
   | "cms"
-  | "cms-approve"
   | "hr"
   | "finance"
   | "reports"
@@ -67,24 +67,8 @@ export const staffRoles: Role[] = [
 
 export const isStaff = (r: Role) => staffRoles.includes(r);
 
-const all: Module[] = ["dashboard", "investment", "tenant-services", "infrastructure", "helpdesk", "marketplace", "cms", "cms-approve", "hr", "finance", "reports", "users", "audit"];
-
-export const roleModules: Record<Role, Module[]> = {
-  "system-admin": all,
-  "web-admin": ["dashboard", "cms", "cms-approve", "marketplace", "reports", "users", "audit"],
-  "content-editor": ["dashboard", "cms"],
-  "content-approver": ["dashboard", "cms", "cms-approve"],
-  "investment-officer": ["dashboard", "investment", "reports"],
-  "tenant-officer": ["dashboard", "tenant-services", "marketplace", "reports"],
-  "infrastructure-officer": ["dashboard", "infrastructure", "tenant-services", "reports"],
-  "support-officer": ["dashboard", "helpdesk", "reports"],
-  "hr-officer": ["dashboard", "hr"],
-  "finance-officer": ["dashboard", "finance", "reports"],
-  executive: ["dashboard", "investment", "tenant-services", "infrastructure", "helpdesk", "marketplace", "reports"],
-  investor: [],
-  tenant: [],
-  supplier: [],
-};
+/** Modules each role can open by default (derived from the permission sets in permissions.ts). */
+export const roleModules = Object.fromEntries(Object.entries(defaultPerms).map(([r, p]) => [r, modulesOf(p)])) as Record<Role, Module[]>;
 
 export const can = (role: Role, m: Module) => roleModules[role]?.includes(m) ?? false;
 

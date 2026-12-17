@@ -85,7 +85,7 @@ export function ContentEditor({ item }: { item?: ContentItem }) {
   const [preview, setPreview] = useState(false);
   const [history, setHistory] = useState(false);
   const db = useDB();
-  const isApprover = canWith(db, user.role, "cms-approve");
+  const isApprover = canWith(db, user.role, "cms", "approve");
 
   const html = doc.body[lang] ?? "";
   const setHtml = (h: string) => setDoc((d) => ({ ...d, body: { ...d.body, [lang]: h }, locales: { ...d.locales, [lang]: h.replace(/<[^>]+>/g, "").trim().length > 0 } }));

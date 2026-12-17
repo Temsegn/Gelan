@@ -1,6 +1,9 @@
 "use client";
 
+import { UserPlus } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
+import { canWith, caseVisible, moduleOfCase } from "@/lib/auth/access";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { caseKinds, isClosed, slaState, statusLabel, type CaseKind, type CaseRecord } from "@/lib/cases";
@@ -40,6 +43,8 @@ export function CaseTable({
   initialFilters?: Record<string, string>;
   extraFilters?: Filter<CaseRecord>[];
 }) {
+  const db = useDB();
+  const user = useSession();
   const statuses = Array.from(new Set(cases.map((c) => c.status)));
   const kinds = Array.from(new Set(cases.map((c) => c.kind)));
   const cols: Column<CaseRecord>[] = [
@@ -62,21 +67,46 @@ export function CaseTable({
   if (viewer === "staff") cols.push({ key: "priority", header: "Priority", cell: (c) => <PriorityTag p={c.priority} />, value: (c) => c.priority ?? "" });
   cols.push({ key: "status", header: "Status", cell: (c) => <Status s={c.status} />, value: (c) => c.status, sortable: true });
   if (viewer === "staff") cols.push({ key: "sla", header: "SLA", cell: (c) => <SlaTag c={c} />, value: (c) => slaState(c) });
+  cols.push({ key: "received", header: "Received", hidden: true, cell: (c) => <span className="whitespace-nowrap text-muted">{fmtDate(c.createdAt)}</span>, value: (c) => c.createdAt, sortable: true });
   cols.push({ key: "updated", header: "Updated", cell: (c) => <span className="whitespace-nowrap text-muted">{fmtDate(c.updatedAt)}</span>, value: (c) => c.updatedAt, sortable: true });
 
   const filters: Filter<CaseRecord>[] = [{ key: "status", label: "Status", options: statuses, match: (c, v) => c.status === v }];
   if (showKind && kinds.length > 1) filters.push({ key: "kind", label: "Type", options: kinds, match: (c, v) => c.kind === v });
   if (viewer === "staff") filters.push({ key: "priority", label: "Priority", options: ["low", "normal", "high", "urgent"], match: (c, v) => c.priority === v });
 
+  // Staff only see records inside their permissions and department scope.
+  const rows = viewer === "staff" ? cases.filter((c) => caseVisible(db, user.role, c)) : cases;
+  const mod = rows[0] ? moduleOfCase(rows[0]) : null;
+  const canAssign = viewer === "staff" && !!mod && canWith(db, user.role, mod, "assign");
+  const canExport = viewer !== "staff" || (!!mod && canWith(db, user.role, mod, "export"));
+
   return (
     <DataTable
-      rows={[...cases].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))}
+      rows={[...rows].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))}
       columns={cols}
       filters={[...filters, ...extraFilters]}
       rowHref={(c) => caseHref(c, viewer)}
+      getRowId={(c) => c.ref}
       searchPlaceholder="Search reference, subject or company"
       exportName={exportName}
+      canExport={canExport}
       initialFilters={initialFilters}
+      dateRange={viewer === "staff" ? { label: "Received", value: (c) => c.createdAt } : undefined}
+      bulkActions={
+        canAssign
+          ? [
+              {
+                label: "Assign to me",
+                icon: UserPlus,
+                confirm: "Assign the selected records to you?",
+                run: (sel) => {
+                  sel.filter((c) => !isClosed(c)).forEach((c) => assignCase(c.ref, user.id, user));
+                  toast.success(`${sel.length} ${sel.length === 1 ? "record" : "records"} assigned to you`);
+                },
+              },
+            ]
+          : undefined
+      }
     />
   );
 }

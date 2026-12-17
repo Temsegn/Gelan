@@ -1,5 +1,4 @@
 import { setRequestLocale } from "next-intl/server";
-import { portalNav } from "@/components/portal/nav-config";
 import { PortalShell } from "@/components/portal/shell";
 import { requireUser } from "@/lib/auth/guard";
 
@@ -10,7 +9,7 @@ export default async function Layout({ children, params }: { children: React.Rea
   setRequestLocale(locale);
   const user = await requireUser(locale, ["investor"], "/portal/investor");
   return (
-    <PortalShell portal="investor" nav={portalNav.investor} user={user}>
+    <PortalShell portal="investor" user={user}>
       {children}
     </PortalShell>
   );

@@ -274,6 +274,7 @@ export function inviteUser(input: { name: string; email: string; role: string; d
   return { ok: true, id };
 }
 
-export function setRolePerms(role: string, modules: string[], actor: DemoUser) {
-  update((d) => audit({ ...d, rolePerms: { ...d.rolePerms, [role]: modules } }, actor, "role.permissions", role, modules.join(", ")));
+/** PUT /roles/:role/permissions — `change` describes the edit for the audit log. */
+export function setRolePerms(role: string, perms: string[], actor: DemoUser, change: string) {
+  update((d) => audit({ ...d, rolePerms: { ...d.rolePerms, [role]: perms } }, actor, "role.permissions", role, change));
 }

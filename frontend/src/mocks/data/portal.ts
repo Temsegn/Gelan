@@ -522,6 +522,7 @@ export interface DemoDB {
   audit: AuditEntry[];
   /** Account state managed by the System Administrator. Invited accounts also carry name, email and department. */
   users: { id: string; active: boolean; role: string; mfa: boolean; name?: string; email?: string; department?: string; invited?: boolean }[];
+  /** Permission keys (`module:action`) per role, when changed from the defaults. */
   rolePerms: Record<string, string[]>;
 }
 
@@ -530,7 +531,7 @@ export function buildSeed(): DemoDB {
   counter = 1000;
   const cases = seedCases();
   return {
-    version: 3,
+    version: 4,
     cases,
     products: seedProducts(),
     content: seedContent(),

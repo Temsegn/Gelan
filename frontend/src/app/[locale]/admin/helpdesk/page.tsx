@@ -1,5 +1,7 @@
 "use client";
 
+import { caseVisible } from "@/lib/auth/access";
+import { useSession } from "@/components/portal/session";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { CaseTable, SlaTag } from "@/components/portal/cases";
@@ -11,9 +13,10 @@ import { cn } from "@/lib/utils";
 
 export default function Page() {
   const db = useDB();
+  const user = useSession();
   const [view, setView] = useState<"list" | "board">("board");
   if (!db) return <Skeleton />;
-  const rows = db.cases.filter((c) => helpdeskKinds.includes(c.kind));
+  const rows = db.cases.filter((c) => helpdeskKinds.includes(c.kind) && caseVisible(db, user.role, c));
   const open = rows.filter((c) => !isClosed(c));
   const cols = caseKinds.ticket.statuses;
   return (

@@ -64,7 +64,7 @@
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid var(--gg-accent);
+    outline: 2px solid var(--gg-primary);
     outline-offset: 2px;
   }
   /* Ethiopic script needs more air */
@@ -266,4 +266,72 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes scrollCue {
   0% { transform: translateY(-100%); }
   60%, 100% { transform: translateY(260%); }
+}
+
+/*
+ * ─── Platform scope ───────────────────────────────────────────────
+ * The management & back-office platform and the self-service portals share one
+ * compact enterprise token set. Everything inside .app-scope reads these values;
+ * the public website keeps its own tokens.
+ */
+.app-scope {
+  --gg-primary: #176b52;
+  --gg-primary-deep: #124c3d;
+  --gg-primary-tint: #e8f5ef;
+  --gg-leaf: #176b52;
+  --gg-accent: #176b52;
+  --gg-ink: #202823;
+  --gg-ink-soft: #3c4640;
+  --gg-paper: #f2f4f2;
+  --gg-muted: #66706a;
+  --gg-subtle: #7a837d;
+  --gg-rule: #e8ece9;
+  --gg-rule-strong: #d4dad6;
+  --gg-success: #1f7a4d;
+  --gg-warning: #a15c07;
+  --gg-danger: #b42318;
+  --gg-info: #1d5fa8;
+  --app-bg: #f7f8f7;
+  --app-sidebar: #ffffff;
+  --shadow-pop: 0 10px 30px -12px rgb(16 24 20 / 0.18), 0 2px 6px -2px rgb(16 24 20 / 0.06);
+
+  background: var(--app-bg);
+  color: var(--gg-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.app-scope :where(h1, h2, h3, h4),
+.app-scope .font-serif {
+  font-family: var(--font-inter), var(--font-noto-sans-ethiopic), ui-sans-serif, system-ui, sans-serif;
+  color: var(--gg-ink);
+  letter-spacing: -0.014em;
+}
+.app-scope ::selection {
+  background: #cfe9dc;
+  color: var(--gg-ink);
+}
+.app-scope :focus-visible {
+  outline: 2px solid var(--gg-primary);
+  outline-offset: 1px;
+}
+/* Tabular figures for every number in the platform */
+.app-scope .num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "cv11";
+}
+/* Thin, quiet scrollbars inside panels */
+.app-scope .scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d4dad6 transparent;
+}
+@media print {
+  .app-scope { background: #fff; }
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

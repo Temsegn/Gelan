@@ -4,12 +4,15 @@ import { ChartPanel, HBar, SERIES, StackedBars } from "@/components/portal/chart
 import { Kpi, KpiGrid, PageHeader, Skeleton } from "@/components/portal/ui";
 import { demoUsers } from "@/lib/auth/roles";
 import { helpdeskKinds, isClosed, slaState } from "@/lib/cases";
+import { caseVisible } from "@/lib/auth/access";
+import { useSession } from "@/components/portal/session";
 import { useDB } from "@/lib/db/store";
 
 export default function Page() {
   const db = useDB();
+  const user = useSession();
   if (!db) return <Skeleton />;
-  const rows = db.cases.filter((c) => helpdeskKinds.includes(c.kind));
+  const rows = db.cases.filter((c) => helpdeskKinds.includes(c.kind) && caseVisible(db, user.role, c));
   const closed = rows.filter(isClosed);
   const hours = closed.map((c) => (new Date(c.updatedAt).getTime() - new Date(c.createdAt).getTime()) / 3600000);
   const avg = hours.length ? Math.round(hours.reduce((s, h) => s + h, 0) / hours.length) : 0;

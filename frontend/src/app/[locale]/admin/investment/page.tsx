@@ -1,20 +1,23 @@
 "use client";
 
+import { useSession } from "@/components/portal/session";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { CaseTable } from "@/components/portal/cases";
 import { Kpi, KpiGrid, PageHeader, Skeleton } from "@/components/portal/ui";
 import { isClosed, slaState, type CaseKind } from "@/lib/cases";
+import { caseVisible } from "@/lib/auth/access";
 import { useDB } from "@/lib/db/store";
 
 const kinds: CaseKind[] = ["investment-inquiry", "investment-application"];
 
 function Inner() {
   const db = useDB();
+  const user = useSession();
   const kind = useSearchParams().get("kind") as CaseKind | null;
   if (!db) return <Skeleton />;
   const scope = kind ? [kind] : kinds;
-  const rows = db.cases.filter((c) => scope.includes(c.kind) && c.status !== "draft");
+  const rows = db.cases.filter((c) => scope.includes(c.kind) && c.status !== "draft" && caseVisible(db, user.role, c));
   const open = rows.filter((c) => !isClosed(c));
   return (
     <div>
