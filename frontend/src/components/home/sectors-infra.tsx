@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Photo } from "@/components/shared/photo";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { Eyebrow, SectionHeader } from "@/components/shared/section-header";
 import { Link } from "@/i18n/navigation";
 import { photoAvailable } from "@/lib/photos.server";
@@ -72,10 +71,7 @@ export async function Infrastructure({ locale }: { locale: string }) {
 
       <div className="bg-paper">
         <div className="container-gg py-16 lg:py-20">
-          <div className="flex justify-end">
-            <SampleMark label={c("sampleData")} />
-          </div>
-          <ul className="mt-4 grid gap-x-16 md:grid-cols-2">
+          <ul className="grid gap-x-16 md:grid-cols-2">
             {items.map((it) => (
               <li key={it.slug} className="border-t border-rule-strong">
                 <Link href={`/infrastructure/${it.slug}`} className="arrow-nudge group grid grid-cols-[1fr_auto] gap-6 py-7">

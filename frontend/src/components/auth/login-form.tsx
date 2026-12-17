@@ -4,8 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Btn, Field, Input } from "@/components/portal/ui";
-import { demoUsers, homeFor, isStaff, roleLabels, type DemoUser } from "@/lib/auth/roles";
+import { allAccounts, findAccount, needsMfa, sessionClaims } from "@/lib/auth/access";
+import { homeFor, isStaff, roleLabels, type DemoUser } from "@/lib/auth/roles";
 import { signInAs } from "@/lib/auth/session";
+import { useDB } from "@/lib/db/store";
 import { cn } from "@/lib/utils";
 
 export function LoginForm() {
@@ -17,14 +19,20 @@ export function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
+  const db = useDB();
 
   const go = (u: DemoUser) =>
     start(async () => {
-      if (u.mfa && isStaff(u.role)) {
+      setError("");
+      if (!u.active) {
+        setError("This account is suspended. Contact the System Administrator.");
+        return;
+      }
+      if (needsMfa(u)) {
         router.push(`/mfa?uid=${u.id}${next ? `&next=${encodeURIComponent(next)}` : ""}`);
         return;
       }
-      await signInAs(u.id);
+      await signInAs(u.id, sessionClaims(u));
       router.push(next && !denied ? next : homeFor(u.role));
       router.refresh();
     });
@@ -32,7 +40,7 @@ export function LoginForm() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    const u = demoUsers.find((x) => x.email.toLowerCase() === email.trim().toLowerCase());
+    const u = findAccount(db, email);
     if (!u || password !== "Demo@1234") {
       setError("Email or password is incorrect.");
       return;
@@ -40,8 +48,9 @@ export function LoginForm() {
     go(u);
   };
 
-  const external = demoUsers.filter((u) => !isStaff(u.role));
-  const staff = demoUsers.filter((u) => isStaff(u.role));
+  const accounts = allAccounts(db);
+  const external = accounts.filter((u) => !isStaff(u.role));
+  const staff = accounts.filter((u) => isStaff(u.role));
 
   return (
     <div>
@@ -87,7 +96,7 @@ export function LoginForm() {
                       <span className="block text-[12px] text-muted">{u.name}{u.org ? ` · ${u.org}` : ""}</span>
                     </span>
                     <span className="flex items-center gap-3 text-[12px] text-subtle">
-                      {u.mfa && isStaff(u.role) && <span>MFA</span>}
+                      {!u.active ? <span className="text-danger">Suspended</span> : needsMfa(u) && <span>MFA</span>}
                       <span aria-hidden>→</span>
                     </span>
                   </button>

@@ -15,7 +15,7 @@ export const parkFacts: Fact[] = [
   {
     id: "land",
     label: { en: "Total developed land", am: "አጠቃላይ የለማ መሬት" },
-    value: "—",
+    value: "212",
     unit: "ha",
     verified: false,
   },

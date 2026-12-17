@@ -9,13 +9,14 @@ import { useMemo, useState, useTransition } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
-import { demoUsers, homeFor, roleLabels, type DemoUser } from "@/lib/auth/roles";
+import { allAccounts, modulesFor, moduleForPath, sessionClaims } from "@/lib/auth/access";
+import { homeFor, roleLabels, type DemoUser } from "@/lib/auth/roles";
 import { signInAs, signOut } from "@/lib/auth/session";
 import { helpdeskKinds, isClosed, tenantServiceKinds } from "@/lib/cases";
 import { markNotificationsRead, resetDemo, useDB } from "@/lib/db/store";
 import { cn } from "@/lib/utils";
 import type { DemoDB } from "@/mocks/data/portal";
-import { portalNames, type PortalId, type SideGroup } from "./nav-config";
+import { adminNavFor, portalNames, type PortalId, type SideGroup } from "./nav-config";
 import { SessionProvider } from "./session";
 import { fmtAgo } from "./ui";
 
@@ -42,8 +43,16 @@ export function PortalShell({ portal, nav, user, children }: { portal: PortalId;
   const [mobileOpen, setMobileOpen] = useState(false);
   const db = useDB();
   const counts = useMemo(() => badgeCounts(db, user), [db, user]);
+  const pathname = usePathname();
+  // Back office: the sidebar and page access follow the permission matrix the System Administrator manages.
+  const modules = useMemo(() => modulesFor(db, user.role), [db, user.role]);
+  const navItems = portal === "admin" && db ? adminNavFor(user.role, modules) : nav;
+  const account = db?.users.find((u) => u.id === user.id);
+  const suspended = account ? !account.active : false;
+  const needed = portal === "admin" ? moduleForPath(pathname) : null;
+  const blocked = !!db && !!needed && !modules.includes(needed);
 
-  const sidebar = <Sidebar portal={portal} nav={nav} counts={counts} onNavigate={() => setMobileOpen(false)} />;
+  const sidebar = <Sidebar portal={portal} nav={navItems} counts={counts} onNavigate={() => setMobileOpen(false)} />;
 
   return (
     <SessionProvider user={user}>
@@ -67,13 +76,30 @@ export function PortalShell({ portal, nav, user, children }: { portal: PortalId;
           <div className="flex min-w-0 flex-1 flex-col">
             <TopBar user={user} portal={portal} onMenu={() => setMobileOpen(true)} unread={counts.unread ?? 0} />
             <main id="main" className="mx-auto w-full max-w-[1400px] flex-1 px-5 py-8 md:px-8 lg:px-10">
-              {children}
+              {suspended ? (
+                <AccessPanel title="Account suspended" body="This account has been suspended by the System Administrator. Sign out and contact the ICT office to restore access." />
+              ) : blocked ? (
+                <AccessPanel title="No access to this module" body={`Your role (${roleLabels[user.role]}) does not include this module. Ask the System Administrator to grant it in Roles & permissions.`} />
+              ) : (
+                children
+              )}
             </main>
           </div>
         </div>
       </div>
       <Toaster position="bottom-right" toastOptions={{ style: { borderRadius: 2 } }} />
     </SessionProvider>
+  );
+}
+
+function AccessPanel({ title, body }: { title: string; body: string }) {
+  return (
+    <section role="alert" className="max-w-[640px] border border-rule border-l-2 border-l-danger bg-white px-6 py-6">
+      <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-danger">Restricted</p>
+      <h1 className="mt-2 font-serif text-[26px] font-semibold">{title}</h1>
+      <p className="mt-2 text-[15px] text-muted">{body}</p>
+      <Link href="/admin" className="mt-5 inline-block text-[14px] font-medium text-primary underline underline-offset-2">Back to dashboard →</Link>
+    </section>
   );
 }
 
@@ -254,6 +280,8 @@ function TopBar({ user, portal, onMenu, unread }: { user: DemoUser; portal: Port
 function DemoBar({ user }: { user: DemoUser }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const db = useDB();
+  const accounts = allAccounts(db).filter((u) => u.active);
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 bg-ink px-5 py-1.5 text-[12px] text-white/75 md:px-8">
       <span className="font-semibold uppercase tracking-[0.12em] text-accent">Demo</span>
@@ -263,16 +291,17 @@ function DemoBar({ user }: { user: DemoUser }) {
           value={user.id}
           disabled={pending}
           onChange={(e) => {
-            const u = demoUsers.find((x) => x.id === e.target.value)!;
+            const u = accounts.find((x) => x.id === e.target.value);
+            if (!u) return;
             start(async () => {
-              await signInAs(u.id);
+              await signInAs(u.id, sessionClaims(u));
               router.push(homeFor(u.role));
               router.refresh();
             });
           }}
           className="h-6 bg-ink-soft px-1.5 text-[12px] text-white outline-none"
         >
-          {demoUsers.map((u) => (
+          {(accounts.some((u) => u.id === user.id) ? accounts : [user, ...accounts]).map((u) => (
             <option key={u.id} value={u.id}>
               {u.name} — {roleLabels[u.role]}
             </option>

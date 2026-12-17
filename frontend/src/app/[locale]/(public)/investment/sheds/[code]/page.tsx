@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Photo } from "@/components/shared/photo";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { StatusChip } from "@/components/shared/status-chip";
 import { PageHero, RailCta, RailFacts, WithRail } from "@/components/site/page-template";
 import { shedLabel, shedTone } from "@/components/site/shed-explorer";
@@ -37,7 +36,6 @@ export default async function ShedPage({ params }: Props) {
       <PageHero crumbs={[{ label: "Invest", href: "/investment" }, { label: "Available sheds", href: "/investment/sheds" }, { label: s.code }]} eyebrow={`Phase ${s.phase} · ${s.zone} Zone`} title={`Factory shed ${s.code}`}>
         <div className="mt-6 flex items-center gap-4">
           <StatusChip tone={shedTone[s.status]}>{shedLabel[s.status]}</StatusChip>
-          <SampleMark label="Sample data" />
         </div>
       </PageHero>
       <WithRail

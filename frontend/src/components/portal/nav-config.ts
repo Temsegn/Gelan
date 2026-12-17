@@ -180,8 +180,10 @@ const adminGroups: { title?: string; module: Module; links: SideLink[] }[] = [
   { module: "audit", links: [{ label: "Audit log", href: "/admin/audit" }] },
 ];
 
-export function adminNavFor(role: Role): SideGroup[] {
-  const groups: SideGroup[] = adminGroups.filter((g) => can(role, g.module)).map(({ title, links }) => ({ title, links }));
+/** Back-office sidebar for a role. Pass the effective modules (permission matrix) when known. */
+export function adminNavFor(role: Role, modules?: Module[]): SideGroup[] {
+  const has = (m: Module) => (modules ? modules.includes(m) : can(role, m));
+  const groups: SideGroup[] = adminGroups.filter((g) => has(g.module)).map(({ title, links }) => ({ title, links }));
   groups.push({ title: "Self-service", links: [{ label: "Employee portal", href: "/portal/employee" }] });
   return groups;
 }

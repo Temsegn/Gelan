@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { LeafMark } from "@/components/shared/leaf-mark";
 import { loc } from "@/lib/utils";
 import { contact, portals } from "@/mocks/data/park";
 import { Logo } from "./logo";
@@ -48,7 +47,6 @@ export async function Footer() {
 
   return (
     <footer className="relative isolate overflow-hidden bg-primary text-white/75">
-      <LeafMark tone="dark" className="absolute -bottom-24 -right-16 -z-10 w-[340px] opacity-25" />
       <div className="container-gg grid gap-14 py-20 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo name={m("siteName")} light />
@@ -89,7 +87,7 @@ export async function Footer() {
             ))}
           </ul>
         </div>
-        <p className="container-gg pb-6 text-[12px] text-white/40">{t("demoNotice")} <Link href="/demo" className="text-white/70 underline underline-offset-2 hover:text-white">Explore all features →</Link> · <Link href="/credits" className="text-white/70 underline underline-offset-2 hover:text-white">Photo credits</Link></p>
+        <p className="container-gg pb-6 text-[12px] text-white/40"><Link href="/demo" className="text-white/70 underline underline-offset-2 hover:text-white">Explore all features →</Link> · <Link href="/credits" className="text-white/70 underline underline-offset-2 hover:text-white">Photo credits</Link></p>
       </div>
     </footer>
   );

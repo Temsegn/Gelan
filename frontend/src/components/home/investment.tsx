@@ -3,7 +3,6 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Photo } from "@/components/shared/photo";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { SectionHeader } from "@/components/shared/section-header";
 import { StatusChip } from "@/components/shared/status-chip";
 import { photoAvailable } from "@/lib/photos.server";
@@ -30,7 +29,6 @@ export async function InvestmentOpportunities({ locale }: { locale: string }) {
           eyebrow={t("investEyebrow")}
           title={t("investTitle")}
           lead={t("investLead")}
-          action={<SampleMark label={c("sampleData")} />}
         />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-6">

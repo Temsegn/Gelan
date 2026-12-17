@@ -8,10 +8,11 @@
  */
 import { useSyncExternalStore } from "react";
 import { caseKinds, type CaseKind, type CaseRecord, type Priority } from "@/lib/cases";
-import { getUser, type DemoUser } from "@/lib/auth/roles";
+import { demoUsers, getUser, type DemoUser } from "@/lib/auth/roles";
 import { buildSeed, type ContentItem, type ContentStatus, type DemoDB, type MarketProduct } from "@/mocks/data/portal";
 
 const KEY = "gg-demo-db";
+const demoUserEmails = new Set(demoUsers.map((u) => u.email.toLowerCase()));
 let state: DemoDB | null = null;
 const listeners = new Set<() => void>();
 
@@ -260,6 +261,17 @@ export function updateUser(id: string, patch: Partial<{ active: boolean; role: s
     const next = { ...d, users: d.users.map((u) => (u.id === id ? { ...u, ...patch } : u)) };
     return audit(next, actor, "user.update", id, JSON.stringify(patch));
   });
+}
+
+/** POST /users/invite — creates an account that can sign in with the demo password. */
+export function inviteUser(input: { name: string; email: string; role: string; department?: string }, actor: DemoUser): { ok: true; id: string } | { ok: false; error: string } {
+  const d = load();
+  const email = input.email.trim().toLowerCase();
+  const taken = d.users.some((u) => u.email?.toLowerCase() === email) || demoUserEmails.has(email);
+  if (taken) return { ok: false, error: "An account with this email already exists." };
+  const id = `u-inv-${Date.now().toString(36)}`;
+  update((db) => audit({ ...db, users: [...db.users, { id, name: input.name.trim(), email, role: input.role, department: input.department, active: true, mfa: false, invited: true }] }, actor, "user.invite", id, `${input.name} <${email}> as ${input.role}`));
+  return { ok: true, id };
 }
 
 export function setRolePerms(role: string, modules: string[], actor: DemoUser) {

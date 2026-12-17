@@ -2,7 +2,6 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Photo } from "@/components/shared/photo";
-import { LeafMark } from "@/components/shared/leaf-mark";
 import { Eyebrow } from "@/components/shared/section-header";
 import { mainNav } from "@/lib/nav";
 import { photoAvailable } from "@/lib/photos.server";
@@ -17,7 +16,6 @@ export interface Crumb {
 export function PageHero({ crumbs, eyebrow, title, lead, image, children }: { crumbs: Crumb[]; eyebrow?: string; title: string; lead?: string; image?: { src: string; alt: string; brief: string }; children?: React.ReactNode }) {
   return (
     <section className="relative overflow-hidden border-b border-rule bg-paper">
-      <LeafMark className="absolute -right-10 -top-16 hidden w-[300px] md:block lg:w-[360px]" />
       <div className="container-gg relative pb-14 pt-10 lg:pb-20 lg:pt-12">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted">

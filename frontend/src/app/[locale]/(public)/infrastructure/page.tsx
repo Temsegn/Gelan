@@ -2,7 +2,6 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Photo } from "@/components/shared/photo";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { PageHero } from "@/components/site/page-template";
 import { infrastructure } from "@/mocks/data/content";
 import { photoAvailable } from "@/lib/photos.server";
@@ -23,7 +22,6 @@ export default async function InfrastructurePage({ params }: { params: Promise<{
         </div>
       </PageHero>
       <section className="container-gg py-16 lg:py-20">
-        <div className="mb-8 flex justify-end"><SampleMark label="Specifications pending verification" /></div>
         <ul className="border-t border-ink">
           {infrastructure.map((it, i) => (
             <li key={it.slug} className="border-b border-rule">

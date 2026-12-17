@@ -64,7 +64,7 @@ export function RegisterForm() {
             onClick={() =>
               start(async () => {
                 const u = userForRole(role as never);
-                await signInAs(u.id);
+                await signInAs(u.id, { role: u.role });
                 router.push(homeFor(u.role));
                 router.refresh();
               })

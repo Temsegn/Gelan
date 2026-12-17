@@ -6,9 +6,9 @@ import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { useSession } from "@/components/portal/session";
 import { Btn, Field, fmtDateTime, Input, Modal, PageHeader, Panel, Select, Status, TabBar, Textarea } from "@/components/portal/ui";
-import { can } from "@/lib/auth/roles";
+import { canWith } from "@/lib/auth/access";
 import { localeMeta, locales } from "@/i18n/routing";
-import { saveContent } from "@/lib/db/store";
+import { saveContent, useDB } from "@/lib/db/store";
 import { cn } from "@/lib/utils";
 import type { ContentItem, ContentStatus } from "@/mocks/data/portal";
 
@@ -84,7 +84,8 @@ export function ContentEditor({ item }: { item?: ContentItem }) {
   const [seo, setSeo] = useState({ title: "", description: "" });
   const [preview, setPreview] = useState(false);
   const [history, setHistory] = useState(false);
-  const isApprover = can(user.role, "cms-approve");
+  const db = useDB();
+  const isApprover = canWith(db, user.role, "cms-approve");
 
   const html = doc.body[lang] ?? "";
   const setHtml = (h: string) => setDoc((d) => ({ ...d, body: { ...d.body, [lang]: h }, locales: { ...d.locales, [lang]: h.replace(/<[^>]+>/g, "").trim().length > 0 } }));

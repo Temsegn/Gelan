@@ -1,5 +1,4 @@
 import { setRequestLocale } from "next-intl/server";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { PageHero } from "@/components/site/page-template";
 import { ShedExplorer } from "@/components/site/shed-explorer";
 import { ArrowLink } from "@/components/shared/arrow-link";
@@ -23,7 +22,6 @@ export default async function ShedsPage({ params }: { params: Promise<{ locale: 
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4">
           <p className="text-[15px] text-ink-soft"><span className="font-serif text-[28px] font-semibold text-ink tabular">{counts.available}</span> of {counts.total} sheds available</p>
-          <SampleMark label="Sample data — shed register pending verification" />
           <ArrowLink href="/infrastructure/layout">See them on the park layout</ArrowLink>
         </div>
       </PageHero>

@@ -194,7 +194,7 @@ export function FeatureMap({ compact }: { compact?: boolean }) {
   const [pending, start] = useTransition();
   const open = (href: string, role?: Role) =>
     start(async () => {
-      if (role) await signInAs(userForRole(role).id);
+      if (role) await signInAs(userForRole(role).id, { role });
       router.push(href);
       router.refresh();
     });

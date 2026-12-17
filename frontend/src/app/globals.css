@@ -194,13 +194,6 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-/* Brand leaves — a slow, barely-there sway */
-.leaf-drift { animation: leafDrift 14s ease-in-out infinite alternate; }
-@keyframes leafDrift {
-  from { transform: rotate(-1.5deg); }
-  to { transform: rotate(2deg); }
-}
-
 @keyframes megaIn {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }

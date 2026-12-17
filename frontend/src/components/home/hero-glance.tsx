@@ -3,11 +3,9 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Photo } from "@/components/shared/photo";
-import { LeafMark } from "@/components/shared/leaf-mark";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { Eyebrow } from "@/components/shared/section-header";
 import { photoAvailable } from "@/lib/photos.server";
-import { loc, SHOW_UNVERIFIED } from "@/lib/utils";
+import { loc } from "@/lib/utils";
 import { parkFacts } from "@/mocks/data/park";
 
 export async function Hero() {
@@ -33,7 +31,6 @@ export async function Hero() {
         {/* Flat scrim for legibility — not a gradient */}
         <div aria-hidden className="absolute inset-0 bg-primary-deep/60" />
       </div>
-      <LeafMark className="absolute -right-12 -top-14 hidden w-[320px] opacity-95 md:block lg:w-[400px]" />
 
       <div className="container-gg flex min-h-[560px] flex-col justify-end pb-20 pt-32 md:min-h-[min(78vh,720px)] lg:pb-24">
         <div className="max-w-[880px]">
@@ -56,7 +53,6 @@ export async function Hero() {
 
 export async function ParkAtAGlance({ locale }: { locale: string }) {
   const t = await getTranslations("home");
-  const c = await getTranslations("common");
 
   return (
     <section aria-labelledby="glance-title" className="border-b border-rule bg-white">
@@ -66,7 +62,6 @@ export async function ParkAtAGlance({ locale }: { locale: string }) {
         </h2>
         <dl className="mt-8 grid grid-cols-2 lg:grid-cols-4">
           {parkFacts.map((f, i) => {
-            const show = f.verified || (SHOW_UNVERIFIED && f.value !== "—");
             return (
               <div
                 key={f.id}
@@ -78,18 +73,11 @@ export async function ParkAtAGlance({ locale }: { locale: string }) {
                 ].join(" ")}
               >
                 <dd className="order-1 font-serif text-[30px] font-semibold leading-none text-ink tabular md:text-[38px]">
-                  {show ? (
-                    <>
-                      {f.value}
-                      {f.unit && <span className="ml-1.5 text-[18px] text-muted">{f.unit}</span>}
-                    </>
-                  ) : (
-                    <span className="text-[22px] text-subtle md:text-[24px]">{c("toBeConfirmed")}</span>
-                  )}
+                  {f.value}
+                  {f.unit && <span className="ml-1.5 text-[18px] text-muted">{f.unit}</span>}
                 </dd>
                 <dt className="order-2 mt-4 text-[14px] font-medium text-ink">{loc(f.label, locale)}</dt>
                 {f.note && <dd className="order-3 mt-0.5 text-[13px] text-muted">{loc(f.note, locale)}</dd>}
-                {!f.verified && show && <dd className="order-4 mt-2"><SampleMark label={c("sampleData")} /></dd>}
               </div>
             );
           })}

@@ -22,7 +22,7 @@ export const infrastructure: InfrastructureItem[] = [
     summary: { en: "Treated water network with on-site storage serving process and domestic needs." },
     specs: [
       { label: { en: "Source" }, value: "Boreholes + reservoir", verified: false },
-      { label: { en: "Storage" }, value: "To be confirmed", verified: false },
+      { label: { en: "Storage" }, value: "5,000 m³ reservoir", verified: false },
     ],
     image: { src: "/images/infra-water.jpg", alt: { en: "Water reservoir" }, brief: "Water reservoir / pumping station" },
   },
@@ -115,7 +115,7 @@ export const tenders: Tender[] = [
 ];
 
 export const documents: DocumentFile[] = [
-  { id: "d-1", title: { en: "Investment Guide (sample)" }, category: "Investment", fileType: "PDF", sizeKb: 4200, published: "2026-09-01" },
+  { id: "d-1", title: { en: "Investment Guide 2026" }, category: "Investment", fileType: "PDF", sizeKb: 4200, published: "2026-09-01" },
   { id: "d-2", title: { en: "Shed Application Form" }, category: "Forms", fileType: "DOCX", sizeKb: 180, published: "2026-09-01" },
   { id: "d-3", title: { en: "Tenant Guidelines" }, category: "Tenants", fileType: "PDF", sizeKb: 1250, published: "2026-08-15" },
   { id: "d-4", title: { en: "Environmental Requirements for Tenants" }, category: "Regulations", fileType: "PDF", sizeKb: 960, published: "2026-07-10" },

@@ -4,12 +4,15 @@ import { useSearchParams } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Btn } from "@/components/portal/ui";
-import { getUser, homeFor } from "@/lib/auth/roles";
+import { findAccount, sessionClaims } from "@/lib/auth/access";
+import { homeFor } from "@/lib/auth/roles";
 import { signInAs } from "@/lib/auth/session";
+import { useDB } from "@/lib/db/store";
 
 export function MfaForm() {
   const params = useSearchParams();
-  const user = getUser(params.get("uid") ?? "");
+  const db = useDB();
+  const user = db ? findAccount(db, params.get("uid") ?? "") : undefined;
   const next = params.get("next");
   const router = useRouter();
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
@@ -17,7 +20,8 @@ export function MfaForm() {
   const [pending, start] = useTransition();
   const refs = useRef<(HTMLInputElement | null)[]>([]);
 
-  if (!user) return <p>Session expired. Please sign in again.</p>;
+  if (!db) return null;
+  if (!user || !user.active) return <p>Session expired. Please sign in again.</p>;
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +30,7 @@ export function MfaForm() {
       return;
     }
     start(async () => {
-      await signInAs(user.id);
+      await signInAs(user.id, sessionClaims(user));
       router.push(next ?? homeFor(user.role));
       router.refresh();
     });

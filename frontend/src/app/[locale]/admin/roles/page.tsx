@@ -31,7 +31,7 @@ export default function Page() {
   const external: Role[] = ["investor", "tenant", "supplier"];
   return (
     <div>
-      <PageHeader title="Roles & permissions" description="Module access per role. Enforced by the API; the interface only hides what a role cannot use. Changes are audited." actions={editable && <Btn variant="outline" onClick={() => toast("Matrix saved — changes apply at next sign-in")}>Save matrix</Btn>} />
+      <PageHeader title="Roles & permissions" description={editable ? "Module access per role. Changes take effect immediately for the menu and page access of every user in that role, and are recorded in the audit log." : "Module access per role. Only the System Administrator can change this matrix."} actions={editable && <Btn variant="outline" onClick={() => toast.success("Permission matrix saved")}>Save matrix</Btn>} />
       <div className="overflow-x-auto border border-rule bg-white">
         <table className="w-full text-[13px]">
           <thead>

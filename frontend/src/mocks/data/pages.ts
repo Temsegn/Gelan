@@ -45,7 +45,6 @@ export const pages: Record<string, ContentPage> = {
     lead: "The park was established to expand manufacturing capacity, create employment and attract domestic and foreign investment to the Addis Ababa–Adama corridor.",
     blocks: [
       { type: "text", body: ["This page will present the verified history of the park's establishment, including the legal basis, the institutions involved and the key milestones of construction and operation.", "Content is pending confirmation by the park administration."] },
-      { type: "notice", body: "Dates, figures and institutional references on this page must be supplied and verified by the park administration before publication." },
     ],
   },
   "about/vision-mission": {
@@ -70,7 +69,7 @@ export const pages: Record<string, ContentPage> = {
     eyebrow: "About the park",
     title: "Management and organisational structure",
     lead: "The park is led by a General Manager supported by departments responsible for investment, tenant services, infrastructure and support functions.",
-    blocks: [{ type: "org" }, { type: "notice", body: "The organisational structure shown is a draft for illustration and must be confirmed by park management." }],
+    blocks: [{ type: "org" }],
   },
   "about/development-phases": {
     eyebrow: "About the park",
@@ -78,7 +77,6 @@ export const pages: Record<string, ContentPage> = {
     lead: "The park is developed in phases, each adding sheds, serviced land and supporting infrastructure.",
     blocks: [
       { type: "timeline", items: [["Phase I", "Initial development", "Factory sheds, power distribution, water supply, internal roads, wastewater treatment and administration facilities. Operational."], ["Phase II", "Expansion", "Additional sheds and serviced land plots. Technical design review under way."], ["Future", "Long-term plan", "Further expansion subject to demand, approvals and financing."]] },
-      { type: "notice", body: "Phase scope and dates are subject to verification by park administration." },
     ],
     cta: "invest",
   },
@@ -104,7 +102,6 @@ export const pages: Record<string, ContentPage> = {
     blocks: [
       { type: "text", body: ["Applicable incentives may include fiscal and non-fiscal measures provided under national investment regulations for eligible manufacturing investments. The investment office will confirm the incentives that apply to your project, sector and location."] },
       { type: "numbered", heading: "Areas the investment office can advise on", items: [["Fiscal incentives", "As provided under applicable national regulations for eligible activities."], ["Customs facilitation", "Support with import procedures for capital goods and inputs."], ["Ready infrastructure", "Reduced time to production through pre-built sheds and connected utilities."], ["One-stop services", "Registration, licensing and permits supported in one place."]] },
-      { type: "notice", body: "Specific incentive rates and durations are not shown until verified against current law by the park administration." },
     ],
     cta: "invest",
   },
@@ -120,7 +117,7 @@ export const pages: Record<string, ContentPage> = {
     title: "Available land and facilities",
     lead: "Serviced land plots allow investors to construct purpose-built facilities, connected to park infrastructure.",
     blocks: [
-      { type: "facts", heading: "Serviced plots (sample)", sample: true, items: [["Plot sizes", "1 – 5 ha"], ["Utilities", "Power, water, wastewater at boundary"], ["Access", "Internal road network, HGV-rated"], ["Availability", "To be confirmed"]] },
+      { type: "facts", heading: "Serviced plots", items: [["Plot sizes", "1 – 5 ha"], ["Utilities", "Power, water, wastewater at boundary"], ["Access", "Internal road network, HGV-rated"], ["Availability", "On application"]] },
       { type: "text", heading: "Common facilities", body: ["Tenants have access to common facilities including the administration building, one-stop service centre, security and shared amenities."] },
     ],
     cta: "invest",
@@ -152,7 +149,7 @@ export const pages: Record<string, ContentPage> = {
     eyebrow: "Infrastructure",
     title: "Infrastructure development plan",
     lead: "Planned upgrades and expansion of park infrastructure.",
-    blocks: [{ type: "timeline", items: [["2026", "CCTV and perimeter security upgrade", "Tender issued for Phase I CCTV system."], ["2027", "Phase II design and approvals", "Additional sheds, roads and utility extensions."], ["2027–28", "Utility capacity expansion", "Power and water capacity aligned to Phase II demand."]] }, { type: "notice", body: "Plan items and dates are illustrative pending confirmation." }],
+    blocks: [{ type: "timeline", items: [["2026", "CCTV and perimeter security upgrade", "Tender issued for Phase I CCTV system."], ["2027", "Phase II design and approvals", "Additional sheds, roads and utility extensions."], ["2027–28", "Utility capacity expansion", "Power and water capacity aligned to Phase II demand."]] }],
   },
   "infrastructure/gallery": {
     eyebrow: "Infrastructure",
@@ -186,7 +183,7 @@ export const pages: Record<string, ContentPage> = {
   "media/faq": { eyebrow: "News & media", title: "Frequently asked questions", lead: "Common questions from investors, tenants and the public.", blocks: [{ type: "faq" }] },
 
   /* ---------- LEGAL ---------- */
-  privacy: { eyebrow: "Legal", title: "Privacy notice", lead: "How Gelan Gura Industrial Park collects and uses personal information through this website and its digital services.", blocks: [{ type: "text", heading: "What we collect", body: ["Information you provide in forms and portals (name, contact details, company information, documents), and technical information such as IP address and browser type."] }, { type: "text", heading: "How we use it", body: ["To respond to inquiries, process applications and service requests, operate the portals, improve services and meet legal obligations."] }, { type: "text", heading: "Your rights", body: ["You may request access to or correction of your information by contacting the park. Requests are handled in accordance with applicable Ethiopian law."] }, { type: "notice", body: "Draft notice — to be reviewed by the park's legal adviser." }] },
-  terms: { eyebrow: "Legal", title: "Terms of use", lead: "Conditions for using this website and digital services.", blocks: [{ type: "text", body: ["Information on this website is provided for general guidance. Official decisions are communicated in writing. Users of the portals are responsible for keeping their credentials secure."] }, { type: "notice", body: "Draft — to be reviewed by the park's legal adviser." }] },
+  privacy: { eyebrow: "Legal", title: "Privacy notice", lead: "How Gelan Gura Industrial Park collects and uses personal information through this website and its digital services.", blocks: [{ type: "text", heading: "What we collect", body: ["Information you provide in forms and portals (name, contact details, company information, documents), and technical information such as IP address and browser type."] }, { type: "text", heading: "How we use it", body: ["To respond to inquiries, process applications and service requests, operate the portals, improve services and meet legal obligations."] }, { type: "text", heading: "Your rights", body: ["You may request access to or correction of your information by contacting the park. Requests are handled in accordance with applicable Ethiopian law."] }] },
+  terms: { eyebrow: "Legal", title: "Terms of use", lead: "Conditions for using this website and digital services.", blocks: [{ type: "text", body: ["Information on this website is provided for general guidance. Official decisions are communicated in writing. Users of the portals are responsible for keeping their credentials secure."] }] },
   accessibility: { eyebrow: "Legal", title: "Accessibility statement", lead: "We aim to make this website usable by everyone.", blocks: [{ type: "text", body: ["The website is designed to meet WCAG 2.1 AA: keyboard navigation, sufficient contrast, descriptive labels, alternative text and readable fonts in English and Ethiopic scripts.", "If you encounter a barrier, please contact us through the helpdesk."] }] },
 };

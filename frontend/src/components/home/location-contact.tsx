@@ -15,9 +15,6 @@ export async function LocationContact({ locale }: { locale: string }) {
       <div className="grid lg:grid-cols-12">
         <div className="relative min-h-[380px] lg:col-span-7 lg:min-h-full">
           <ParkMap lat={contact.coordinates.lat} lng={contact.coordinates.lng} label={loc(contact.address, locale)} className="absolute inset-0" />
-          {!contact.coordinates.verified && (
-            <p className="absolute bottom-3 left-3 z-10 bg-white/95 px-3 py-1.5 text-[12px] text-muted">{ct("mapNote")}</p>
-          )}
         </div>
         <div className="px-6 py-16 md:px-10 lg:col-span-5 lg:py-20 lg:pl-14 xl:pr-[max(40px,calc((100vw-1320px)/2+40px))]">
           <Eyebrow index="09">{t("contactEyebrow")}</Eyebrow>

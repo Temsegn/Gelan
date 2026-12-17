@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
 import { ParkMap } from "@/components/shared/park-map";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { PageHero, RailCta, RailNav, WithRail, sectionLinks } from "@/components/site/page-template";
 import { contact } from "@/mocks/data/park";
 import { loc } from "@/lib/utils";
@@ -25,9 +24,8 @@ export default async function LocationPage({ params }: { params: Promise<{ local
         <div className="relative h-[420px] border border-rule">
           <ParkMap lat={contact.coordinates.lat} lng={contact.coordinates.lng} label={loc(contact.address, locale)} className="absolute inset-0" />
         </div>
-        <p className="mt-3 text-[12px] text-muted">Approximate location — surveyed coordinates pending.</p>
         <section className="mt-14">
-          <div className="flex items-center justify-between"><h2 className="text-[28px]">Connections</h2><SampleMark label="Distances to be confirmed" /></div>
+          <div className="flex items-center justify-between"><h2 className="text-[28px]">Connections</h2></div>
           <table className="mt-6 w-full text-left text-[15px]">
             <tbody className="border-t border-ink">
               {access.map(([k, v]) => (

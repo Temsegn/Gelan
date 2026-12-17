@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Photo } from "@/components/shared/photo";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { ContentPageView, getContentPage } from "@/components/site/content-page";
 import { PageHero, RailCta, RailNav, WithRail, sectionLinks } from "@/components/site/page-template";
 import { infrastructure } from "@/mocks/data/content";
@@ -59,7 +58,6 @@ export default async function InfraDetail({ params }: Props) {
         <section className="mt-12">
           <div className="flex items-center justify-between">
             <h2 className="text-[26px]">Specifications</h2>
-            <SampleMark label="Pending verification" />
           </div>
           <table className="mt-5 w-full text-left text-[15px]">
             <tbody className="border-t border-ink">

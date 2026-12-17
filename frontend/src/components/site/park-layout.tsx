@@ -101,7 +101,7 @@ export function ParkLayout({ sheds, tenantNames }: { sheds: Shed[]; tenantNames:
             })}
           </svg>
         </div>
-        <p className="mt-3 text-[12px] text-muted">Schematic, not to scale. Positions and statuses are sample data pending the surveyed master plan.</p>
+        <p className="mt-3 text-[12px] text-muted">Schematic site plan, not to scale.</p>
       </div>
 
       <aside className="lg:col-span-4" aria-live="polite">

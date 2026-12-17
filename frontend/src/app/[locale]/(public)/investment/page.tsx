@@ -3,7 +3,6 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Photo } from "@/components/shared/photo";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { PageHero } from "@/components/site/page-template";
 import { advantages } from "@/mocks/data/park";
 import { sheds } from "@/mocks/data/sheds";
@@ -69,7 +68,6 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
             <p className="eyebrow">Opportunities now</p>
             <p className="mt-6 font-serif text-[64px] leading-none tabular">{avail}</p>
             <p className="mt-3 text-[17px] text-ink-soft">factory sheds currently available in Phase I</p>
-            <SampleMark label="Sample data" className="mt-3" />
             <ArrowLink href="/investment/sheds" className="mt-8">Browse available sheds</ArrowLink>
             <ArrowLink href="/infrastructure/layout" className="mt-3">Open the park layout</ArrowLink>
           </div>

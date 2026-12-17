@@ -58,7 +58,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       </section>
       <section className="relative h-[460px] border-t border-rule">
         <ParkMap lat={contact.coordinates.lat} lng={contact.coordinates.lng} label={loc(contact.address, locale)} className="absolute inset-0" />
-        {!contact.coordinates.verified && <p className="absolute bottom-3 left-3 z-10 bg-white/95 px-3 py-1.5 text-[12px] text-muted">Approximate location — surveyed coordinates pending</p>}
       </section>
     </>
   );

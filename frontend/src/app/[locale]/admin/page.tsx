@@ -7,9 +7,9 @@ import { ChartPanel, Donut, HBar, Meter, SERIES, StackedBars, TrendLine } from "
 import { CaseMiniList } from "@/components/portal/cases";
 import { useSession } from "@/components/portal/session";
 import { Btn, Kpi, KpiGrid, PageHeader, Panel, Skeleton } from "@/components/portal/ui";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { StatusChip } from "@/components/shared/status-chip";
-import { can, roleLabels } from "@/lib/auth/roles";
+import { canWith } from "@/lib/auth/access";
+import { roleLabels } from "@/lib/auth/roles";
 import { helpdeskKinds, isClosed, statusLabel, tenantServiceKinds, type CaseRecord } from "@/lib/cases";
 import { useDB } from "@/lib/db/store";
 import { tenants } from "@/mocks/data/content";
@@ -83,7 +83,8 @@ export default function ManagementDashboard() {
   if (!db || !data) return <Skeleton rows={10} />;
   const d = data;
   const r = user.role;
-  const show = { inv: can(r, "investment"), ten: can(r, "tenant-services"), infra: can(r, "infrastructure"), help: can(r, "helpdesk"), mkt: can(r, "marketplace"), rep: can(r, "reports") };
+  const can = (m: Parameters<typeof canWith>[2]) => canWith(db, r, m);
+  const show = { inv: can("investment"), ten: can("tenant-services"), infra: can("infrastructure"), help: can("helpdesk"), mkt: can("marketplace"), rep: can("reports") };
   const full = show.rep || r === "system-admin";
 
   const exportCsv = () => {
@@ -118,7 +119,7 @@ export default function ManagementDashboard() {
     <div className="print:text-[12px]">
       <PageHeader
         title="Management dashboard"
-        description={`${roleLabels[r]} · indicators shown according to your role. Sample data until systems are integrated.`}
+        description={`${roleLabels[r]} · indicators shown according to your role.`}
         actions={
           <>
             <Btn variant="outline" onClick={exportCsv}>
@@ -148,7 +149,6 @@ export default function ManagementDashboard() {
             ))}
           </select>
         </label>
-        <SampleMark label="Sample data" className="ml-auto" />
       </div>
 
       <KpiGrid cols={full ? 6 : 4}>
@@ -252,7 +252,7 @@ export default function ManagementDashboard() {
           </ChartPanel>
         )}
         {full && (
-          <Panel title="Employment by tenant" actions={<SampleMark label="Unverified" />}>
+          <Panel title="Employment by tenant">
             <table className="w-full text-[13px]">
               <thead>
                 <tr className="border-b border-rule text-left text-[11px] uppercase tracking-[0.08em] text-subtle">

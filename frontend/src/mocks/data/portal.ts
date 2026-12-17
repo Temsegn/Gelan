@@ -520,7 +520,8 @@ export interface DemoDB {
   content: ContentItem[];
   notifications: Notice[];
   audit: AuditEntry[];
-  users: { id: string; active: boolean; role: string; mfa: boolean }[];
+  /** Account state managed by the System Administrator. Invited accounts also carry name, email and department. */
+  users: { id: string; active: boolean; role: string; mfa: boolean; name?: string; email?: string; department?: string; invited?: boolean }[];
   rolePerms: Record<string, string[]>;
 }
 

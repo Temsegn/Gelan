@@ -22,8 +22,6 @@
     "readMore": "Read more",
     "access": "Access",
     "inquire": "Make an inquiry",
-    "sampleData": "Sample data",
-    "toBeConfirmed": "To be confirmed",
     "placeholderPhoto": "Photograph required",
     "translationPending": "Translation pending — showing English"
   },
@@ -95,8 +93,7 @@
     "phone": "Telephone",
     "email": "Email",
     "hours": "Office hours",
-    "departments": "Departments",
-    "mapNote": "Map position is approximate pending verified coordinates."
+    "departments": "Departments"
   },
   "footer": {
     "statement": "The official digital platform of Gelan Gura Industrial Park, supporting investment, manufacturing and industrial development in Ethiopia.",
@@ -108,7 +105,6 @@
     "terms": "Terms of use",
     "accessibility": "Accessibility",
     "sitemap": "Sitemap",
-    "rights": "© {year} Gelan Gura Industrial Park. All rights reserved.",
-    "demoNotice": "Demonstration build — figures, company names and photographs are placeholders pending verification."
+    "rights": "© {year} Gelan Gura Industrial Park. All rights reserved."
   }
 }

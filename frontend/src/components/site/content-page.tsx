@@ -2,7 +2,6 @@ import { FileText, Download } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Photo } from "@/components/shared/photo";
 import { Reveal } from "@/components/shared/reveal";
-import { SampleMark } from "@/components/shared/sample-mark";
 import { PageHero, RailCta, RailNav, WithRail, sectionLinks, type Crumb } from "@/components/site/page-template";
 import { documents, faqs } from "@/mocks/data/content";
 import { pages, type Block, type ContentPage } from "@/mocks/data/pages";
@@ -115,7 +114,6 @@ export function BlockView({ block: b, locale }: { block: Block; locale: string }
         <section>
           <div className="mb-6 flex items-center gap-3">
             <H>{b.heading}</H>
-            {b.sample && <SampleMark label="Sample data" className="-mt-5" />}
           </div>
           <dl className="grid border-t border-ink sm:grid-cols-2">
             {b.items.map(([k, v]) => (
