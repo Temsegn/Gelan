@@ -112,12 +112,12 @@ export function HeroCinema({ slides, t }: { slides: HeroSlide[]; t: HeroStrings 
             onView={false}
             delay={0.25}
             lines={t.lines}
-            className="display-xl mt-7 max-w-[15ch] text-[clamp(44px,7.2vw,112px)] text-white md:max-w-none"
+            className="display-xl mt-6 max-w-[18ch] text-[clamp(34px,4.6vw,64px)] !leading-[1.06] text-white md:max-w-none"
           />
 
-          <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
+          <div className="mt-8 grid gap-6 md:grid-cols-12 md:items-end">
             <motion.p
-              className="max-w-[52ch] text-[17px] leading-relaxed text-white/80 md:col-span-6 md:text-[19px]"
+              className="max-w-[52ch] text-[16px] leading-relaxed text-white/80 md:col-span-6 md:text-[17px]"
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.8 }}
@@ -132,14 +132,14 @@ export function HeroCinema({ slides, t }: { slides: HeroSlide[]; t: HeroStrings 
             >
               <Link
                 href="/investment"
-                className="arrow-nudge group inline-flex h-14 items-center gap-3 bg-accent px-7 text-[15px] font-semibold text-ink transition-colors hover:bg-white"
+                className="arrow-nudge group inline-flex h-12 items-center gap-3 bg-accent px-6 text-[14.5px] font-semibold text-ink transition-colors hover:bg-white"
               >
                 {t.primary}
                 <span aria-hidden className="arrow">→</span>
               </Link>
               <a
                 href="#overview"
-                className="inline-flex h-14 items-center gap-3 border border-white/45 px-7 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
+                className="inline-flex h-12 items-center gap-3 border border-white/45 px-6 text-[14.5px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
               >
                 {t.secondary}
               </a>

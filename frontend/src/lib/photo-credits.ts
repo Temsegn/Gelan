@@ -1,6 +1,8 @@
 /** Image credits. Photographs from Wikimedia Commons under their licences — illustrative, NOT photographs of Gelan Gura Industrial Park.
  *  Entries without a licence are original illustrations made for this demo. */
 export const photoCredits: Record<string, { caption: string; author: string; license: string; source: string }> = {
+  "/images/park-inauguration.jpg": { caption: "Gelan Gura Industrial Park inauguration", author: "", license: "", source: "" },
+  "/images/park-estate-walk.jpg": { caption: "Gelan Gura Industrial Park", author: "", license: "", source: "" },
   "/images/aerial.jpg": {
     "caption": "Addis Ababa",
     "author": "Ninaras",

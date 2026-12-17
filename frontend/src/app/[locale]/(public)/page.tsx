@@ -13,10 +13,8 @@ import { SectorsSection } from "@/components/home/sectors-section";
 import { photoCredits } from "@/lib/photo-credits";
 
 const heroSlides: { src: string; alt: string }[] = [
-  { src: "/images/infra-sheds.jpg", alt: "Factory buildings along an estate road, with the highlands behind" },
-  { src: "/images/hero.jpg", alt: "Highland landscape on the Addis Ababa–Adama corridor" },
-  { src: "/images/infra-water.jpg", alt: "Industrial hall and water tower" },
-  { src: "/images/infra-security.jpg", alt: "Factory entrance and gatehouse" },
+  { src: "/images/park-inauguration.jpg", alt: "Unveiling of the Gelan Gura Industrial Park inauguration plaque, with the park buildings behind" },
+  { src: "/images/park-estate-walk.jpg", alt: "Officials and guests walking along an estate road between Gelan Gura Industrial Park buildings" },
 ];
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -28,7 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const slides: HeroSlide[] = heroSlides.map((s) => {
     const c = photoCredits[s.src];
-    return { ...s, credit: c ? `${c.caption} · ${c.author} · ${c.license}` : undefined };
+    return { ...s, credit: c ? [c.caption, c.author, c.license].filter(Boolean).join(" · ") : undefined };
   });
 
   return (

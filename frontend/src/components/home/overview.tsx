@@ -21,7 +21,7 @@ export async function Overview() {
       <div className="container-gg">
         <SectionMark index="01" label={t("overviewEyebrow")} />
 
-        <p className="display-lg mt-6 max-w-[28ch] text-[clamp(26px,3.2vw,48px)] leading-[1.12] text-primary">
+        <p className="display-lg mt-6 max-w-[28ch] text-[clamp(22px,2.4vw,34px)] leading-[1.12] text-primary">
           {t("overviewStatement")}
         </p>
 

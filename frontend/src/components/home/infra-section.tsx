@@ -29,7 +29,7 @@ export async function InfraSection({ locale }: { locale: string }) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionMark index="05" label={t("infraEyebrow")} />
-            <LineReveal as="h2" lines={[t("infraHeadA"), t("infraHeadB")]} className="display-lg mt-8 text-[clamp(34px,4.4vw,68px)] text-primary" />
+            <LineReveal as="h2" lines={[t("infraHeadA"), t("infraHeadB")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] text-primary" />
           </div>
           <p className="self-end text-[17px] leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-9">{t("infraLead")}</p>
         </div>

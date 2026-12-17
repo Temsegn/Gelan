@@ -76,7 +76,7 @@ export function SectorsRail({ panels, t }: { panels: SectorPanel[]; t: SectorsRa
           <span aria-hidden className="h-px w-12 bg-white/30" />
           {t.mark}
         </p>
-        <h2 className="display-lg mt-8 text-[clamp(34px,3.8vw,60px)] !text-white">{t.title}</h2>
+        <h2 className="display-lg mt-8 text-[clamp(26px,2.8vw,40px)] !text-white">{t.title}</h2>
         <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-white/70">{t.lead}</p>
       </div>
       <div className="mt-10 flex items-center justify-between gap-6">
@@ -102,10 +102,10 @@ export function SectorsRail({ panels, t }: { panels: SectorPanel[]; t: SectorsRa
       {/* Identity block */}
       <div className="absolute bottom-0 left-0 flex w-full flex-col p-7 md:w-[54%] md:p-9" style={{ backgroundColor: p.tone }}>
         <div className="flex items-baseline justify-between gap-4">
-          <span className="font-serif text-[clamp(44px,4.6vw,76px)] font-semibold leading-none tracking-[-0.05em] text-white/95 tabular">{String(i + 1).padStart(2, "0")}</span>
+          <span className="font-serif text-[clamp(36px,3.8vw,56px)] font-semibold leading-none tracking-[-0.05em] text-white/95 tabular">{String(i + 1).padStart(2, "0")}</span>
           <span className="survey text-white/75">{p.signature}</span>
         </div>
-        <h3 className="mt-6 font-serif text-[clamp(24px,2.2vw,34px)] font-semibold leading-[1.08] tracking-[-0.03em] !text-white">{p.name}</h3>
+        <h3 className="mt-6 font-serif text-[clamp(20px,1.8vw,28px)] font-semibold leading-[1.08] tracking-[-0.03em] !text-white">{p.name}</h3>
         <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-white/85">{p.summary}</p>
         <span className="mt-6 flex items-center justify-between border-t border-white/30 pt-4 text-[14px] font-medium text-white">
           <span className="arrow-nudge inline-flex items-center gap-2">

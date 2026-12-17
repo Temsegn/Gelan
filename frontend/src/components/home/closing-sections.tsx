@@ -22,7 +22,7 @@ export async function ServicesGateway({ locale }: { locale: string }) {
         <div className="lg:col-span-4 lg:pr-10">
           <div className="lg:sticky lg:top-32">
             <SectionMark index="08" label={t("servicesEyebrow")} light />
-            <LineReveal as="h2" lines={[t("servicesTitle")]} className="display-lg mt-8 text-[clamp(32px,3.4vw,52px)] !text-white" />
+            <LineReveal as="h2" lines={[t("servicesTitle")]} className="display-lg mt-8 text-[clamp(26px,2.8vw,40px)] !text-white" />
             <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-white/70">{t("servicesLead")}</p>
           </div>
         </div>
@@ -32,7 +32,7 @@ export async function ServicesGateway({ locale }: { locale: string }) {
               <Link href={p.href} className="group grid grid-cols-[44px_1fr_auto] items-start gap-x-4 py-7 md:grid-cols-[64px_1fr_auto] md:py-9">
                 <span className="survey pt-2 text-white/45">{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="block font-serif text-[clamp(26px,3vw,44px)] font-semibold leading-none tracking-[-0.04em] text-white transition-colors group-hover:text-accent">
+                  <span className="block font-serif text-[clamp(24px,2.4vw,34px)] font-semibold leading-none tracking-[-0.04em] text-white transition-colors group-hover:text-accent">
                     {loc(p.name, locale)}
                   </span>
                   <span className="survey mt-3 block text-white/55">{loc(p.audience, locale)}</span>
@@ -78,7 +78,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionMark index="09" label={t("newsEyebrow")} />
-            <LineReveal as="h2" lines={[t("newsTitle")]} className="display-lg mt-8 text-[clamp(34px,4.4vw,68px)] text-primary" />
+            <LineReveal as="h2" lines={[t("newsTitle")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] text-primary" />
           </div>
           <Link href="/media/news" className="arrow-nudge inline-flex items-center gap-2 border-b border-ink pb-1 text-[15px] font-semibold hover:border-primary hover:text-primary">
             {t("allNews")} <span aria-hidden className="arrow">→</span>
@@ -95,7 +95,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
               <p className="survey text-accent">
                 {lead.category} · <time dateTime={lead.date}>{formatDate(lead.date, locale)}</time>
               </p>
-              <h3 className="mt-4 font-serif text-[clamp(24px,2.6vw,38px)] font-semibold leading-[1.1] tracking-[-0.03em] !text-white">{loc(lead.title, locale)}</h3>
+              <h3 className="mt-4 font-serif text-[clamp(20px,1.8vw,28px)] font-semibold leading-[1.1] tracking-[-0.03em] !text-white">{loc(lead.title, locale)}</h3>
               <p className="mt-4 hidden text-[16px] leading-relaxed text-white/75 sm:block">{loc(lead.excerpt, locale)}</p>
             </div>
             {credit && <span className="absolute right-0 top-0 bg-ink/60 px-2 py-1 text-[10px] text-white/70">{[credit.caption, credit.author, credit.license].join(" · ")}</span>}
@@ -195,7 +195,7 @@ export async function LocationSection({ locale }: { locale: string }) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionMark index="10" label={t("contactEyebrow")} />
-            <LineReveal as="h2" lines={[t("contactTitle")]} className="display-lg mt-8 text-[clamp(34px,4.4vw,68px)] text-primary" />
+            <LineReveal as="h2" lines={[t("contactTitle")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] text-primary" />
           </div>
           <p className="self-end text-[17px] leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-9">{t("contactLead")}</p>
         </div>

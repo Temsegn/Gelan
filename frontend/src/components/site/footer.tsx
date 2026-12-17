@@ -54,7 +54,7 @@ export async function Footer() {
         <div className="container-gg grid gap-8 py-16 md:py-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="survey text-accent">{t("ctaKicker")}</p>
-            <p className="display-lg mt-5 text-[clamp(30px,3.6vw,54px)] text-white">{t("ctaTitle")}</p>
+            <p className="display-lg mt-5 text-[clamp(26px,2.8vw,40px)] text-white">{t("ctaTitle")}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Link href="/investment/inquiry" className="arrow-nudge inline-flex h-14 items-center gap-3 bg-accent px-7 text-[15px] font-semibold text-ink transition-colors hover:bg-white">
@@ -107,7 +107,7 @@ export async function Footer() {
 
       {/* Wordmark */}
       <div aria-hidden className="container-gg select-none pt-4">
-        <p className="display-xl whitespace-nowrap text-[clamp(64px,15.5vw,236px)] leading-[0.8] text-white/[0.06]">Gelan Gura</p>
+        <p className="display-xl whitespace-nowrap text-[clamp(48px,10vw,150px)] leading-[0.8] text-white/[0.06]">Gelan Gura</p>
       </div>
 
       <div className="border-t border-white/10">

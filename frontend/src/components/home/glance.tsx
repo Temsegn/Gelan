@@ -58,7 +58,7 @@ export async function Glance({ locale }: { locale: string }) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionMark index="02" label={t("glanceEyebrow")} light />
-            <LineReveal as="h2" lines={[t("glanceTitle")]} className="display-lg mt-8 text-[clamp(32px,3.6vw,52px)] !text-white" />
+            <LineReveal as="h2" lines={[t("glanceTitle")]} className="display-lg mt-8 text-[clamp(26px,2.8vw,40px)] !text-white" />
           </div>
           <p className="self-end text-[17px] leading-relaxed text-white/70 lg:col-span-5 lg:col-start-8">{t("glanceLead")}</p>
         </div>
@@ -68,7 +68,7 @@ export async function Glance({ locale }: { locale: string }) {
             <FadeUp key={f.label} delay={i * 0.08} className={i % 2 === 1 ? "border-l border-white/15" : i === 2 ? "lg:border-l lg:border-white/15" : ""}>
               <div className={i % 2 === 1 || i === 2 ? "flex h-full flex-col py-8 pl-5 md:pl-8" : "flex h-full flex-col py-8 pr-5 md:pr-8"}>
                 <span className="survey text-white/45">{String.fromCharCode(65 + i)}</span>
-                <dd className="order-2 mt-6 font-serif text-[clamp(44px,5.4vw,92px)] font-semibold leading-[0.9] tracking-[-0.05em] text-white tabular">
+                <dd className="order-2 mt-6 font-serif text-[clamp(36px,3.8vw,56px)] font-semibold leading-[0.9] tracking-[-0.05em] text-white tabular">
                   {f.value}
                   {f.unit && <span className="ml-2 text-[0.32em] font-medium tracking-normal text-accent">{f.unit}</span>}
                 </dd>

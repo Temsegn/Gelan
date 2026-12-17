@@ -96,7 +96,7 @@ export function InvestStory({ steps, ofLabel }: { steps: InvestStep[]; ofLabel: 
             </p>
             <h3
               className={cn(
-                "mt-5 font-serif text-[clamp(28px,3vw,44px)] font-semibold leading-[1.05] tracking-[-0.035em] transition-colors duration-500",
+                "mt-5 font-serif text-[clamp(24px,2.4vw,34px)] font-semibold leading-[1.05] tracking-[-0.035em] transition-colors duration-500",
                 i === active ? "text-primary" : "text-primary lg:text-primary/35",
               )}
             >

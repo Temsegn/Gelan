@@ -26,7 +26,7 @@ export async function TenantsSection({ locale }: { locale: string }) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionMark index="06" label={t("tenantsEyebrow")} />
-            <LineReveal as="h2" lines={[t("tenantsTitle")]} className="display-lg mt-8 text-[clamp(34px,4.4vw,68px)] text-primary" />
+            <LineReveal as="h2" lines={[t("tenantsTitle")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] text-primary" />
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
             <p className="text-[17px] leading-relaxed text-ink-soft">{t("tenantsLead")}</p>
@@ -65,7 +65,7 @@ export async function MarketSection({ locale }: { locale: string }) {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionMark index="07" label={t("marketEyebrow")} light />
-            <LineReveal as="h2" lines={[t("marketTitle")]} className="display-lg mt-8 text-[clamp(34px,4.4vw,68px)] !text-white" />
+            <LineReveal as="h2" lines={[t("marketTitle")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] !text-white" />
             <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-white/70">{t("marketLead")}</p>
           </div>
           <div className="grid content-end gap-px self-end bg-white/15 sm:grid-cols-2 lg:col-span-5">
