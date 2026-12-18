@@ -31,7 +31,7 @@ export default async function InfrastructurePage({ params }: { params: Promise<{
                 </div>
                 <div className="md:col-span-5 md:pl-6">
                   <p className="eyebrow">{String(i + 1).padStart(2, "0")}</p>
-                  <h2 className="mt-3 text-[26px] leading-tight group-hover:text-primary">{loc(it.name, locale)}</h2>
+                  <h2 className="mt-3 text-[clamp(20px,2vw,26px)] leading-tight group-hover:text-primary">{loc(it.name, locale)}</h2>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{loc(it.summary, locale)}</p>
                 </div>
                 <dl className="md:col-span-4 md:pl-6">

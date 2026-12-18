@@ -55,7 +55,7 @@ export function TenantDirectory({ rows, cols }: { rows: DirectoryRow[]; cols: { 
               className="group grid grid-cols-12 items-baseline gap-x-6 gap-y-1 py-6 transition-colors hover:bg-paper md:py-7"
             >
               <span className="survey col-span-2 text-subtle md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-              <span className="col-span-10 font-serif text-[22px] font-semibold leading-tight tracking-[-0.03em] text-ink transition-colors group-hover:text-primary md:col-span-4 md:text-[28px]">
+              <span className="col-span-10 font-serif text-[clamp(18px,1.6vw,22px)] font-semibold leading-tight tracking-[-0.03em] text-ink transition-colors group-hover:text-primary md:col-span-4 md:text-[28px]">
                 {r.name}
               </span>
               <span className="col-span-10 col-start-3 text-[15px] leading-relaxed text-ink-soft md:col-span-4 md:col-start-auto">{r.activity}</span>

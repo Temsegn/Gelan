@@ -39,13 +39,13 @@ export default async function SectorPage({ params }: Props) {
         }
       >
         <section>
-          <h2 className="text-[28px]">Overview</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">Overview</h2>
           <div className="prose-cms mt-5"><p>{loc(s.overview, locale)}</p></div>
         </section>
 
         <section className="mt-14 grid gap-10 md:grid-cols-2">
           <div>
-            <h2 className="text-[24px]">Typical activities</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Typical activities</h2>
             <ul className="mt-5 border-t border-ink">
               {s.activities.map((a) => (
                 <li key={a.en} className="border-b border-rule py-3 text-[15px]">{loc(a, locale)}</li>
@@ -53,7 +53,7 @@ export default async function SectorPage({ params }: Props) {
             </ul>
           </div>
           <div>
-            <h2 className="text-[24px]">Facilities and requirements</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Facilities and requirements</h2>
             <ul className="mt-5 border-t border-ink">
               {s.requirements.map((a) => (
                 <li key={a.en} className="border-b border-rule py-3 text-[15px]">{loc(a, locale)}</li>
@@ -64,7 +64,7 @@ export default async function SectorPage({ params }: Props) {
 
         <section className="mt-14">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[24px]">Suitable sheds available now</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Suitable sheds available now</h2>
             <Link href="/investment/sheds" className="text-[14px] font-medium text-primary hover:underline">All sheds →</Link>
           </div>
           {fit.length ? (
@@ -87,7 +87,7 @@ export default async function SectorPage({ params }: Props) {
 
         {companies.length > 0 && (
           <section className="mt-14">
-            <h2 className="text-[24px]">Companies in this sector</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Companies in this sector</h2>
             <ul className="mt-5 grid gap-px bg-rule sm:grid-cols-2">
               {companies.map((c) => (
                 <li key={c.id} className="bg-white">
@@ -103,7 +103,7 @@ export default async function SectorPage({ params }: Props) {
 
         {prods.length > 0 && (
           <section className="mt-14">
-            <h2 className="text-[24px]">Products made here</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Products made here</h2>
             <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
               {prods.map((p) => (
                 <li key={p.id}><Link href={`/marketplace/${p.slug}`} className="link-draw text-[15px] text-primary">{loc(p.name, locale)}</Link></li>

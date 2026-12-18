@@ -50,7 +50,7 @@ export function TrackLookup({ compact }: { compact?: boolean }) {
           <header className="flex flex-wrap items-start justify-between gap-4 border-b border-rule p-6">
             <div>
               <p className="eyebrow">{caseKinds[found.kind].label} · {found.ref}</p>
-              <h2 className="mt-2 text-[24px]">{found.title}</h2>
+              <h2 className="mt-2 text-[clamp(19px,1.8vw,24px)]">{found.title}</h2>
               <p className="mt-1 text-[14px] text-muted">Submitted {fmtDateTime(found.createdAt)} · Last update {fmtDateTime(found.updatedAt)}</p>
             </div>
             <Status s={found.status} />

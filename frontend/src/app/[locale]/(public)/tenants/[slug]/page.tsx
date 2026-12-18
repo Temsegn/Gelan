@@ -58,14 +58,14 @@ export default async function TenantPage({ params }: Props) {
       >
         <Photo src={img} alt={`${t.name} production`} brief={`${t.name}: production floor (supplied by tenant)`} available={photoAvailable(img)} ratio="16/9" />
         <section className="mt-12">
-          <h2 className="text-[28px]">About the company</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">About the company</h2>
           <div className="prose-cms mt-5">
             <p>{loc(t.description, locale)} The company operates from {t.shedCode ? `shed ${t.shedCode}` : "the park"} and has been a tenant since {t.since}.</p>
             <p>Profile content is supplied and maintained by the company through the Company Portal and approved by Tenant Services before publication.</p>
           </div>
         </section>
         <section className="mt-12">
-          <h2 className="text-[28px]">Products</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">Products</h2>
           {prods.length ? (
             <ul className="mt-6 grid gap-6 sm:grid-cols-2">
               {prods.map((p) => (

@@ -1,5 +1,6 @@
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { ImageZoom } from "@/components/shared/image-zoom";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -11,6 +12,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         {children}
       </main>
       <Footer />
+      <ImageZoom />
     </>
   );
 }

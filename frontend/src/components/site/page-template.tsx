@@ -31,7 +31,7 @@ export function PageHero({ crumbs, title, children }: { crumbs: Crumb[]; eyebrow
             ))}
           </ol>
         </nav>
-        <h1 className="mt-4 max-w-[900px] text-[30px] leading-[1.15] md:text-[38px]">{title}</h1>
+        <h1 className="mt-4 max-w-[900px] text-[clamp(23px,2.3vw,30px)] leading-[1.15] md:text-[38px]">{title}</h1>
         {children && <div className="mt-5">{children}</div>}
       </div>
     </section>
@@ -84,7 +84,7 @@ export function RailNav({ title, links, current }: { title: string; links: { lab
 export function RailCta({ title = "Talk to the investment office", body = "Questions about space, sectors or procedures? Submit an inquiry and receive a reference number to track the response.", href = "/investment/inquiry", label = "Make an inquiry" }: { title?: string; body?: string; href?: string; label?: string }) {
   return (
     <div className="bg-primary p-7 text-white">
-      <p className="font-serif text-[22px] font-semibold leading-snug">{title}</p>
+      <p className="font-serif text-[clamp(18px,1.6vw,22px)] font-semibold leading-snug">{title}</p>
       <p className="mt-3 text-[14px] leading-relaxed text-white/80">{body}</p>
       <Button asChild variant="accent" size="md" className="mt-6">
         <Link href={href}>

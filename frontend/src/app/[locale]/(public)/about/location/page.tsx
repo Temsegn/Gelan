@@ -25,7 +25,7 @@ export default async function LocationPage({ params }: { params: Promise<{ local
           <ParkMap lat={contact.coordinates.lat} lng={contact.coordinates.lng} label={loc(contact.address, locale)} className="absolute inset-0" />
         </div>
         <section className="mt-14">
-          <div className="flex items-center justify-between"><h2 className="text-[28px]">Connections</h2></div>
+          <div className="flex items-center justify-between"><h2 className="text-[clamp(22px,2.2vw,28px)]">Connections</h2></div>
           <table className="mt-6 w-full text-left text-[15px]">
             <tbody className="border-t border-ink">
               {access.map(([k, v]) => (

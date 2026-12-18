@@ -71,7 +71,7 @@ export function MediaList({ entries, cmsType }: { entries: MediaEntry[]; cmsType
                   <span className="mt-1 block uppercase tracking-[0.1em] text-subtle">{e.category}</span>
                 </span>
                 <span>
-                  <span className="block font-serif text-[22px] font-semibold leading-snug group-hover:text-primary">{e.title}</span>
+                  <span className="block font-serif text-[clamp(18px,1.6vw,22px)] font-semibold leading-snug group-hover:text-primary">{e.title}</span>
                   <span className="mt-2 block max-w-[70ch] text-[15px] leading-relaxed text-ink-soft">{e.excerpt}</span>
                   {e.extra && <span className="mt-3 inline-block"><StatusChip tone="info">{e.extra}</StatusChip></span>}
                 </span>

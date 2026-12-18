@@ -124,7 +124,7 @@ export function PortalShell({ portal, user, children }: { portal: PortalId; user
   return (
     <SessionProvider user={user}>
       <ConfirmProvider>
-        <div className="app-scope min-h-screen">
+        <div className="app-scope app-canvas min-h-screen">
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-[var(--shadow-pop)]">
             Skip to content
           </a>
@@ -134,7 +134,7 @@ export function PortalShell({ portal, user, children }: { portal: PortalId; user
                 initial={false}
                 animate={{ width: collapsed ? 68 : 256 }}
                 transition={{ duration: reduce ? 0 : 0.22, ease: EASE_APP }}
-                className="sticky top-0 hidden h-screen shrink-0 border-r border-rule bg-[var(--app-sidebar)] lg:block print:hidden"
+                className="app-side sticky top-0 hidden h-screen shrink-0 lg:block print:hidden"
               >
                 <Sidebar portal={portal} nav={navItems} counts={counts} collapsed={collapsed} onNavigate={() => undefined} />
               </motion.aside>
@@ -148,7 +148,7 @@ export function PortalShell({ portal, user, children }: { portal: PortalId; user
                     </Dialog.Overlay>
                     <Dialog.Content asChild forceMount aria-describedby={undefined}>
                       <motion.div
-                        className="app-scope fixed inset-y-0 left-0 z-[71] w-[284px] bg-white shadow-[var(--shadow-pop)] lg:hidden"
+                        className="app-scope app-side fixed inset-y-0 left-0 z-[71] w-[284px] shadow-[var(--shadow-pop)] lg:hidden"
                         initial={{ x: -284 }}
                         animate={{ x: 0 }}
                         exit={{ x: -284 }}
@@ -206,7 +206,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
     <div className="flex h-full flex-col">
       <div className={cn("flex h-14 shrink-0 items-center border-b border-rule", collapsed ? "justify-center px-2" : "px-4")}>
         <Link href={home} onClick={onNavigate} aria-label="Gelan Gura Industrial Park — home" className="min-w-0">
-          {collapsed ? <span className="grid size-8 place-items-center rounded-lg bg-primary text-[12px] font-bold tracking-tight text-white">GG</span> : <Logo name="Gelan Gura Industrial Park" compact />}
+          {collapsed ? <span className="grid size-8 place-items-center rounded-lg bg-white text-[12px] font-bold tracking-tight text-[#0f3b2a]">GG</span> : <Logo name="Gelan Gura Industrial Park" compact light />}
         </Link>
       </div>
       {!collapsed && (
@@ -302,7 +302,7 @@ function Sidebar({ portal, nav, counts, collapsed, onNavigate }: { portal: Porta
 
 function Count({ n, tone = "muted" }: { n: number; tone?: "muted" | "primary" }) {
   return (
-    <motion.span key={n} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("num min-w-5 rounded-md px-1.5 text-center text-[11px] font-semibold leading-5", tone === "primary" ? "bg-primary text-white" : "bg-paper text-ink-soft")}>
+    <motion.span key={n} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={cn("num min-w-5 rounded-md px-1.5 text-center text-[11px] font-semibold leading-5", tone === "primary" ? "bg-primary text-[var(--count-fg,#fff)]" : "bg-paper text-ink-soft")}>
       {n}
     </motion.span>
   );
@@ -433,7 +433,7 @@ function TopBar({
   const subtitle = [roleLabels[user.role], user.org ?? user.department].filter(Boolean).join(" · ");
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-rule bg-white/95 px-4 backdrop-blur-[2px] md:px-6 print:hidden">
+    <header className="app-topbar sticky top-0 z-40 flex h-14 items-center gap-3 px-4 md:px-6 print:hidden">
       {topNav ? (
         <Link href="/portal/employee" className="mr-2 shrink-0">
           <Logo name="Gelan Gura Industrial Park" compact />
@@ -454,7 +454,7 @@ function TopBar({
       {!topNav && <Breadcrumbs portal={portal} nav={nav} />}
 
       <div className="ml-auto flex items-center gap-1.5 md:gap-2">
-        <button type="button" onClick={onSearch} className="flex h-8 items-center gap-2 rounded-lg border border-rule-strong bg-[#fafbfa] px-2.5 text-[13px] text-muted hover:border-subtle hover:text-ink md:w-[240px]">
+        <button type="button" onClick={onSearch} className="flex h-8 items-center gap-2 rounded-lg border border-rule bg-white/70 px-2.5 text-[13px] text-muted shadow-[0_1px_2px_rgb(16_24_20/0.04)] transition-colors hover:border-rule-strong hover:text-ink md:w-[260px]">
           <Search className="size-3.5" strokeWidth={1.75} />
           <span className="hidden flex-1 text-left md:inline">Search…</span>
           <kbd className="hidden rounded border border-rule bg-white px-1.5 font-sans text-[11px] text-subtle md:inline">Ctrl K</kbd>
@@ -513,7 +513,7 @@ function TopBar({
 
         <DropdownMenu.Root>
           <DropdownMenu.Trigger className="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-1.5 outline-none hover:bg-paper data-[state=open]:bg-paper">
-            <span aria-hidden className="grid size-8 place-items-center rounded-full bg-primary text-[12px] font-semibold text-white">
+            <span aria-hidden className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#2a8a68] to-[#0f4a36] text-[12px] font-semibold text-white ring-2 ring-white shadow-[0_2px_6px_-1px_rgb(15_74_54/0.4)]">
               {initials}
             </span>
             <span className="hidden max-w-[220px] text-left xl:block">

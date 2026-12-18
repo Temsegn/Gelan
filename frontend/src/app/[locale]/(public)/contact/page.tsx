@@ -27,7 +27,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </div>
         </div>
         <div className="lg:col-span-7">
-          <h2 className="text-[28px]">Send a message</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">Send a message</h2>
           <div className="mt-8">
             <ContactForm departments={departments.map((d) => ({ id: d.id, name: loc(d.name, locale) }))} />
           </div>
@@ -35,7 +35,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       </section>
       <section id="departments" className="scroll-mt-28 border-t border-rule bg-paper py-16 lg:py-20">
         <div className="container-gg">
-          <h2 className="text-[30px]">Department contacts</h2>
+          <h2 className="text-[clamp(23px,2.3vw,30px)]">Department contacts</h2>
           <table className="mt-8 w-full text-left text-[15px]">
             <thead>
               <tr className="border-b border-ink text-[12px] uppercase tracking-[0.08em] text-muted">

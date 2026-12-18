@@ -56,11 +56,11 @@ export async function Footer() {
             <p className="survey text-accent">{t("ctaKicker")}</p>
             <p className="display-lg mt-5 text-[clamp(26px,2.8vw,40px)] text-white">{t("ctaTitle")}</p>
           </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Link href="/investment/inquiry" className="arrow-nudge inline-flex h-14 items-center gap-3 bg-accent px-7 text-[15px] font-semibold text-ink transition-colors hover:bg-white">
+          <div className="btn-row lg:col-span-5 lg:justify-end">
+            <Link href="/investment/inquiry" className="arrow-nudge inline-flex h-11 items-center justify-center gap-2 bg-accent px-6 text-[14px] md:h-12 md:text-[15px] font-semibold text-ink transition-colors hover:bg-white">
               {t("ctaPrimary")} <span aria-hidden className="arrow">→</span>
             </Link>
-            <Link href="/contact" className="inline-flex h-14 items-center border border-white/30 px-7 text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink">
+            <Link href="/contact" className="inline-flex h-11 items-center justify-center border border-white/30 px-6 text-[14px] md:h-12 md:text-[15px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink">
               {t("ctaSecondary")}
             </Link>
           </div>

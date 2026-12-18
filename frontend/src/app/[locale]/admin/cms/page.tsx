@@ -16,7 +16,7 @@ function Inner() {
   const rows = db.content.filter((c) => tab === "all" || c.status === tab);
   return (
     <div>
-      <PageHeader title="Content" description="Pages, news, announcements, events, tenders, FAQs and banners in six languages." actions={<BtnLink href="/admin/cms/new">New content</BtnLink>} />
+      <PageHeader title="Content" description="Pages, news, announcements, events, tenders, FAQs and banners in English, Amharic and Afaan Oromo." actions={<BtnLink href="/admin/cms/new">New content</BtnLink>} />
       <TabBar active={tab} onChange={setTab} tabs={statuses.map((s) => ({ id: s, label: s === "in-review" ? "Awaiting approval" : s[0].toUpperCase() + s.slice(1), count: db.content.filter((c) => s === "all" || c.status === s).length }))} />
       <DataTable<ContentItem>
         key={tab}

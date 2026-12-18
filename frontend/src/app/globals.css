@@ -337,3 +337,100 @@ html.lenis, html.lenis body { height: auto; }
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Photographs in the page body open full screen (see ImageZoom). */
+#main img:not(a img):not(button img):not([data-no-zoom] img) {
+  cursor: zoom-in;
+}
+
+/* Two calls to action side by side on every screen size. */
+.btn-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.625rem;
+}
+@media (max-width: 639px) {
+  .btn-row > * {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    font-size: 13.5px;
+  }
+}
+
+/*
+ * ─── Platform look (2026) ─────────────────────────────────────────
+ * Dark gradient sidebar, glass top bar, soft-lit canvas and cards that lift on hover.
+ * The sidebar re-maps the colour tokens so every nav element turns dark without per-element styles.
+ */
+.app-canvas {
+  --app-bg: #f4f6f5;
+  background:
+    radial-gradient(1200px 420px at 70% -120px, rgb(23 107 82 / 0.07), transparent 70%),
+    radial-gradient(800px 360px at -10% 0%, rgb(201 162 39 / 0.05), transparent 70%),
+    var(--app-bg);
+}
+.app-side {
+  --gg-ink: #f1f6f3;
+  --gg-ink-soft: rgb(226 238 231 / 0.74);
+  --gg-muted: rgb(226 238 231 / 0.56);
+  --gg-subtle: rgb(226 238 231 / 0.42);
+  --gg-paper: rgb(255 255 255 / 0.06);
+  --gg-rule: rgb(255 255 255 / 0.08);
+  --gg-rule-strong: rgb(255 255 255 / 0.14);
+  --gg-primary: #7ee2b0;
+  --gg-primary-tint: rgb(126 226 176 / 0.12);
+  --count-fg: #08241a;
+  color: var(--gg-ink);
+  background:
+    radial-gradient(420px 260px at 0% 0%, rgb(126 226 176 / 0.14), transparent 70%),
+    radial-gradient(360px 300px at 100% 100%, rgb(201 162 39 / 0.08), transparent 70%),
+    linear-gradient(180deg, #0f2a1f 0%, #0a1d15 100%);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06);
+}
+.app-side [aria-current="page"] {
+  box-shadow: inset 0 0 0 1px rgb(126 226 176 / 0.16), 0 6px 16px -10px rgb(126 226 176 / 0.5);
+}
+.app-side ::-webkit-scrollbar { width: 6px; }
+.app-side ::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.12); border-radius: 6px; }
+.app-side .scroll-thin { scrollbar-color: rgb(255 255 255 / 0.14) transparent; }
+
+.app-topbar {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: saturate(1.6) blur(16px);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  box-shadow: 0 1px 0 rgb(16 24 20 / 0.06);
+}
+
+.app-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdfc 100%);
+  border: 1px solid rgb(16 24 20 / 0.07);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 1px 2px rgb(16 24 20 / 0.04),
+    0 4px 14px -8px rgb(16 24 20 / 0.08);
+  transition: transform 0.25s var(--ease-gg), box-shadow 0.25s var(--ease-gg), border-color 0.25s;
+}
+.app-card-hover:hover,
+a.app-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(23 107 82 / 0.18);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 14px 30px -16px rgb(15 74 54 / 0.28),
+    0 2px 6px -2px rgb(16 24 20 / 0.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-card { transition: none; }
+  .app-card-hover:hover, a.app-card:hover { transform: none; }
+}
+@media print {
+  .app-scope { background: #fff; }
+  .app-card { box-shadow: none; }
+}

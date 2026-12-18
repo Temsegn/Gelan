@@ -57,7 +57,7 @@ export default async function InfraDetail({ params }: Props) {
         </div>
         <section className="mt-12">
           <div className="flex items-center justify-between">
-            <h2 className="text-[26px]">Specifications</h2>
+            <h2 className="text-[clamp(20px,2vw,26px)]">Specifications</h2>
           </div>
           <table className="mt-5 w-full text-left text-[15px]">
             <tbody className="border-t border-ink">

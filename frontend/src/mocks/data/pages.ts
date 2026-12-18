@@ -12,7 +12,7 @@ export type Block =
   | { type: "timeline"; heading?: string; items: [string, string, string][] }
   | { type: "docs"; heading?: string; category?: string }
   | { type: "faq"; heading?: string; topic?: string }
-  | { type: "gallery"; heading?: string; items: string[] }
+  | { type: "gallery"; heading?: string; items: [caption: string, src: string][] }
   | { type: "org"; heading?: string }
   | { type: "videos"; heading?: string }
   | { type: "notice"; body: string };
@@ -155,7 +155,7 @@ export const pages: Record<string, ContentPage> = {
     eyebrow: "Infrastructure",
     title: "Infrastructure photo gallery",
     lead: "Photographs of the park's facilities and utilities.",
-    blocks: [{ type: "gallery", items: ["Factory sheds — exterior", "Substation", "Water reservoir", "Internal road", "Wastewater treatment plant", "Administration building", "Main gate", "Shed interior"] }],
+    blocks: [{ type: "gallery", items: [["Aerial view of the park and its internal roads", "/images/aerial-gg.jpg"], ["Engineering sheds from above", "/images/infra-sheds-gg.jpg"], ["Main gate and factory sheds", "/images/infra-security-gg.jpg"], ["Multi-storey factory blocks with loading doors", "/images/shed-loading-gg.jpg"], ["Shed interior: woodworking line", "/images/shed-interior-gg.jpg"], ["Shed interior: machining", "/images/sector-assembly-gg.jpg"]] }],
   },
 
   /* ---------- SERVICES ---------- */
@@ -177,7 +177,7 @@ export const pages: Record<string, ContentPage> = {
   "marketplace/export": { eyebrow: "Marketplace", title: "Export and market linkages", lead: "Connecting park manufacturers with export buyers and markets.", blocks: [{ type: "text", body: ["The park works with tenants to identify export opportunities and connect them with buyers, trade promotion bodies and logistics providers."] }, { type: "links", items: [["Export products", "/marketplace?market=export"]] }], cta: "market" },
 
   /* ---------- MEDIA (non-list sections) ---------- */
-  "media/photos": { eyebrow: "News & media", title: "Photo gallery", lead: "Photographs of the park, events and tenants.", blocks: [{ type: "gallery", items: ["Park aerial view", "Investment forum", "Tenant production line", "Delegation visit", "Phase II site", "Staff training", "Export shipment", "Infrastructure works"] }] },
+  "media/photos": { eyebrow: "News & media", title: "Photo gallery", lead: "Photographs of the park, events and tenants.", blocks: [{ type: "gallery", items: [["The park from above", "/images/aerial-gg.jpg"], ["Inauguration of Gelan Gura Industrial Park", "/images/park-inauguration.jpg"], ["Officials touring the estate", "/images/park-estate-walk.jpg"], ["Garment production floor", "/images/sector-light-gg.jpg"], ["Engineering sheds", "/images/infra-sheds-gg.jpg"], ["Printing hall", "/images/sector-other-gg.jpg"], ["Sewing line", "/images/gallery-sewing-gg.jpg"], ["Woodworking at a planing machine", "/images/shed-interior-gg.jpg"], ["Machining and assembly", "/images/sector-assembly-gg.jpg"], ["Multi-storey factory blocks", "/images/shed-loading-gg.jpg"], ["Main entrance", "/images/infra-security-gg.jpg"]] }] },
   "media/videos": { eyebrow: "News & media", title: "Video gallery", lead: "Videos about the park and its tenants.", blocks: [{ type: "videos" }] },
   "media/publications": { eyebrow: "News & media", title: "Publications and reports", lead: "Investment guides, annual reports and other publications.", blocks: [{ type: "docs", category: "Investment" }] },
   "media/faq": { eyebrow: "News & media", title: "Frequently asked questions", lead: "Common questions from investors, tenants and the public.", blocks: [{ type: "faq" }] },

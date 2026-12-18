@@ -121,7 +121,7 @@ export function ProductDetail({ slug, extra }: { slug: string; extra?: ProductEx
   if (!p)
     return (
       <div className="container-gg py-24 text-center">
-        <h1 className="text-[36px]">Product not found</h1>
+        <h1 className="text-[clamp(26px,2.6vw,36px)]">Product not found</h1>
         <p className="mt-4 text-muted">It may be awaiting approval or has been withdrawn.</p>
         <Link href="/marketplace" className="mt-8 inline-block font-medium text-primary underline">Back to marketplace</Link>
       </div>
@@ -147,7 +147,7 @@ export function ProductDetail({ slug, extra }: { slug: string; extra?: ProductEx
         </div>
         <div className="lg:col-span-5">
           <p className="eyebrow">{p.category}</p>
-          <h1 className="mt-4 text-[40px] leading-tight">{p.name}</h1>
+          <h1 className="mt-4 text-[clamp(28px,2.9vw,40px)] leading-tight">{p.name}</h1>
           <p className="mt-3 text-[15px]">
             by{" "}
             {extra?.tenantSlug ? <Link href={`/tenants/${extra.tenantSlug}`} className="font-medium text-primary hover:underline">{p.company}</Link> : <span className="font-medium">{p.company}</span>}
@@ -169,7 +169,7 @@ export function ProductDetail({ slug, extra }: { slug: string; extra?: ProductEx
       {related.length > 0 && (
         <section className="border-t border-rule bg-paper py-14">
           <div className="container-gg">
-            <h2 className="text-[26px]">Related products</h2>
+            <h2 className="text-[clamp(20px,2vw,26px)]">Related products</h2>
             <ul className="mt-6 grid gap-px bg-rule sm:grid-cols-3">
               {related.map((r) => (
                 <li key={r.id} className="bg-white">

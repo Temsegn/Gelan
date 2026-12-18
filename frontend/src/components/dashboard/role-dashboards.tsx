@@ -821,9 +821,6 @@ export function ContentDashboard() {
     ["en", "English"],
     ["am", "Amharic"],
     ["om", "Afaan Oromo"],
-    ["ti", "Tigrinya"],
-    ["so", "Somali"],
-    ["aa", "Afar"],
   ] as const;
   return (
     <div>

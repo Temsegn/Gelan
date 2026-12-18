@@ -47,13 +47,15 @@ export function ParkMap({ lat, lng, label, className }: { lat: number; lng: numb
           },
         });
         map = m;
+        m.on("error", (e) => console.error("[park-map] map error", e.error?.message ?? e));
         m.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
 
         const el = document.createElement("div");
         el.setAttribute("aria-label", label);
         el.className = "gg-marker";
         new maplibre.Marker({ element: el }).setLngLat([lng, lat]).setPopup(new maplibre.Popup({ offset: 18, closeButton: false }).setText(label)).addTo(m);
-      } catch {
+      } catch (err) {
+        console.error("[park-map]", err);
         setFailed(true);
       }
     })();
@@ -65,7 +67,8 @@ export function ParkMap({ lat, lng, label, className }: { lat: number; lng: numb
 
   return (
     <div className={cn("relative bg-[#e6e4df]", className)}>
-      <div ref={ref} className="absolute inset-0" role="region" aria-label={label} />
+      {/* Sized with width/height, not inset: maplibre-gl.css forces position: relative on the map container. */}
+      <div ref={ref} className="h-full w-full" role="region" aria-label={label} />
       {failed && (
         <div className="absolute inset-0 grid place-items-center p-6 text-center text-[14px] text-muted">
           <a className="link-draw text-primary" href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=12/${lat}/${lng}`} target="_blank" rel="noreferrer">

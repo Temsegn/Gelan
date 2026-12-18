@@ -20,14 +20,14 @@ export default async function HelpdeskPage({ params, searchParams }: { params: P
       <PageHero crumbs={[{ label: "Helpdesk" }]} eyebrow="Helpdesk" title="How can we help?" lead="Submit a support request, complaint or feedback, and track it with your reference number. Registered tenants and investors can also use their portal." />
       <section className="container-gg grid gap-14 py-14 lg:grid-cols-12 lg:gap-6 lg:py-20">
         <div className="lg:col-span-7 lg:pr-12">
-          <h2 className="text-[28px]">Submit a ticket</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">Submit a ticket</h2>
           <div className="mt-8">
             <PublicTicketForm defaultKind={type === "complaint" ? "complaint" : "ticket"} />
           </div>
         </div>
         <aside className="space-y-12 lg:col-span-5">
           <div>
-            <h2 className="text-[24px]">Track a ticket</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Track a ticket</h2>
             <div className="mt-6">
               <Suspense>
                 <TrackLookup compact />
@@ -35,7 +35,7 @@ export default async function HelpdeskPage({ params, searchParams }: { params: P
             </div>
           </div>
           <div>
-            <h2 className="text-[24px]">Contact a department</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Contact a department</h2>
             <ul className="mt-5 border-t border-ink">
               {departments.map((d) => (
                 <li key={d.id} className="border-b border-rule py-3.5">
@@ -49,7 +49,7 @@ export default async function HelpdeskPage({ params, searchParams }: { params: P
             <p className="mt-4 text-[13px] text-muted">{loc(contact.hours, locale)} · <Link href="/contact" className="text-primary underline">All contact details</Link></p>
           </div>
           <div>
-            <h2 className="text-[24px]">Common questions</h2>
+            <h2 className="text-[clamp(19px,1.8vw,24px)]">Common questions</h2>
             <div className="mt-5">
               <FaqList items={faqs.map((f) => ({ q: loc(f.q, locale), a: loc(f.a, locale) }))} />
             </div>

@@ -24,7 +24,7 @@ export default async function SectorsPage({ params }: { params: Promise<{ locale
           </div>
           <div className="flex flex-col justify-center lg:col-span-5 lg:pl-10">
             <p className="eyebrow">01 · Priority sector</p>
-            <h2 className="mt-4 text-[34px] leading-tight group-hover:text-primary">{loc(lead.name, locale)}</h2>
+            <h2 className="mt-4 text-[clamp(25px,2.5vw,34px)] leading-tight group-hover:text-primary">{loc(lead.name, locale)}</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">{loc(lead.summary, locale)}</p>
             <p className="mt-6 text-[14px] text-muted">{tenants.filter((t) => t.sector === lead.slug).length} companies operating in the park</p>
           </div>
@@ -34,7 +34,7 @@ export default async function SectorsPage({ params }: { params: Promise<{ locale
             <li key={s.slug} className="border-b border-rule">
               <Link href={`/sectors/${s.slug}`} className="group grid items-center gap-3 py-7 transition-colors hover:bg-paper md:grid-cols-[72px_1.1fr_1.4fr_auto_24px] md:gap-6 md:px-2">
                 <span className="font-serif text-[20px] text-leaf tabular">{String(i + 2).padStart(2, "0")}</span>
-                <span className="text-[22px] font-serif font-semibold leading-snug group-hover:text-primary">{loc(s.name, locale)}</span>
+                <span className="text-[clamp(18px,1.6vw,22px)] font-serif font-semibold leading-snug group-hover:text-primary">{loc(s.name, locale)}</span>
                 <span className="text-[15px] text-ink-soft">{loc(s.summary, locale)}</span>
                 <span>{s.priority && <StatusChip tone="success">Priority</StatusChip>}</span>
                 <span aria-hidden className="arrow-nudge hidden text-primary md:block"><span className="arrow">→</span></span>

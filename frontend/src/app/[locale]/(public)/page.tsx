@@ -35,7 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         slides={slides}
         t={{
           eyebrow: m("siteName"),
-          lines: [t("heroLine1"), t("heroLine2"), t("heroLine3")],
+          lines: [t("heroLine1"), t("heroLine2"), t("heroLine3")].filter(Boolean),
           intro: t("heroIntro"),
           primary: t("heroPrimary"),
           secondary: t("heroDiscover"),

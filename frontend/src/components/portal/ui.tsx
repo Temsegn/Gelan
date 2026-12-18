@@ -45,7 +45,7 @@ export function PageHeader({ title, description, actions, back, meta }: { title:
 
 export function Panel({ title, sub, actions, children, className, bodyClass, id }: { title?: React.ReactNode; sub?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode; className?: string; bodyClass?: string; id?: string }) {
   return (
-    <section id={id} className={cn("min-w-0 rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]", className)}>
+    <section id={id} className={cn("app-card min-w-0 rounded-2xl", className)}>
       {(title || actions) && (
         <header className="flex items-start justify-between gap-4 px-5 pb-1 pt-4">
           <div className="min-w-0">
@@ -67,18 +67,18 @@ export function Kpi({ label, value, sub, tone, href, icon: Icon }: { label: stri
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13px] font-medium text-muted">{label}</p>
         {Icon && (
-          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", tone === "danger" ? "bg-danger/10 text-danger" : tone === "warning" ? "bg-warning/10 text-warning" : "bg-primary-tint text-primary")}>
+          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", tone === "danger" ? "bg-danger/10 text-danger" : tone === "warning" ? "bg-warning/10 text-warning" : "bg-gradient-to-br from-primary-tint to-[#d3ecdf] text-primary ring-1 ring-inset ring-primary/10")}>
             <Icon className="size-4" strokeWidth={1.9} />
           </span>
         )}
       </div>
-      <p className={cn("num mt-1 text-[28px] font-semibold leading-none tracking-[-0.025em]", tone === "danger" && "text-danger", tone === "success" && "text-success", tone === "warning" && "text-warning")}>{value}</p>
+      <p className={cn("num mt-1 text-[clamp(22px,2vw,28px)] font-semibold leading-none tracking-[-0.03em]", tone === "danger" && "text-danger", tone === "success" && "text-success", tone === "warning" && "text-warning")}>{value}</p>
       {sub && <p className="mt-2 text-[12.5px] text-muted">{sub}</p>}
     </>
   );
-  const cls = "group block rounded-xl border border-rule bg-white px-5 py-4 shadow-[var(--shadow-card)]";
+  const cls = "app-card group block rounded-2xl px-5 py-4";
   return href ? (
-    <Link href={href} className={cn(cls, "transition-shadow hover:shadow-[var(--shadow-card-hover)]")}>
+    <Link href={href} className={cn(cls, "app-card-hover")}>
       {body}
     </Link>
   ) : (
@@ -579,12 +579,12 @@ export function DataTable<T>({
     setPage(0);
   };
 
-  const ctl = "h-8 rounded-md border border-rule-strong bg-white px-2 text-[13px] outline-none focus:border-primary";
+  const ctl = "h-8 rounded-lg border border-rule bg-white px-2.5 text-[13px] outline-none transition-colors hover:border-rule-strong focus:border-primary focus:ring-2 focus:ring-primary/15";
 
   return (
-    <div className="min-w-0 rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]">
+    <div className="app-card min-w-0 rounded-2xl">
       {/* toolbar */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-rule px-3 py-2.5">
+      <div className="flex flex-wrap items-center gap-2 border-b border-rule px-3.5 py-3">
         <label className="relative min-w-[180px] flex-1 md:max-w-[320px]">
           <span className="sr-only">{searchPlaceholder}</span>
           <Search aria-hidden className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-subtle" strokeWidth={1.75} />
@@ -689,7 +689,7 @@ export function DataTable<T>({
       <div className={cn("scroll-thin overflow-x-auto", maxHeight && "overflow-y-auto")} style={maxHeight ? { maxHeight } : undefined}>
         <table className="w-full text-left text-[13.5px]">
           <thead className={cn(maxHeight && "sticky top-0 z-10")}>
-            <tr className="border-b border-rule bg-[#fafbfa] text-[12px] text-muted">
+            <tr className="border-b border-rule bg-[#f8faf9]/80 text-[11.5px] uppercase tracking-[0.06em] text-subtle">
               {bulkActions && (
                 <th scope="col" className="w-10 px-3 py-2">
                   <input
@@ -746,7 +746,7 @@ export function DataTable<T>({
                   <tr
                     key={id}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    className={cn("group border-b border-rule last:border-b-0 hover:bg-[#f7f9f8]", checked && "bg-primary-tint/40", onRowClick && "cursor-pointer")}
+                    className={cn("group border-b border-rule/70 transition-colors last:border-b-0 hover:bg-[linear-gradient(90deg,rgb(23_107_82/0.05),rgb(23_107_82/0.015))]", checked && "bg-primary-tint/40", onRowClick && "cursor-pointer")}
                   >
                     {bulkActions && (
                       <td className="px-3 py-2.5 align-top" onClick={(e) => e.stopPropagation()}>

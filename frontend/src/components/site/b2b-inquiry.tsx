@@ -42,7 +42,7 @@ export function B2BInquiryForm({ counterpartId, company, product }: { counterpar
     return (
       <div className="bg-primary p-7 text-white">
         <p className="text-[12px] uppercase tracking-[0.12em] text-white/70">Inquiry sent</p>
-        <p className="mt-3 font-serif text-[28px] font-semibold tabular">{done}</p>
+        <p className="mt-3 font-serif text-[clamp(22px,2.2vw,28px)] font-semibold tabular">{done}</p>
         <p className="mt-3 text-[14px] text-white/80">{company} receives your inquiry in the marketplace portal and will reply by email.</p>
         <Link href={`/track?ref=${done}&email=${encodeURIComponent(v.email)}`} className="mt-5 inline-block text-[14px] font-medium underline underline-offset-4">Track this inquiry</Link>
       </div>

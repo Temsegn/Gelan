@@ -267,7 +267,7 @@ function MegaPanel({ item, placeholderLabel }: { item: ResolvedNavItem; placehol
     <div className="container-gg grid grid-cols-12 gap-10 py-10 motion-safe:animate-[megaIn_180ms_var(--ease-gg)]">
       <div className="col-span-3 border-r border-rule pr-10">
         <p className="eyebrow">{item.label}</p>
-        <Link href={item.href} className="arrow-nudge mt-4 inline-flex items-center gap-2 font-serif text-[24px] font-semibold leading-tight text-ink hover:text-primary">
+        <Link href={item.href} className="arrow-nudge mt-4 inline-flex items-center gap-2 font-serif text-[clamp(19px,1.8vw,24px)] font-semibold leading-tight text-ink hover:text-primary">
           {item.label}
           <span aria-hidden className="arrow text-[18px]">→</span>
         </Link>
@@ -343,7 +343,7 @@ function MobileMenu({ nav, t, light }: { nav: ResolvedNavItem[]; t: HeaderString
               <ul>
                 {nav.map((item) => (
                   <li key={item.id} className="border-b border-rule">
-                    <button type="button" onClick={() => setLevel(item)} className="flex w-full items-center justify-between py-4 text-left font-serif text-[22px] font-semibold">
+                    <button type="button" onClick={() => setLevel(item)} className="flex w-full items-center justify-between py-4 text-left font-serif text-[clamp(18px,1.6vw,22px)] font-semibold">
                       {item.label}
                       <ChevronRight aria-hidden className="size-5 text-subtle" strokeWidth={1.5} />
                     </button>
@@ -352,7 +352,7 @@ function MobileMenu({ nav, t, light }: { nav: ResolvedNavItem[]; t: HeaderString
               </ul>
             ) : (
               <div>
-                <Link href={level.href} className="arrow-nudge flex items-center gap-2 py-3 font-serif text-[26px] font-semibold text-primary">
+                <Link href={level.href} className="arrow-nudge flex items-center gap-2 py-3 font-serif text-[clamp(20px,2vw,26px)] font-semibold text-primary">
                   {level.label} <span aria-hidden className="arrow">→</span>
                 </Link>
                 {level.groups.map((g, gi) => (

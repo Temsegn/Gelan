@@ -69,7 +69,7 @@ export default async function ShedPage({ params }: Props) {
         </div>
 
         <section className="mt-16">
-          <h2 className="text-[28px]">Overview</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">Overview</h2>
           <div className="prose-cms mt-5">
             <p>
               Shed {s.code} is a {s.areaSqm >= 5000 ? "large-span" : "standard"} single-storey steel-frame factory building in the {s.zone} Zone of Phase {s.phase}, on a {s.plotSqm.toLocaleString("en")} m² plot with
@@ -79,7 +79,7 @@ export default async function ShedPage({ params }: Props) {
         </section>
 
         <section className="mt-14">
-          <h2 className="text-[28px]">Suitable sectors</h2>
+          <h2 className="text-[clamp(22px,2.2vw,28px)]">Suitable sectors</h2>
           <ul className="mt-6 border-t border-ink">
             {s.suitableFor.map((slug) => {
               const sec = getSector(slug);
@@ -98,18 +98,18 @@ export default async function ShedPage({ params }: Props) {
         {tenant && (
           <section className="mt-14 border-l-2 border-primary bg-paper px-6 py-5">
             <p className="eyebrow">Current occupant</p>
-            <Link href={`/tenants/${tenant.slug}`} className="mt-2 block font-serif text-[22px] font-semibold hover:text-primary">{tenant.name}</Link>
+            <Link href={`/tenants/${tenant.slug}`} className="mt-2 block font-serif text-[clamp(18px,1.6vw,22px)] font-semibold hover:text-primary">{tenant.name}</Link>
           </section>
         )}
 
         {similar.length > 0 && (
           <section className="mt-14">
-            <h2 className="text-[28px]">Similar available sheds</h2>
+            <h2 className="text-[clamp(22px,2.2vw,28px)]">Similar available sheds</h2>
             <ul className="mt-6 grid gap-px bg-rule sm:grid-cols-2">
               {similar.map((x) => (
                 <li key={x.id} className="bg-white">
                   <Link href={`/investment/sheds/${x.code}`} className="flex items-baseline justify-between p-5 hover:bg-paper">
-                    <span className="font-serif text-[22px] font-semibold">{x.code}</span>
+                    <span className="font-serif text-[clamp(18px,1.6vw,22px)] font-semibold">{x.code}</span>
                     <span className="text-[14px] text-muted tabular">{x.areaSqm.toLocaleString("en")} m² · {x.powerKva} kVA</span>
                   </Link>
                 </li>

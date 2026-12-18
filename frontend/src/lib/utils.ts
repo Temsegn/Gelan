@@ -22,9 +22,6 @@ const dateLocaleMap: Record<Locale, string> = {
   en: "en-GB",
   am: "am-ET",
   om: "om-ET",
-  so: "so-ET",
-  aa: "en-GB",
-  ti: "ti-ET",
 };
 
 export function formatDate(iso: string, locale: string, opts?: Intl.DateTimeFormatOptions) {

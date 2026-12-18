@@ -29,7 +29,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
   return (
     <>
       <PageHero crumbs={[{ label: "Invest" }]} eyebrow="Invest" title="Establish your manufacturing operation in Gelan Gura" lead="Serviced land, ready-built factory sheds and one-stop support on the Addis Ababa–Adama industrial corridor." image={{ src: "/images/aerial-gg.jpg", alt: "Addis Ababa", brief: "Aerial view of factory sheds and roads" }}>
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="btn-row mt-6">
           <Button asChild size="lg">
             <Link href="/investment/inquiry">Make an inquiry <span aria-hidden className="arrow">→</span></Link>
           </Button>
@@ -43,7 +43,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
         <div className="container-gg grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5 lg:pr-10">
             <p className="eyebrow">Why Gelan Gura</p>
-            <h2 className="mt-5 text-[36px] leading-tight">Built for manufacturers who need to move quickly</h2>
+            <h2 className="mt-5 text-[clamp(26px,2.6vw,36px)] leading-tight">Built for manufacturers who need to move quickly</h2>
           </div>
           <ol className="border-t border-ink lg:col-span-7">
             {advantages.map((a, i) => (
@@ -66,7 +66,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
           </div>
           <div className="flex flex-col justify-center lg:col-span-5 lg:pl-10">
             <p className="eyebrow">Opportunities now</p>
-            <p className="mt-6 font-serif text-[64px] leading-none tabular">{avail}</p>
+            <p className="mt-6 font-serif text-[clamp(40px,4.4vw,64px)] leading-none tabular">{avail}</p>
             <p className="mt-3 text-[17px] text-ink-soft">factory sheds currently available in Phase I</p>
             <ArrowLink href="/investment/sheds" className="mt-8">Browse available sheds</ArrowLink>
             <ArrowLink href="/infrastructure/layout" className="mt-3">Open the park layout</ArrowLink>
@@ -78,7 +78,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
         <div className="container-gg grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <p className="eyebrow">Investor guide</p>
-            <h2 className="mt-5 text-[32px] leading-tight">Everything you need to plan your investment</h2>
+            <h2 className="mt-5 text-[clamp(24px,2.4vw,32px)] leading-tight">Everything you need to plan your investment</h2>
           </div>
           <ul className="border-t border-ink lg:col-span-8">
             {paths.map(([t, h, d]) => (
@@ -109,8 +109,8 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
             </ul>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
-            <p className="font-serif text-[28px] leading-snug">Ready to discuss your project?</p>
-            <div className="mt-6 flex flex-wrap gap-4">
+            <p className="font-serif text-[clamp(22px,2.2vw,28px)] leading-snug">Ready to discuss your project?</p>
+            <div className="btn-row mt-6">
               <Button asChild variant="accent" size="lg">
                 <Link href="/investment/inquiry">Make an inquiry <span aria-hidden className="arrow">→</span></Link>
               </Button>

@@ -32,7 +32,7 @@ export function SectionHeader({
     <Reveal className={cn("grid gap-6 lg:grid-cols-12 lg:items-end", className)}>
       <div className="lg:col-span-8">
         <Eyebrow index={index} light={light}>{eyebrow}</Eyebrow>
-        <h2 className={cn("mt-5 text-[34px] md:text-[44px]", light && "text-white")}>{title}</h2>
+        <h2 className={cn("mt-5 text-[clamp(25px,2.5vw,34px)] md:text-[44px]", light && "text-white")}>{title}</h2>
         {lead && <p className={cn("lead mt-5", light && "text-white/80")}>{lead}</p>}
       </div>
       {action && <div className="lg:col-span-4 lg:justify-self-end">{action}</div>}

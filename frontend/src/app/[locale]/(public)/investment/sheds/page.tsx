@@ -21,7 +21,7 @@ export default async function ShedsPage({ params }: { params: Promise<{ locale: 
         lead="Ready-built Phase I factory sheds with power, water and wastewater connections. Filter by size, zone and sector suitability, then open a shed for specifications and to inquire."
       >
         <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4">
-          <p className="text-[15px] text-ink-soft"><span className="font-serif text-[28px] font-semibold text-ink tabular">{counts.available}</span> of {counts.total} sheds available</p>
+          <p className="text-[15px] text-ink-soft"><span className="font-serif text-[clamp(22px,2.2vw,28px)] font-semibold text-ink tabular">{counts.available}</span> of {counts.total} sheds available</p>
           <ArrowLink href="/infrastructure/layout">See them on the park layout</ArrowLink>
         </div>
       </PageHero>

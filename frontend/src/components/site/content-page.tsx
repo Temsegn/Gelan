@@ -1,13 +1,12 @@
-import { FileText, Download } from "lucide-react";
+import Image from "next/image";
+import { FileText, Download, Play } from "lucide-react";
+import { GalleryGrid } from "@/components/site/gallery-grid";
 import { Link } from "@/i18n/navigation";
-import { Photo } from "@/components/shared/photo";
 import { Reveal } from "@/components/shared/reveal";
 import { PageHero, RailCta, RailNav, WithRail, sectionLinks, type Crumb } from "@/components/site/page-template";
 import { documents, faqs } from "@/mocks/data/content";
 import { pages, type Block, type ContentPage } from "@/mocks/data/pages";
 import { mainNav } from "@/lib/nav";
-import { photoAvailable } from "@/lib/photos.server";
-import { photoCredits } from "@/lib/photo-credits";
 import { formatDate, loc } from "@/lib/utils";
 
 export function getContentPage(path: string): ContentPage | undefined {
@@ -60,7 +59,7 @@ export function ContentPageView({ path, page, locale }: { path: string; page: Co
 
 function H({ children }: { children?: React.ReactNode }) {
   if (!children) return null;
-  return <h2 className="mb-6 text-[28px] leading-tight">{children}</h2>;
+  return <h2 className="mb-6 text-[clamp(22px,2.2vw,28px)] leading-tight">{children}</h2>;
 }
 
 export function BlockView({ block: b, locale }: { block: Block; locale: string }) {
@@ -119,7 +118,7 @@ export function BlockView({ block: b, locale }: { block: Block; locale: string }
             {b.items.map(([k, v]) => (
               <div key={k} className="border-b border-rule py-5 sm:odd:pr-8 sm:even:border-l sm:even:pl-8">
                 <dt className="text-[13px] uppercase tracking-[0.08em] text-muted">{k}</dt>
-                <dd className="mt-2 font-serif text-[22px] tabular">{v}</dd>
+                <dd className="mt-2 font-serif text-[clamp(18px,1.6vw,22px)] tabular">{v}</dd>
               </div>
             ))}
           </dl>
@@ -182,30 +181,27 @@ export function BlockView({ block: b, locale }: { block: Block; locale: string }
       return (
         <section>
           <H>{b.heading}</H>
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-3">
-            {b.items.map((t, i) => {
-              // Real gallery images go in /images/gallery-N.jpg; until then, show the licensed illustrative set.
-              const own = `/images/gallery-${i + 1}.jpg`;
-              const pool = Object.keys(photoCredits).filter((k) => photoAvailable(k));
-              const src = photoAvailable(own) ? own : pool[i % Math.max(pool.length, 1)] ?? own;
-              return (
-                <li key={t} className={i === 0 ? "col-span-2 row-span-2" : ""}>
-                  <Photo src={src} alt={photoCredits[src]?.caption ?? t} brief={t} available={photoAvailable(src)} ratio="4/3" sizes="(min-width: 768px) 33vw, 50vw" />
-                </li>
-              );
-            })}
-          </ul>
+          <GalleryGrid items={b.items.map(([caption, src]) => ({ caption, src }))} />
         </section>
       );
     case "videos":
       return (
         <section>
           <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-            {["Park overview (3 min)", "Tenant story: leather exports", "Investment procedures explained", "Infrastructure walk-through"].map((t) => (
+            {[
+              ["Park overview", "/images/aerial-gg.jpg"],
+              ["Inside a tenant factory", "/images/sector-light-gg.jpg"],
+              ["Investment procedures explained", "/images/park-estate-walk.jpg"],
+              ["Infrastructure walk-through", "/images/infra-sheds-gg.jpg"],
+            ].map(([t, src]) => (
               <li key={t}>
-                <div className="relative flex aspect-video items-center justify-center bg-ink text-white">
-                  <span aria-hidden className="flex size-14 items-center justify-center border border-white/60 text-[20px]">▶</span>
-                  <span className="absolute bottom-3 left-3 text-[11px] uppercase tracking-[0.1em] text-white/60">Video to be supplied</span>
+                <div className="group relative aspect-video overflow-hidden rounded-lg bg-ink">
+                  <Image src={src} alt="" fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10" />
+                  <span aria-hidden className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/50 backdrop-blur-sm">
+                    <Play className="ml-0.5 size-5 fill-current" />
+                  </span>
+                  <span className="absolute bottom-3 left-3 text-[11px] uppercase tracking-[0.1em] text-white/70">Video coming soon</span>
                 </div>
                 <p className="mt-3 text-[17px] font-medium">{t}</p>
               </li>
@@ -262,7 +258,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
         <details key={f.q} className="group border-b border-rule">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[18px] font-medium [&::-webkit-details-marker]:hidden">
             {f.q}
-            <span aria-hidden className="text-[22px] font-light text-primary transition-transform group-open:rotate-45">+</span>
+            <span aria-hidden className="text-[clamp(18px,1.6vw,22px)] font-light text-primary transition-transform group-open:rotate-45">+</span>
           </summary>
           <p className="max-w-[65ch] pb-6 text-[15px] leading-relaxed text-ink-soft">{f.a}</p>
         </details>

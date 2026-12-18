@@ -50,7 +50,7 @@ export function PublicTicketForm({ defaultKind = "ticket" }: { defaultKind?: "ti
     return (
       <div className="border border-rule bg-white p-8">
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-success">{kind === "complaint" ? "Complaint received" : "Ticket submitted"}</p>
-        <p className="mt-4 font-serif text-[40px] font-semibold tabular">{done.ref}</p>
+        <p className="mt-4 font-serif text-[clamp(28px,2.9vw,40px)] font-semibold tabular">{done.ref}</p>
         <p className="mt-3 text-[15px] text-ink-soft">Keep this reference. A confirmation would be sent to {done.email}. Our target first response time is one working day.</p>
         <div className="mt-6 flex flex-wrap gap-6">
           <Link href={`/track?ref=${done.ref}&email=${encodeURIComponent(done.email)}`} className="font-medium text-primary underline underline-offset-4">Track this ticket</Link>

@@ -110,7 +110,7 @@ export function ParkLayout({ sheds, tenantNames }: { sheds: Shed[]; tenantNames:
             <div className="border-b border-rule p-6">
               <p className="eyebrow">Phase {sel.phase} · {sel.zone} Zone</p>
               <div className="mt-3 flex items-center justify-between">
-                <p className="font-serif text-[34px] font-semibold">{sel.code}</p>
+                <p className="font-serif text-[clamp(25px,2.5vw,34px)] font-semibold">{sel.code}</p>
                 <StatusChip tone={shedTone[sel.status]}>{shedLabel[sel.status]}</StatusChip>
               </div>
             </div>

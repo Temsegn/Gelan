@@ -105,7 +105,7 @@ export default async function MediaSection({ params }: Props) {
           <div className="space-y-14">
             {cats.map((c) => (
               <section key={c}>
-                <h2 className="mb-4 text-[24px]">{c}</h2>
+                <h2 className="mb-4 text-[clamp(19px,1.8vw,24px)]">{c}</h2>
                 <DocTable docs={documents.filter((d) => d.category === c)} locale={locale} />
               </section>
             ))}

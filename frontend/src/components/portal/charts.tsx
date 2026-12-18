@@ -49,7 +49,7 @@ export function Legend({ items }: { items: { label: string; color: string; value
 export function ChartPanel({ title, sub, table, children, className, actions, id }: { title: string; sub?: React.ReactNode; table: { columns: string[]; rows: (string | number)[][] }; children: React.ReactNode; className?: string; actions?: React.ReactNode; id?: string }) {
   const [view, setView] = useState<"chart" | "table">("chart");
   return (
-    <section id={id} className={cn("flex min-w-0 flex-col rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]", className)}>
+    <section id={id} className={cn("app-card flex min-w-0 flex-col rounded-2xl", className)}>
       <header className="flex items-start justify-between gap-3 px-5 pb-1 pt-4">
         <div className="min-w-0">
           <h2 className="text-[15px] font-semibold leading-6 tracking-[-0.01em]">{title}</h2>

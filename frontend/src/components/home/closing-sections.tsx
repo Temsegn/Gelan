@@ -112,7 +112,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
                 <li key={n.id} className="border-b border-rule">
                   <Link href={`/media/news/${n.slug}`} className="group grid grid-cols-[72px_1fr] gap-5 py-6">
                     <span className="leading-none">
-                      <span className="block font-serif text-[40px] font-semibold tracking-[-0.05em] text-primary tabular">{day(n.date)}</span>
+                      <span className="block font-serif text-[clamp(28px,2.9vw,40px)] font-semibold tracking-[-0.05em] text-primary tabular">{day(n.date)}</span>
                       <span className="survey mt-1 block text-subtle">{month(n.date)}</span>
                     </span>
                     <span>
@@ -153,7 +153,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
               <DrawRule className="mt-3" />
               {events.map((e) => (
                 <Link key={e.id} href={`/media/events/${e.slug}`} className="group block border-b border-rule bg-paper p-5">
-                  <span className="font-serif text-[30px] font-semibold tracking-[-0.04em] text-primary tabular">{e.eventDate ? day(e.eventDate) : ""}</span>
+                  <span className="font-serif text-[clamp(23px,2.3vw,30px)] font-semibold tracking-[-0.04em] text-primary tabular">{e.eventDate ? day(e.eventDate) : ""}</span>
                   <span className="survey ml-2 text-subtle">{e.eventDate ? month(e.eventDate) : ""}</span>
                   <span className="mt-2 block font-serif text-[18px] font-semibold leading-snug group-hover:text-primary">{loc(e.title, locale)}</span>
                   {e.location && <span className="mt-1 block text-[13px] text-muted">{e.location}</span>}

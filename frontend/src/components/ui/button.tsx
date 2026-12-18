@@ -19,9 +19,9 @@ export const buttonVariants = cva(
         ghost: "text-ink hover:bg-paper",
       },
       size: {
-        sm: "h-9 px-4 text-[14px]",
-        md: "h-11 px-5 text-[15px]",
-        lg: "h-13 px-7 text-[16px]",
+        sm: "h-9 px-3.5 text-[13px] md:text-[14px]",
+        md: "h-10 px-4 text-[13.5px] md:h-11 md:px-5 md:text-[15px]",
+        lg: "h-11 px-5 text-[14px] md:h-12 md:px-6 md:text-[15.5px]",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

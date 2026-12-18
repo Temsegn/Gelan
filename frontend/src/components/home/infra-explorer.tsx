@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { photoCredits } from "@/lib/photo-credits";
 import { cn } from "@/lib/utils";
 import { layerColor, ParkModel, type LayerId, type ModelShed } from "./park-model";
 
@@ -23,6 +25,17 @@ export interface InfraStrings {
   facilityLabels: Record<string, string>;
   status: Record<ModelShed["status"], string>;
 }
+
+/** A photograph for each network. The park's own photos where we have them; otherwise a credited illustrative photo. */
+const layerPhoto: Record<LayerId, string> = {
+  power: "/images/infra-power.jpg",
+  water: "/images/infra-water.jpg",
+  wastewater: "/images/infra-wastewater.jpg",
+  roads: "/images/aerial-gg.jpg",
+  telecom: "/images/infra-telecom.jpg",
+  security: "/images/infra-security-gg.jpg",
+  buildings: "/images/shed-loading-gg.jpg",
+};
 
 /** Layer selector (radio group) + 3D model + technical readout. The text panel carries all information; the model illustrates it. */
 export function InfraExplorer({ layers, sheds, t }: { layers: InfraLayer[]; sheds: ModelShed[]; t: InfraStrings }) {
@@ -61,7 +74,7 @@ export function InfraExplorer({ layers, sheds, t }: { layers: InfraLayer[]; shed
                 style={{ ["--c" as string]: layerColor[l.id] }}
               >
                 <span aria-hidden className="size-2.5 shrink-0" style={{ backgroundColor: layerColor[l.id] }} />
-                <span className="whitespace-nowrap">{l.name}</span>
+                <span className="whitespace-nowrap lg:whitespace-normal">{l.name}</span>
               </button>
             );
           })}
@@ -102,10 +115,11 @@ export function InfraExplorer({ layers, sheds, t }: { layers: InfraLayer[]; shed
             className="flex h-full flex-col py-7 lg:px-7"
           >
             <span aria-hidden className="block h-1 w-10" style={{ backgroundColor: layerColor[cur.id] }} />
-            <h3 className="mt-5 font-serif text-[26px] font-semibold leading-[1.1] tracking-[-0.03em]">{cur.name}</h3>
+            <h3 className="mt-5 font-serif text-[clamp(20px,2vw,26px)] font-semibold leading-[1.1] tracking-[-0.03em]">{cur.name}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{cur.summary}</p>
+            <LayerPhoto src={layerPhoto[cur.id]} name={cur.name} />
             {cur.specs.length > 0 && (
-              <dl className="mt-6 border-t border-ink">
+              <dl className="mt-5 border-t border-ink">
                 {cur.specs.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 border-b border-rule py-3 text-[14px]">
                     <dt className="text-muted">{k}</dt>
@@ -122,5 +136,20 @@ export function InfraExplorer({ layers, sheds, t }: { layers: InfraLayer[]; shed
       </div>
       <p className="col-span-full border-t border-rule py-3 text-[12px] text-subtle">{t.note}</p>
     </div>
+  );
+}
+
+function LayerPhoto({ src, name }: { src: string; name: string }) {
+  const c = photoCredits[src];
+  const own = c && !c.source;
+  return (
+    <figure className="mt-5">
+      <div className="relative aspect-[16/10] overflow-hidden bg-paper">
+        <Image src={src} alt={c?.caption ?? name} fill sizes="(min-width:1024px) 25vw, 100vw" className="object-cover" />
+      </div>
+      <figcaption className="mt-1.5 text-[11.5px] leading-snug text-subtle">
+        {own ? c.caption : c ? `Illustrative photo: ${c.caption} · ${c.author} · ${c.license}` : name}
+      </figcaption>
+    </figure>
   );
 }

@@ -23,7 +23,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   return (
     <>
       <PageHero crumbs={[{ label: "Services" }]} eyebrow="One-stop services" title="Investor and tenant services" lead="One point of contact for registration, licensing, allocation, utilities and aftercare. Most services can be requested and tracked online.">
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="btn-row mt-6">
           <Button asChild size="lg"><Link href="/services/request">Submit a service request <span aria-hidden className="arrow">→</span></Link></Button>
           <Button asChild variant="outline" size="lg"><Link href="/track">Track a request</Link></Button>
         </div>
@@ -58,14 +58,14 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
         <div className="container-gg grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">Digital services</p>
-            <h2 className="mt-5 text-[32px] leading-tight">Use the portals for everything you can do online</h2>
+            <h2 className="mt-5 text-[clamp(24px,2.4vw,32px)] leading-tight">Use the portals for everything you can do online</h2>
           </div>
           <ul className="grid gap-px bg-rule sm:grid-cols-2 lg:col-span-8">
             {portals.map((p) => (
               <li key={p.id} className="bg-paper">
                 <Link href={p.href} className="group block h-full bg-white p-6 transition-colors hover:bg-paper">
                   <p className="text-[12px] uppercase tracking-[0.08em] text-muted">{loc(p.audience, locale)}</p>
-                  <p className="mt-2 font-serif text-[22px] font-semibold group-hover:text-primary">{loc(p.name, locale)}</p>
+                  <p className="mt-2 font-serif text-[clamp(18px,1.6vw,22px)] font-semibold group-hover:text-primary">{loc(p.name, locale)}</p>
                   <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">{loc(p.description, locale)}</p>
                 </Link>
               </li>

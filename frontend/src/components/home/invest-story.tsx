@@ -59,7 +59,7 @@ export function InvestStory({ steps, ofLabel }: { steps: InvestStep[]; ofLabel: 
               </motion.div>
             </AnimatePresence>
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-ink/70 px-7 py-5 text-white">
-              <span className="font-serif text-[64px] font-semibold leading-none tracking-[-0.05em] tabular">
+              <span className="font-serif text-[clamp(40px,4.4vw,64px)] font-semibold leading-none tracking-[-0.05em] tabular">
                 {String(active + 1).padStart(2, "0")}
                 <span className="ml-2 text-[16px] font-medium tracking-normal text-white/50">
                   {ofLabel} {String(steps.length).padStart(2, "0")}
@@ -109,7 +109,7 @@ export function InvestStory({ steps, ofLabel }: { steps: InvestStep[]; ofLabel: 
                 {s.facts.map(([k, v], j) => (
                   <div key={k} className={cn("py-4", j > 0 && "border-l border-rule pl-4")}>
                     <dt className="survey text-subtle">{k}</dt>
-                    <dd className="mt-1.5 font-serif text-[22px] font-semibold tracking-[-0.03em] text-ink tabular">{v}</dd>
+                    <dd className="mt-1.5 font-serif text-[clamp(18px,1.6vw,22px)] font-semibold tracking-[-0.03em] text-ink tabular">{v}</dd>
                   </div>
                 ))}
               </dl>

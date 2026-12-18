@@ -149,7 +149,7 @@ export function ShedExplorer({ sheds, sectorNames }: { sheds: Shed[]; sectorName
             <li key={s.id} className="bg-white">
               <Link href={`/investment/sheds/${s.code}`} className="group block p-6 transition-colors hover:bg-paper">
                 <div className="flex items-start justify-between">
-                  <p className="font-serif text-[28px] font-semibold group-hover:text-primary">{s.code}</p>
+                  <p className="font-serif text-[clamp(22px,2.2vw,28px)] font-semibold group-hover:text-primary">{s.code}</p>
                   <StatusChip tone={shedTone[s.status]}>{shedLabel[s.status]}</StatusChip>
                 </div>
                 <dl className="mt-5 grid grid-cols-2 gap-y-3 text-[14px]">

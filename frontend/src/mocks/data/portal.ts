@@ -337,7 +337,7 @@ export interface ContentItem {
 }
 
 function seedContent(): ContentItem[] {
-  const L = (am: boolean, om = false) => ({ en: true, am, om, so: false, aa: false, ti: false });
+  const L = (am: boolean, om = false) => ({ en: true, am, om });
   const items: [ContentItem["type"], string, ContentStatus, number, boolean][] = [
     ["page", "About the Park", "published", 40, true],
     ["page", "Investment Procedures", "published", 33, true],

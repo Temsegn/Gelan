@@ -125,21 +125,21 @@ export function HeroCinema({ slides, t }: { slides: HeroSlide[]; t: HeroStrings 
               {t.intro}
             </motion.p>
             <motion.div
-              className="flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end"
+              className="btn-row items-center md:col-span-6 md:justify-end"
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.95 }}
             >
               <Link
                 href="/investment"
-                className="arrow-nudge group inline-flex h-12 items-center gap-3 bg-accent px-6 text-[14.5px] font-semibold text-ink transition-colors hover:bg-white"
+                className="arrow-nudge group inline-flex h-11 items-center justify-center gap-2 bg-accent px-5 text-[14px] md:h-12 md:px-6 md:text-[14.5px] font-semibold text-ink transition-colors hover:bg-white"
               >
                 {t.primary}
                 <span aria-hidden className="arrow">→</span>
               </Link>
               <a
                 href="#overview"
-                className="inline-flex h-12 items-center gap-3 border border-white/45 px-6 text-[14.5px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
+                className="inline-flex h-11 items-center justify-center gap-2 border border-white/45 px-5 text-[14px] md:h-12 md:px-6 md:text-[14.5px] font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
               >
                 {t.secondary}
               </a>

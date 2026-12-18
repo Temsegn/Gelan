@@ -147,7 +147,7 @@ function MetricCell({ m, emphasis }: { m: Metric; emphasis?: boolean }) {
       {m.context && <p className="mt-auto pt-2.5 text-[12.5px] leading-snug text-muted">{m.context}</p>}
     </>
   );
-  const cls = "group relative flex min-w-0 flex-col rounded-xl border border-rule bg-white p-4 shadow-[var(--shadow-card)] md:p-5";
+  const cls = "group relative flex min-w-0 flex-col app-card rounded-2xl p-4 md:p-5";
   return m.href ? (
     <Link href={m.href} className={cn(cls, "transition-[box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-[var(--shadow-card-hover)]")}>
       {body}
@@ -182,7 +182,7 @@ export interface Attention {
 
 export function AttentionList({ items, title = "Needs attention", className }: { items: Attention[]; title?: string; className?: string }) {
   return (
-    <section aria-label={title} className={cn("flex min-w-0 flex-col rounded-xl border border-rule bg-white shadow-[var(--shadow-card)]", className)}>
+    <section aria-label={title} className={cn("app-card flex min-w-0 flex-col rounded-2xl", className)}>
       <header className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
         <h2 className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em]">
           {title}

@@ -74,7 +74,7 @@ export function ContentEditor({ item }: { item?: ContentItem }) {
       status: "draft",
       authorId: user.id,
       updatedAt: new Date().toISOString(),
-      locales: { en: true, am: false, om: false, so: false, aa: false, ti: false },
+      locales: { en: true, am: false, om: false },
       body: { en: "" },
       versions: [],
     },

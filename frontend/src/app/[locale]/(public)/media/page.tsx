@@ -36,7 +36,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
           <Link href={`/media/${sect(lead.kind)}/${lead.slug}`} className="group lg:col-span-7 lg:pr-8">
             <Photo src={leadImg} alt={loc(lead.title, locale)} brief={lead.image?.brief} available={photoAvailable(leadImg)} ratio="3/2" />
             <p className="mt-6 text-[13px] text-muted">{formatDate(lead.date, locale)} · {lead.category}</p>
-            <h2 className="mt-2 text-[32px] leading-snug group-hover:text-primary">{loc(lead.title, locale)}</h2>
+            <h2 className="mt-2 text-[clamp(24px,2.4vw,32px)] leading-snug group-hover:text-primary">{loc(lead.title, locale)}</h2>
             <p className="mt-3 text-[16px] text-ink-soft">{loc(lead.excerpt, locale)}</p>
           </Link>
           <div className="lg:col-span-5">
@@ -57,7 +57,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       <section className="section bg-paper">
         <div className="container-gg grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <div className="flex items-baseline justify-between"><h2 className="text-[26px]">Official notices</h2><Link href="/media/announcements" className="text-[14px] font-medium text-primary">All →</Link></div>
+            <div className="flex items-baseline justify-between"><h2 className="text-[clamp(20px,2vw,26px)]">Official notices</h2><Link href="/media/announcements" className="text-[14px] font-medium text-primary">All →</Link></div>
             <ul className="mt-5 border-t border-ink">
               {notices.map((n) => (
                 <li key={n.id} className="border-b border-rule-strong">
@@ -70,7 +70,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
             </ul>
           </div>
           <div>
-            <div className="flex items-baseline justify-between"><h2 className="text-[26px]">Open tenders</h2><Link href="/media/tenders" className="text-[14px] font-medium text-primary">All →</Link></div>
+            <div className="flex items-baseline justify-between"><h2 className="text-[clamp(20px,2vw,26px)]">Open tenders</h2><Link href="/media/tenders" className="text-[14px] font-medium text-primary">All →</Link></div>
             <ul className="mt-5 border-t border-ink">
               {tenders.filter((t) => t.status === "open").map((t) => (
                 <li key={t.id} className="border-b border-rule-strong py-4">
