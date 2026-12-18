@@ -47,7 +47,7 @@ export async function Glance({ locale }: { locale: string }) {
   ];
 
   return (
-    <section aria-label={t("glanceEyebrow")} className="relative isolate overflow-hidden bg-primary-deep py-24 text-white lg:py-32">
+    <section aria-label={t("glanceEyebrow")} className="relative isolate overflow-hidden bg-primary-deep py-16 text-white lg:py-20">
       <svg aria-hidden className="absolute inset-0 -z-10 h-full w-full opacity-[0.09]" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
         {contours().map((d, i) => (
           <path key={i} d={d} fill="none" stroke="#9bd26c" strokeWidth="1" />
@@ -63,7 +63,7 @@ export async function Glance({ locale }: { locale: string }) {
           <p className="self-end text-[17px] leading-relaxed text-white/70 lg:col-span-5 lg:col-start-8">{t("glanceLead")}</p>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 border-t border-white/20 lg:mt-24 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 border-t border-white/20 lg:mt-14 lg:grid-cols-4">
           {figures.map((f, i) => (
             <FadeUp key={f.label} delay={i * 0.08} className={i % 2 === 1 ? "border-l border-white/15" : i === 2 ? "lg:border-l lg:border-white/15" : ""}>
               <div className={i % 2 === 1 || i === 2 ? "flex h-full flex-col py-8 pl-5 md:pl-8" : "flex h-full flex-col py-8 pr-5 md:pr-8"}>

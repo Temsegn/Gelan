@@ -19,7 +19,7 @@ export default async function MarketplacePage({ params }: { params: Promise<{ lo
           <ArrowLink href="/register?type=supplier">Register as a supplier</ArrowLink>
         </div>
       </PageHero>
-      <section className="container-gg py-14 lg:py-20">
+      <section className="container-gg py-14 lg:py-14">
         <Suspense>
           <MarketplaceDirectory extras={productExtras(locale)} />
         </Suspense>

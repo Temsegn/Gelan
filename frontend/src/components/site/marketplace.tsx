@@ -91,7 +91,7 @@ export function MarketplaceDirectory({ extras }: { extras: Record<string, Produc
       <div className="lg:col-span-9">
         <p className="border-b border-ink pb-3 text-[14px] text-muted" aria-live="polite"><span className="font-semibold text-ink tabular">{list.length}</span> products</p>
         {list.length === 0 ? (
-          <p className="py-16 text-center text-muted">No products match these filters.</p>
+          <p className="py-12 text-center text-muted">No products match these filters.</p>
         ) : (
           <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
             {list.map((p) => {
@@ -116,11 +116,11 @@ export function MarketplaceDirectory({ extras }: { extras: Record<string, Produc
 
 export function ProductDetail({ slug, extra }: { slug: string; extra?: ProductExtra }) {
   const db = useDB();
-  if (!db) return <div className="container-gg py-20"><Skeleton rows={10} /></div>;
+  if (!db) return <div className="container-gg py-14"><Skeleton rows={10} /></div>;
   const p = db.products.find((x) => x.slug === slug && x.status === "approved");
   if (!p)
     return (
-      <div className="container-gg py-24 text-center">
+      <div className="container-gg py-16 text-center">
         <h1 className="text-[clamp(26px,2.6vw,36px)]">Product not found</h1>
         <p className="mt-4 text-muted">It may be awaiting approval or has been withdrawn.</p>
         <Link href="/marketplace" className="mt-8 inline-block font-medium text-primary underline">Back to marketplace</Link>
@@ -136,7 +136,7 @@ export function ProductDetail({ slug, extra }: { slug: string; extra?: ProductEx
           </nav>
         </div>
       </section>
-      <div className="container-gg grid gap-14 py-14 lg:grid-cols-12 lg:gap-6 lg:py-20">
+      <div className="container-gg grid gap-10 py-14 lg:grid-cols-12 lg:gap-6 lg:py-14">
         <div className="lg:col-span-7 lg:pr-10">
           <Photo src={extra?.image?.src ?? `/images/product-${p.slug}.jpg`} alt={p.name} brief={extra?.image?.brief ?? `${p.name} product shot`} available={!!extra?.image?.available} ratio="4/3" />
           <div className="mt-2 grid grid-cols-3 gap-2">

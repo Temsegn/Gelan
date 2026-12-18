@@ -134,7 +134,7 @@ export function SectorsRail({ panels, t }: { panels: SectorPanel[]; t: SectorsRa
           </div>
         </div>
       ) : (
-        <div className="py-20 md:py-28">
+        <div className="py-14 md:py-16">
           <div className="container-gg">{intro}</div>
           <div ref={track} className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 md:gap-6 md:px-10" tabIndex={0} aria-label={t.title}>
             {cards}

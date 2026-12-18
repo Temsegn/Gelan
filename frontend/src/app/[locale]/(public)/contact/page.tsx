@@ -14,7 +14,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHero crumbs={[{ label: "Contact" }]} eyebrow="Contact" title="Contact Gelan Gura Industrial Park" lead="Reach the right department directly, visit the park office, or send a message using the form." />
-      <section className="container-gg grid gap-14 py-14 lg:grid-cols-12 lg:gap-6 lg:py-20">
+      <section className="container-gg grid gap-10 py-14 lg:grid-cols-12 lg:gap-6 lg:py-14">
         <div className="lg:col-span-5 lg:pr-12">
           <dl className="grid gap-6 border-t border-ink pt-6 text-[16px]">
             <div><dt className="eyebrow">Address</dt><dd className="mt-2">{loc(contact.address, locale)}<br /><span className="text-muted">{contact.poBox}</span></dd></div>
@@ -33,7 +33,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </section>
-      <section id="departments" className="scroll-mt-28 border-t border-rule bg-paper py-16 lg:py-20">
+      <section id="departments" className="scroll-mt-28 border-t border-rule bg-paper py-12 lg:py-14">
         <div className="container-gg">
           <h2 className="text-[clamp(23px,2.3vw,30px)]">Department contacts</h2>
           <table className="mt-8 w-full text-left text-[15px]">

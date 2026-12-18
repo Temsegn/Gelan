@@ -14,8 +14,9 @@ export function Logo({ light, compact, name }: { light?: boolean; compact?: bool
         className={cn(
           "grid shrink-0 place-items-center font-serif font-semibold transition-all duration-200",
           compact ? "size-9 text-[15px]" : "size-11 text-[17px]",
-          light ? "bg-white text-[#0f4a2a]" : "bg-primary text-white",
+          light ? "bg-white" : "bg-primary text-white",
         )}
+        style={light ? { color: "#0f4a2a" } : undefined}
       >
         GG
       </span>

@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localeMeta, routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { PageTranslator } from "@/components/shared/page-translator";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -47,7 +48,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       className={cn(inter.variable, manrope.variable, geistMono.variable, notoSansEthiopic.variable)}
     >
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          {locale !== "en" && <PageTranslator locale={locale} />}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

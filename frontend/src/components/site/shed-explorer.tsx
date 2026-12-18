@@ -88,7 +88,7 @@ export function ShedExplorer({ sheds, sectorNames }: { sheds: Shed[]; sectorName
       </div>
 
       {list.length === 0 ? (
-        <p className="py-16 text-center text-muted">No sheds match these filters.</p>
+        <p className="py-12 text-center text-muted">No sheds match these filters.</p>
       ) : view === "table" ? (
         <>
         {/* Phones: stacked rows instead of a wide table */}

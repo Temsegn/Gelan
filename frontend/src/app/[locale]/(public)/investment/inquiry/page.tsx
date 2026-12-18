@@ -15,7 +15,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ locale
         title="Tell us about your investment"
         lead="Four short steps. You will receive a reference number to track the response. Registered investors can also submit inquiries from the Investor Portal."
       />
-      <section className="container-gg py-14 lg:py-20">
+      <section className="container-gg py-14 lg:py-14">
         <div className="mx-auto max-w-[760px]">
           <InquiryForm />
         </div>

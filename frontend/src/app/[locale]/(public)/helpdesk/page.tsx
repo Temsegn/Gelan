@@ -18,7 +18,7 @@ export default async function HelpdeskPage({ params, searchParams }: { params: P
   return (
     <>
       <PageHero crumbs={[{ label: "Helpdesk" }]} eyebrow="Helpdesk" title="How can we help?" lead="Submit a support request, complaint or feedback, and track it with your reference number. Registered tenants and investors can also use their portal." />
-      <section className="container-gg grid gap-14 py-14 lg:grid-cols-12 lg:gap-6 lg:py-20">
+      <section className="container-gg grid gap-10 py-14 lg:grid-cols-12 lg:gap-6 lg:py-14">
         <div className="lg:col-span-7 lg:pr-12">
           <h2 className="text-[clamp(22px,2.2vw,28px)]">Submit a ticket</h2>
           <div className="mt-8">

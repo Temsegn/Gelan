@@ -55,7 +55,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
         </div>
       </section>
       <section className="section bg-paper">
-        <div className="container-gg grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="container-gg grid gap-12 lg:grid-cols-2 lg:gap-10">
           <div>
             <div className="flex items-baseline justify-between"><h2 className="text-[clamp(20px,2vw,26px)]">Official notices</h2><Link href="/media/announcements" className="text-[14px] font-medium text-primary">All →</Link></div>
             <ul className="mt-5 border-t border-ink">

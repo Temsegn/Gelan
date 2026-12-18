@@ -17,8 +17,8 @@ import { SectionMark } from "./section-mark";
 export async function ServicesGateway({ locale }: { locale: string }) {
   const t = await getTranslations("home");
   return (
-    <section className="bg-primary py-24 text-white lg:py-36">
-      <div className="container-gg grid gap-14 lg:grid-cols-12 lg:gap-6">
+    <section className="bg-primary py-16 text-white lg:py-24">
+      <div className="container-gg grid gap-10 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-4 lg:pr-10">
           <div className="lg:sticky lg:top-32">
             <SectionMark index="08" label={t("servicesEyebrow")} light />
@@ -73,7 +73,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
   const month = (d: string) => new Intl.DateTimeFormat(locale !== "en" && (locales as readonly string[]).includes(locale) ? locale : "en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d));
 
   return (
-    <section className="bg-white py-24 lg:py-36">
+    <section className="bg-white py-16 lg:py-24">
       <div className="container-gg">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -102,7 +102,7 @@ export async function NewsEditorial({ locale }: { locale: string }) {
           </Link>
         </FadeUp>
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-6">
           {/* Latest */}
           <div className="lg:col-span-5 lg:pr-8">
             <p className="survey text-subtle">{t("latest")}</p>
@@ -190,7 +190,7 @@ export async function LocationSection({ locale }: { locale: string }) {
   const corridor = [t("cor_addis"), t("cor_park"), t("cor_dukem"), t("cor_bishoftu"), t("cor_mojo"), t("cor_adama")];
 
   return (
-    <section className="bg-paper pt-24 lg:pt-36">
+    <section className="bg-paper pt-16 lg:pt-24">
       <div className="container-gg">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -201,7 +201,7 @@ export async function LocationSection({ locale }: { locale: string }) {
         </div>
 
         {/* Corridor diagram */}
-        <FadeUp className="mt-16">
+        <FadeUp className="mt-10">
           <p className="survey text-subtle">{t("corridorLabel")}</p>
           <ol className="no-scrollbar relative mt-6 flex min-w-0 items-start justify-between gap-6 overflow-x-auto pb-2">
             <span aria-hidden className="absolute left-0 right-0 top-[7px] h-px bg-ink" />
@@ -222,7 +222,7 @@ export async function LocationSection({ locale }: { locale: string }) {
         </FadeUp>
       </div>
 
-      <div className="mt-16 grid lg:grid-cols-12">
+      <div className="mt-10 grid lg:grid-cols-12">
         <div className="relative min-h-[420px] lg:col-span-7 lg:min-h-full">
           <ParkMap lat={contact.coordinates.lat} lng={contact.coordinates.lng} label={loc(contact.address, locale)} className="absolute inset-0" />
         </div>

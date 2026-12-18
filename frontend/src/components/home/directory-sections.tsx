@@ -21,7 +21,7 @@ export async function TenantsSection({ locale }: { locale: string }) {
   const approved = tenants.filter((x) => x.approved);
 
   return (
-    <section className="bg-white py-24 lg:py-36">
+    <section className="bg-white py-16 lg:py-24">
       <div className="container-gg">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -35,7 +35,7 @@ export async function TenantsSection({ locale }: { locale: string }) {
             </Link>
           </div>
         </div>
-        <div className="mt-16">
+        <div className="mt-10">
           <TenantDirectory
             cols={{ company: t("col_company"), activity: t("col_activity"), sector: t("col_sector"), shed: t("col_shed"), since: t("col_since") }}
             rows={approved.map((x) => ({
@@ -60,7 +60,7 @@ export async function MarketSection({ locale }: { locale: string }) {
   const t = await getTranslations("home");
 
   return (
-    <section className="bg-ink py-24 text-white lg:py-36">
+    <section className="bg-ink py-16 text-white lg:py-24">
       <div className="container-gg">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -84,7 +84,7 @@ export async function MarketSection({ locale }: { locale: string }) {
           </div>
         </div>
 
-        <div className="mt-16 lg:mt-20">
+        <div className="mt-10 lg:mt-12">
           <TradeDirectory
             rows={products.map((p) => {
               const maker = tenants.find((x) => x.id === p.tenantId);

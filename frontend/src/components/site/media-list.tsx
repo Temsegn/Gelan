@@ -60,7 +60,7 @@ export function MediaList({ entries, cmsType }: { entries: MediaEntry[]; cmsType
         <p className="ml-auto text-[14px] text-muted"><span className="font-semibold text-ink tabular">{list.length}</span> items</p>
       </div>
       {list.length === 0 ? (
-        <p className="py-16 text-center text-muted">No items match.</p>
+        <p className="py-12 text-center text-muted">No items match.</p>
       ) : (
         <ul>
           {list.map((e) => (

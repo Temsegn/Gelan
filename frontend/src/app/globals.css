@@ -83,7 +83,7 @@
     max-width: 1320px;
   }
   .section {
-    @apply py-[72px] lg:py-[120px];
+    @apply py-[52px] lg:py-[84px];
   }
   .eyebrow {
     @apply text-[12px] font-semibold uppercase text-leaf;
@@ -376,25 +376,24 @@ html.lenis, html.lenis body { height: auto; }
     var(--app-bg);
 }
 .app-side {
-  --gg-ink: #f1f6f3;
-  --gg-ink-soft: rgb(226 238 231 / 0.74);
-  --gg-muted: rgb(226 238 231 / 0.56);
-  --gg-subtle: rgb(226 238 231 / 0.42);
-  --gg-paper: rgb(255 255 255 / 0.06);
-  --gg-rule: rgb(255 255 255 / 0.08);
-  --gg-rule-strong: rgb(255 255 255 / 0.14);
-  --gg-primary: #7ee2b0;
-  --gg-primary-tint: rgb(126 226 176 / 0.12);
-  --count-fg: #08241a;
+  --gg-ink: #ffffff;
+  --gg-ink-soft: rgb(255 255 255 / 0.9);
+  --gg-muted: rgb(255 255 255 / 0.78);
+  --gg-subtle: rgb(255 255 255 / 0.66);
+  --gg-paper: rgb(255 255 255 / 0.12);
+  --gg-rule: rgb(255 255 255 / 0.16);
+  --gg-rule-strong: rgb(255 255 255 / 0.24);
+  --gg-primary: #ffffff;
+  --gg-primary-tint: rgb(255 255 255 / 0.2);
+  --count-fg: #15803d;
   color: var(--gg-ink);
   background:
-    radial-gradient(420px 260px at 0% 0%, rgb(126 226 176 / 0.14), transparent 70%),
-    radial-gradient(360px 300px at 100% 100%, rgb(201 162 39 / 0.08), transparent 70%),
-    linear-gradient(180deg, #0f2a1f 0%, #0a1d15 100%);
-  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06);
+    radial-gradient(420px 260px at 0% 0%, rgb(255 255 255 / 0.14), transparent 70%),
+    linear-gradient(180deg, #22a55a 0%, #16893f 100%);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.12);
 }
 .app-side [aria-current="page"] {
-  box-shadow: inset 0 0 0 1px rgb(126 226 176 / 0.16), 0 6px 16px -10px rgb(126 226 176 / 0.5);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28), 0 6px 16px -10px rgb(0 0 0 / 0.35);
 }
 .app-side ::-webkit-scrollbar { width: 6px; }
 .app-side ::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.12); border-radius: 6px; }

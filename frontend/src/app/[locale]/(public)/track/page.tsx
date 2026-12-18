@@ -16,7 +16,7 @@ export default async function TrackPage({ params }: { params: Promise<{ locale: 
         title="Track an inquiry, application or ticket"
         lead="Enter the reference number you received and the email address you used. Registered users can see full details in their portal."
       />
-      <section className="container-gg py-14 lg:py-20">
+      <section className="container-gg py-14 lg:py-14">
         <Suspense>
           <TrackLookup />
         </Suspense>

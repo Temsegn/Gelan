@@ -45,7 +45,7 @@ export function ContentPageView({ path, page, locale }: { path: string; page: Co
           </>
         }
       >
-        <div className="space-y-16">
+        <div className="space-y-12">
           {page.blocks.map((b, i) => (
             <Reveal key={i}>
               <BlockView block={b} locale={locale} />

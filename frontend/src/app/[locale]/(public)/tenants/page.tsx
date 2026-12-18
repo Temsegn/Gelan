@@ -30,7 +30,7 @@ export default async function TenantsPage({ params }: { params: Promise<{ locale
           <ArrowLink href="/register?type=tenant">Register your company</ArrowLink>
         </div>
       </PageHero>
-      <section className="container-gg py-14 lg:py-20">
+      <section className="container-gg py-14 lg:py-14">
         <DirectoryFilter entries={entries} groups={sectors.map((s) => [s.slug, loc(s.name, locale)])} groupLabel="Sector" placeholder="Search companies or products" />
       </section>
     </>

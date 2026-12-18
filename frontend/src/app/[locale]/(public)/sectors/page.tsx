@@ -17,7 +17,7 @@ export default async function SectorsPage({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHero crumbs={[{ label: "Sectors" }]} eyebrow="Sectors" title="Industries the park is built for" lead="The park prioritises manufacturing that uses its infrastructure well and adds value, employment and exports. Each sector page sets out activities, facilities and requirements." />
-      <section className="container-gg py-16 lg:py-20">
+      <section className="container-gg py-12 lg:py-14">
         <Link href={`/sectors/${lead.slug}`} className="group grid gap-8 border-b border-rule pb-14 lg:grid-cols-12 lg:gap-6">
           <div className="img-frame lg:col-span-7">
             <Photo src={lead.image.src} alt={loc(lead.image.alt, locale)} brief={lead.image.brief} available={photoAvailable(lead.image.src)} ratio="16/9" />

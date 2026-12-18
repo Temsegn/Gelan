@@ -51,7 +51,7 @@ export function sectionLinks(href: string, locale: string) {
 /** 8-column main + sticky 4-column rail. */
 export function WithRail({ children, rail }: { children: React.ReactNode; rail: React.ReactNode }) {
   return (
-    <div className="container-gg grid gap-14 py-16 lg:grid-cols-12 lg:gap-6 lg:py-20">
+    <div className="container-gg grid gap-10 py-12 lg:grid-cols-12 lg:gap-6 lg:py-14">
       <div className="min-w-0 lg:col-span-8 lg:pr-12">{children}</div>
       <aside className="lg:col-span-4">
         <div className="space-y-8 lg:sticky lg:top-28">{rail}</div>

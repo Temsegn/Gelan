@@ -21,7 +21,7 @@ export default async function InfrastructurePage({ params }: { params: Promise<{
           <ArrowLink href="/infrastructure/gallery">Photo gallery</ArrowLink>
         </div>
       </PageHero>
-      <section className="container-gg py-16 lg:py-20">
+      <section className="container-gg py-12 lg:py-14">
         <ul className="border-t border-ink">
           {infrastructure.map((it, i) => (
             <li key={it.slug} className="border-b border-rule">

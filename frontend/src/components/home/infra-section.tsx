@@ -24,7 +24,7 @@ export async function InfraSection({ locale }: { locale: string }) {
   });
 
   return (
-    <section className="bg-white py-24 lg:py-36">
+    <section className="bg-white py-16 lg:py-24">
       <div className="container-gg">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -34,7 +34,7 @@ export async function InfraSection({ locale }: { locale: string }) {
           <p className="self-end text-[17px] leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-9">{t("infraLead")}</p>
         </div>
 
-        <div className="mt-14 lg:mt-20">
+        <div className="mt-14 lg:mt-12">
           <InfraExplorer
             layers={layers}
             sheds={sheds.map((s) => ({ code: s.code, status: s.status, areaSqm: s.areaSqm, heightM: s.heightM }))}

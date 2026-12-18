@@ -51,7 +51,7 @@ export async function Footer() {
     <footer className="relative overflow-hidden bg-[#071f13] text-white/70">
       {/* Closing invitation */}
       <div className="border-b border-white/10">
-        <div className="container-gg grid gap-8 py-16 md:py-20 lg:grid-cols-12 lg:items-end">
+        <div className="container-gg grid gap-8 py-12 md:py-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="survey text-accent">{t("ctaKicker")}</p>
             <p className="display-lg mt-5 text-[clamp(26px,2.8vw,40px)] text-white">{t("ctaTitle")}</p>
@@ -67,7 +67,7 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="container-gg grid gap-14 py-16 lg:grid-cols-12 lg:py-20">
+      <div className="container-gg grid gap-10 py-12 lg:grid-cols-12 lg:py-14">
         <div className="lg:col-span-4">
           <Logo name={m("siteName")} light />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed">{t("statement")}</p>

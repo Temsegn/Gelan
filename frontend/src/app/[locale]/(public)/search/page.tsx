@@ -52,7 +52,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
             ))}
           </div>
         )}
-        {q && hits.length === 0 && <p className="py-16 text-center text-muted">No results. Try a different word, such as “shed”, “power” or “leather”.</p>}
+        {q && hits.length === 0 && <p className="py-12 text-center text-muted">No results. Try a different word, such as “shed”, “power” or “leather”.</p>}
         <ul className="max-w-[880px]">
           {hits.map((h) => (
             <li key={h.type + h.href + h.title} className="border-b border-rule">

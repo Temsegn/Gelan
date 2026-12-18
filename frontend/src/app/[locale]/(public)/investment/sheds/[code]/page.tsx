@@ -68,7 +68,7 @@ export default async function ShedPage({ params }: Props) {
           <Photo src={imgs[2]} alt="Loading area" brief="Loading dock and apron" available={photoAvailable(imgs[2])} ratio="4/3" />
         </div>
 
-        <section className="mt-16">
+        <section className="mt-10">
           <h2 className="text-[clamp(22px,2.2vw,28px)]">Overview</h2>
           <div className="prose-cms mt-5">
             <p>

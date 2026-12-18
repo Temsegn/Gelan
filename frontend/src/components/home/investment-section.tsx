@@ -68,7 +68,7 @@ export async function InvestmentSection() {
   ];
 
   return (
-    <section className="bg-paper py-24 lg:py-36">
+    <section className="bg-paper py-16 lg:py-24">
       <div className="container-gg">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -77,7 +77,7 @@ export async function InvestmentSection() {
           </div>
           <p className="self-end text-[17px] leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-9">{t("investLead")}</p>
         </div>
-        <div className="mt-16 lg:mt-24">
+        <div className="mt-10 lg:mt-14">
           <InvestStory steps={steps} ofLabel={t("of")} />
         </div>
       </div>

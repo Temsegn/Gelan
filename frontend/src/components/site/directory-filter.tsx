@@ -42,7 +42,7 @@ export function DirectoryFilter({ entries, groups, groupLabel, placeholder }: { 
         <p className="ml-auto text-[14px] text-muted" aria-live="polite"><span className="font-semibold text-ink tabular">{list.length}</span> results</p>
       </div>
       {list.length === 0 ? (
-        <p className="py-16 text-center text-muted">Nothing matches your search.</p>
+        <p className="py-12 text-center text-muted">Nothing matches your search.</p>
       ) : (
         <ul>
           {list.map((e) => (

@@ -25,7 +25,7 @@ export default async function ShedsPage({ params }: { params: Promise<{ locale: 
           <ArrowLink href="/infrastructure/layout">See them on the park layout</ArrowLink>
         </div>
       </PageHero>
-      <section className="container-gg py-14 lg:py-20">
+      <section className="container-gg py-14 lg:py-14">
         <ShedExplorer sheds={sheds} sectorNames={Object.fromEntries(sectors.map((s) => [s.slug, loc(s.name, locale)]))} />
       </section>
     </>

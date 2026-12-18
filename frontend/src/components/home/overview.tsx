@@ -17,7 +17,7 @@ export async function Overview() {
   const inset = "/images/shed-interior-gg.jpg";
 
   return (
-    <section id="overview" className="relative scroll-mt-24 bg-white py-20 lg:py-28">
+    <section id="overview" className="relative scroll-mt-24 bg-white py-14 lg:py-20">
       <div className="container-gg">
         <SectionMark index="01" label={t("overviewEyebrow")} />
 
@@ -25,7 +25,7 @@ export async function Overview() {
           {t("overviewStatement")}
         </p>
 
-        <div className="mt-20 grid gap-14 lg:mt-28 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-6">
           {/* Layered photography */}
           <div className="relative lg:col-span-7 lg:pr-10">
             <Parallax className="aspect-[4/3]" distance={50}>
