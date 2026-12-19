@@ -24,7 +24,7 @@ export default function Page() {
 
   return (
     <div>
-      <PageHeader title="Company profile" description="This profile appears in the public Tenant Directory. Changes are reviewed by Tenant Services before publication." />
+      <PageHeader title="Company profile" description="This profile appears in the public Company Directory. Changes are reviewed by Resident Company Services before publication." />
       {open && (
         <div role="status" className="mb-6 flex items-center justify-between gap-4 border-l-2 border-warning bg-warning/5 px-5 py-4 text-[14px]">
           <span>
@@ -56,7 +56,7 @@ export default function Page() {
               });
             }}
           >
-            <Field label="Company name" htmlFor="c-n" hint="Contact Tenant Services to change the legal name">
+            <Field label="Company name" htmlFor="c-n" hint="Contact Resident Company Services to change the legal name">
               <Input id="c-n" value={tenant?.name ?? ""} disabled />
             </Field>
             <Field label="Industrial sector" htmlFor="c-s">

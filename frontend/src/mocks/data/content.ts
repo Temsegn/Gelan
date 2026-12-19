@@ -46,7 +46,7 @@ export const infrastructure: InfrastructureItem[] = [
   {
     slug: "telecom",
     name: { en: "Telecommunications and Internet", am: "ቴሌኮሙኒኬሽን እና ኢንተርኔት" },
-    summary: { en: "Fibre connectivity available to tenant facilities." },
+    summary: { en: "Fibre connectivity available to resident company facilities." },
     specs: [{ label: { en: "Backbone" }, value: "Fibre optic", verified: false }],
     image: { src: "/images/infra-telecom.jpg", alt: { en: "Telecom" }, brief: "Fibre / telecom installation" },
   },
@@ -70,9 +70,9 @@ export const infrastructure: InfrastructureItem[] = [
   {
     slug: "common-facilities",
     name: { en: "Common Facilities", am: "የጋራ ተቋማት" },
-    summary: { en: "Administration building, one-stop service centre, clinic and amenities." },
-    specs: [{ label: { en: "One-stop centre" }, value: "On site", verified: false }],
-    image: { src: "/images/infra-common.jpg", alt: { en: "Administration building" }, brief: "Administration / one-stop service building" },
+    summary: { en: "Administration building, Business Services Centre, clinic and amenities." },
+    specs: [{ label: { en: "Business Services Centre" }, value: "On site", verified: false }],
+    image: { src: "/images/infra-common.jpg", alt: { en: "Administration building" }, brief: "Administration / Business Services Centre building" },
   },
 ];
 
@@ -100,11 +100,11 @@ export const products: Product[] = [
 export const news: NewsItem[] = [
   { id: "n-1", slug: "phase-two-design-review", kind: "news", category: "Development", date: "2026-12-08", title: { en: "Design review begins for Phase II expansion", am: "ለምዕራፍ 2 ማስፋፊያ የዲዛይን ግምገማ ተጀመረ" }, excerpt: { en: "Park administration has started the technical design review for the next development phase, covering additional sheds and serviced land.", am: "የፓርኩ አስተዳደር ለቀጣዩ የልማት ምዕራፍ የቴክኒክ ዲዛይን ግምገማ ጀምሯል።" }, body: { en: "Park administration has started the technical design review for the next development phase, covering additional sheds and serviced land. For further information, contact the Communications and Media office of the park." }, image: { src: "/images/news-phase2-gg.jpg", alt: { en: "Site plan review" }, brief: "Engineers reviewing site plans on site" } },
   { id: "n-2", slug: "investor-delegation-visit", kind: "news", category: "Investment", date: "2026-11-27", title: { en: "Investor delegation tours available factory sheds" }, excerpt: { en: "A delegation of manufacturers visited the park to assess available sheds and utilities." }, body: { en: "A delegation of manufacturers visited the park to assess available sheds and utilities. For further information, contact the Communications and Media office of the park." } },
-  { id: "n-3", slug: "tenant-export-milestone", kind: "news", category: "Tenants", date: "2026-11-14", title: { en: "Tenant leather manufacturer completes first export shipment" }, excerpt: { en: "Blue Nile Leather Works has shipped its first consignment of leather bags and small leather goods to buyers abroad, produced entirely in the park." }, body: { en: "Blue Nile Leather Works has shipped its first consignment of leather bags and small leather goods to buyers abroad, produced entirely in the park. For further information, contact the Communications and Media office of the park." } },
-  { id: "n-4", slug: "digital-services-launch", kind: "press", category: "Press", date: "2026-11-02", title: { en: "Park launches digital services for investors and tenants" }, excerpt: { en: "Investors and tenants can now submit applications and service requests online." }, body: { en: "Investors and tenants can now submit applications and service requests online. For further information, contact the Communications and Media office of the park." } },
-  { id: "a-1", slug: "scheduled-power-maintenance", kind: "announcement", category: "Utilities", date: "2026-12-12", title: { en: "Scheduled power maintenance — North Zone, 20 December", am: "የታቀደ የኃይል ጥገና — ሰሜን ዞን፣ ታኅሣሥ 11" }, excerpt: { en: "Supply interruption 08:00–12:00. Tenants are advised to plan accordingly." }, body: { en: "Supply interruption 08:00–12:00. Tenants are advised to plan accordingly. Tenants and investors may contact the park administration for any clarification." } },
-  { id: "a-2", slug: "tenant-meeting-q1", kind: "announcement", category: "Tenants", date: "2026-12-05", title: { en: "Quarterly tenant coordination meeting" }, excerpt: { en: "All tenant representatives are invited to the quarterly coordination meeting." }, body: { en: "All tenant representatives are invited to the quarterly coordination meeting. Tenants and investors may contact the park administration for any clarification." } },
-  { id: "a-3", slug: "shed-allocation-round", kind: "announcement", category: "Investment", date: "2026-11-30", title: { en: "Call for applications: factory shed allocation" }, excerpt: { en: "Applications are open for available Phase I sheds." }, body: { en: "Applications are open for available Phase I sheds. Tenants and investors may contact the park administration for any clarification." } },
+  { id: "n-3", slug: "tenant-export-milestone", kind: "news", category: "Resident companies", date: "2026-11-14", title: { en: "Resident leather manufacturer completes first export shipment" }, excerpt: { en: "Blue Nile Leather Works has shipped its first consignment of leather bags and small leather goods to buyers abroad, produced entirely in the park." }, body: { en: "Blue Nile Leather Works has shipped its first consignment of leather bags and small leather goods to buyers abroad, produced entirely in the park. For further information, contact the Communications and Media office of the park." } },
+  { id: "n-4", slug: "digital-services-launch", kind: "press", category: "Press", date: "2026-11-02", title: { en: "Park launches digital services for investors and resident companies" }, excerpt: { en: "Investors and resident companies can now submit applications and service requests online." }, body: { en: "Investors and resident companies can now submit applications and service requests online. For further information, contact the Communications and Media office of the park." } },
+  { id: "a-1", slug: "scheduled-power-maintenance", kind: "announcement", category: "Utilities", date: "2026-12-12", title: { en: "Scheduled power maintenance — North Zone, 20 December", am: "የታቀደ የኃይል ጥገና — ሰሜን ዞን፣ ታኅሣሥ 11" }, excerpt: { en: "Supply interruption 08:00–12:00. Resident companies are advised to plan accordingly." }, body: { en: "Supply interruption 08:00–12:00. Resident companies are advised to plan accordingly. Resident companies and investors may contact the park administration for any clarification." } },
+  { id: "a-2", slug: "tenant-meeting-q1", kind: "announcement", category: "Resident companies", date: "2026-12-05", title: { en: "Quarterly resident company coordination meeting" }, excerpt: { en: "All resident company representatives are invited to the quarterly coordination meeting." }, body: { en: "All resident company representatives are invited to the quarterly coordination meeting. Resident companies and investors may contact the park administration for any clarification." } },
+  { id: "a-3", slug: "shed-allocation-round", kind: "announcement", category: "Investment", date: "2026-11-30", title: { en: "Call for applications: factory shed allocation" }, excerpt: { en: "Applications are open for available Phase I sheds." }, body: { en: "Applications are open for available Phase I sheds. Resident companies and investors may contact the park administration for any clarification." } },
   { id: "e-1", slug: "investment-forum-2027", kind: "event", category: "Events", date: "2026-12-01", eventDate: "2027-02-18", location: "Addis Ababa", title: { en: "Industrial Investment Forum 2027" }, excerpt: { en: "A forum for investors and manufacturers on opportunities in the park." }, body: { en: "A forum for investors and manufacturers on opportunities in the park. Registration details are published on this website and through the Investment office." } },
 ];
 
@@ -117,13 +117,13 @@ export const tenders: Tender[] = [
 export const documents: DocumentFile[] = [
   { id: "d-1", title: { en: "Investment Guide 2026" }, category: "Investment", fileType: "PDF", sizeKb: 4200, published: "2026-09-01" },
   { id: "d-2", title: { en: "Shed Application Form" }, category: "Forms", fileType: "DOCX", sizeKb: 180, published: "2026-09-01" },
-  { id: "d-3", title: { en: "Tenant Guidelines" }, category: "Tenants", fileType: "PDF", sizeKb: 1250, published: "2026-08-15" },
-  { id: "d-4", title: { en: "Environmental Requirements for Tenants" }, category: "Regulations", fileType: "PDF", sizeKb: 960, published: "2026-07-10" },
+  { id: "d-3", title: { en: "Park Operating Guidelines" }, category: "Resident companies", fileType: "PDF", sizeKb: 1250, published: "2026-08-15" },
+  { id: "d-4", title: { en: "Environmental Requirements for Resident Companies" }, category: "Regulations", fileType: "PDF", sizeKb: 960, published: "2026-07-10" },
 ];
 
 export const faqs: Faq[] = [
   { id: "f-1", topic: "investment", q: { en: "Who can invest in the park?" }, a: { en: "Domestic and foreign investors in eligible manufacturing sectors may apply, subject to the park's eligibility criteria and applicable national investment law." } },
   { id: "f-2", topic: "investment", q: { en: "How do I apply for a factory shed?" }, a: { en: "Submit an investment inquiry online, register in the Investor Portal, then complete the application with the required documents. You can track progress using your reference number." } },
   { id: "f-3", topic: "investment", q: { en: "Which incentives are available?" }, a: { en: "Incentives are determined by national investment regulations. The investment office will confirm applicable incentives for your project." } },
-  { id: "f-4", topic: "tenants", q: { en: "How do tenants request maintenance or utility services?" }, a: { en: "Through the Company Portal. Each request receives a reference number and can be tracked until completion." } },
+  { id: "f-4", topic: "tenants", q: { en: "How do resident companies request maintenance or utility services?" }, a: { en: "Through the Company Portal. Each request receives a reference number and can be tracked until completion." } },
 ];

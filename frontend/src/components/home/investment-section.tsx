@@ -75,7 +75,6 @@ export async function InvestmentSection() {
             <SectionMark index="03" label={t("investEyebrow")} />
             <LineReveal as="h2" lines={[t("investHeadA"), t("investHeadB")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] text-primary" />
           </div>
-          <p className="self-end text-[17px] leading-relaxed text-ink-soft lg:col-span-4 lg:col-start-9">{t("investLead")}</p>
         </div>
         <div className="mt-10 lg:mt-14">
           <InvestStory steps={steps} ofLabel={t("of")} />

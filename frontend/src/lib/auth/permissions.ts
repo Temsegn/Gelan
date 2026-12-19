@@ -24,7 +24,7 @@ export const actions: { id: Action; label: string; short: string }[] = [
 export const moduleDefs: { id: Module; label: string; actions: Action[] }[] = [
   { id: "dashboard", label: "Management dashboard", actions: ["read", "export"] },
   { id: "investment", label: "Investment", actions: ["read", "create", "update", "delete", "approve", "export", "assign"] },
-  { id: "tenant-services", label: "Tenant services", actions: ["read", "create", "update", "delete", "approve", "export", "assign"] },
+  { id: "tenant-services", label: "Resident company services", actions: ["read", "create", "update", "delete", "approve", "export", "assign"] },
   { id: "infrastructure", label: "Infrastructure", actions: ["read", "create", "update", "export"] },
   { id: "helpdesk", label: "Helpdesk", actions: ["read", "create", "update", "delete", "export", "assign"] },
   { id: "marketplace", label: "Marketplace", actions: ["read", "update", "approve", "export"] },
@@ -71,12 +71,12 @@ export const defaultPerms: Record<Role, Perm[]> = {
 
 /**
  * Data scope. "department" roles only see records owned by their department,
- * even inside a module they can open (e.g. an infrastructure officer in Tenant services
+ * even inside a module they can open (e.g. an infrastructure officer in Resident company services
  * sees utility and maintenance requests, not complaints).
  */
 export const roleScope: Partial<Record<Role, string>> = {
   "investment-officer": "Investment",
-  "tenant-officer": "Tenant Services",
+  "tenant-officer": "Resident Company Services",
   "infrastructure-officer": "Infrastructure",
   "support-officer": "Customer Service",
   "hr-officer": "Human Resources",

@@ -151,13 +151,13 @@ export const mainNav: NavItem[] = [
   },
   {
     id: "tenants",
-    label: L("Investors & Tenants", "ባለሀብቶች እና ተከራዮች"),
+    label: L("Investors & Resident Companies", "ባለሀብቶች እና የፓርኩ ኩባንያዎች"),
     href: "/services",
     groups: [
       {
         title: L("Investor Services", "የባለሀብቶች አገልግሎት"),
         links: [
-          { label: L("One-Stop Service", "የአንድ መስኮት አገልግሎት"), href: "/services" },
+          { label: L("Business Services Centre", "የንግድ አገልግሎት ማዕከል"), href: "/services" },
           { label: L("Business Registration Support", "የንግድ ምዝገባ ድጋፍ"), href: "/services/registration" },
           { label: L("Licensing and Permits", "ፈቃዶች"), href: "/services/licensing" },
           { label: L("Factory Allocation", "የሼድ ድልድል"), href: "/services/allocation" },
@@ -165,19 +165,19 @@ export const mainNav: NavItem[] = [
         ],
       },
       {
-        title: L("Tenant Services", "የተከራዮች አገልግሎት"),
+        title: L("Resident Company Services", "የፓርኩ ኩባንያዎች አገልግሎት"),
         links: [
           { label: L("Utility Connection Requests", "የአገልግሎት ግንኙነት"), href: "/services/utilities" },
           { label: L("Construction and Installation", "ግንባታ እና ተከላ"), href: "/services/construction" },
-          { label: L("Tenant Aftercare", "ድህረ-እንክብካቤ"), href: "/services/aftercare" },
-          { label: L("Tenant Registration", "የተከራይ ምዝገባ"), href: "/register?type=tenant" },
-          { label: L("Tenant Guidelines", "የተከራዮች መመሪያ"), href: "/tenants/guidelines" },
+          { label: L("Business Aftercare", "ድህረ-እንክብካቤ"), href: "/services/aftercare" },
+          { label: L("Resident Company Registration", "የፓርኩ ኩባንያ ምዝገባ"), href: "/register?type=tenant" },
+          { label: L("Park Operating Guidelines", "የፓርኩ የሥራ መመሪያዎች"), href: "/tenants/guidelines" },
         ],
       },
       {
         title: L("Directory and Support", "ማውጫ እና ድጋፍ"),
         links: [
-          { label: L("Tenant Directory", "የተከራዮች ማውጫ"), href: "/tenants" },
+          { label: L("Company Directory", "የኩባንያዎች ማውጫ"), href: "/tenants" },
           { label: L("Manufacturing Activities", "የማምረቻ ሥራዎች"), href: "/tenants/activities" },
           { label: L("Submit a Service Request", "የአገልግሎት ጥያቄ"), href: "/services/request" },
           { label: L("Customer Support and Complaints", "ድጋፍ እና ቅሬታ"), href: "/helpdesk" },

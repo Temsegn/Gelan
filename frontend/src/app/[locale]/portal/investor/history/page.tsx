@@ -16,7 +16,7 @@ export default function Page() {
     .sort((a, b) => b.h.at.localeCompare(a.h.at));
   return (
     <div>
-      <PageHeader title="Application history" description="Every status change across your inquiries and applications." />
+      <PageHeader title="Application history" />
       {events.length === 0 ? (
         <Empty title="No history yet" />
       ) : (

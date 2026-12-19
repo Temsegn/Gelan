@@ -5,16 +5,16 @@ import { PageHero } from "@/components/site/page-template";
 import { portals } from "@/mocks/data/park";
 import { loc } from "@/lib/utils";
 
-export const metadata = { title: "Investor and tenant services" };
+export const metadata = { title: "Investor and resident company services" };
 
 const services = [
-  ["Business registration support", "/services/registration", "Investors", "Company registration through the one-stop centre"],
-  ["Licensing and permits", "/services/licensing", "Investors · Tenants", "Investment, trade, construction, environmental and work permits"],
+  ["Business registration support", "/services/registration", "Investors", "Company registration through the Business Services Centre"],
+  ["Licensing and permits", "/services/licensing", "Investors · Resident companies", "Investment, trade, construction, environmental and work permits"],
   ["Factory allocation", "/services/allocation", "Investors", "Transparent allocation of sheds and serviced land"],
-  ["Utility connections", "/services/utilities", "Tenants", "New connections, capacity changes and meters"],
-  ["Construction and installation", "/services/construction", "Tenants", "Fit-out, machinery installation and inspections"],
+  ["Utility connections", "/services/utilities", "Resident companies", "New connections, capacity changes and meters"],
+  ["Construction and installation", "/services/construction", "Resident companies", "Fit-out, machinery installation and inspections"],
   ["Investment facilitation", "/services/facilitation", "Investors", "Site visits, information and agency coordination"],
-  ["Tenant aftercare", "/services/aftercare", "Tenants", "Account management, problem resolution and linkages"],
+  ["Business aftercare", "/services/aftercare", "Resident companies", "Account management, problem resolution and linkages"],
 ];
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,7 +22,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   return (
     <>
-      <PageHero crumbs={[{ label: "Services" }]} eyebrow="One-stop services" title="Investor and tenant services" lead="One point of contact for registration, licensing, allocation, utilities and aftercare. Most services can be requested and tracked online.">
+      <PageHero crumbs={[{ label: "Services" }]} eyebrow="Business Services Centre" title="Investor and resident company services" lead="One point of contact for registration, licensing, allocation, utilities and aftercare. Most services can be requested and tracked online.">
         <div className="btn-row mt-6">
           <Button asChild size="lg"><Link href="/services/request">Submit a service request <span aria-hidden className="arrow">→</span></Link></Button>
           <Button asChild variant="outline" size="lg"><Link href="/track">Track a request</Link></Button>

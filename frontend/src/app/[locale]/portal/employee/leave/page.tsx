@@ -46,7 +46,7 @@ export default function Page() {
 
   return (
     <div>
-      <PageHeader title="Leave requests" description="Request leave, see balances and follow approvals." />
+      <PageHeader title="Leave requests" />
       <div className="mb-8 grid grid-cols-3 gap-px border border-rule bg-rule">
         {Object.entries(leaveBalances).map(([k, b]) => (
           <div key={k} className="bg-white p-5">

@@ -12,7 +12,7 @@ export default function Page() {
   const rows = db.cases.filter((c) => c.ownerId === user.id && c.kind === "investment-inquiry");
   return (
     <div>
-      <PageHeader title="Investment inquiries" description="Questions to the investment office about space, sectors and procedures." actions={<BtnLink href="/portal/investor/inquiries/new">New inquiry</BtnLink>} />
+      <PageHeader title="Investment inquiries" actions={<BtnLink href="/portal/investor/inquiries/new">New inquiry</BtnLink>} />
       {rows.length ? <CaseTable cases={rows} viewer="owner" /> : <Empty title="No inquiries yet" action={<BtnLink href="/portal/investor/inquiries/new">Submit an inquiry</BtnLink>} />}
     </div>
   );

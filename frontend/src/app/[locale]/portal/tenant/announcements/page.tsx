@@ -5,8 +5,8 @@ import { fmtDate, PageHeader, TabBar } from "@/components/portal/ui";
 import { news } from "@/mocks/data/content";
 
 const tenantOnly = [
-  { id: "ta-1", date: "2026-12-14", category: "Tenants only", title: "Revised waste collection schedule from January", excerpt: "Collection moves to Monday, Wednesday and Friday mornings. Please place bins at designated points by 07:30." },
-  { id: "ta-2", date: "2026-12-03", category: "Tenants only", title: "Annual fire safety inspections — schedule", excerpt: "Inspections of all sheds will take place between 5 and 16 January. Your slot will be confirmed by email." },
+  { id: "ta-1", date: "2026-12-14", category: "Resident companies only", title: "Revised waste collection schedule from January", excerpt: "Collection moves to Monday, Wednesday and Friday mornings. Please place bins at designated points by 07:30." },
+  { id: "ta-2", date: "2026-12-03", category: "Resident companies only", title: "Annual fire safety inspections — schedule", excerpt: "Inspections of all sheds will take place between 5 and 16 January. Your slot will be confirmed by email." },
 ];
 
 export default function Page() {
@@ -15,8 +15,8 @@ export default function Page() {
   const list = (tab === "tenant" ? tenantOnly : tab === "public" ? pub : [...tenantOnly, ...pub]).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <div>
-      <PageHeader title="Tenant announcements" description="Operational notices from park administration." />
-      <TabBar active={tab} onChange={setTab} tabs={[{ id: "all", label: "All" }, { id: "tenant", label: "Tenants only" }, { id: "public", label: "Public notices" }]} />
+      <PageHeader title="Resident company announcements" />
+      <TabBar active={tab} onChange={setTab} tabs={[{ id: "all", label: "All" }, { id: "tenant", label: "Resident companies only" }, { id: "public", label: "Public notices" }]} />
       <ul className="divide-y divide-rule border-y border-rule bg-white">
         {list.map((n) => (
           <li key={n.id} className="grid gap-2 px-5 py-5 md:grid-cols-[160px_1fr]">

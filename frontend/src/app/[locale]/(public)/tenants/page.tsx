@@ -6,7 +6,7 @@ import { products, tenants } from "@/mocks/data/content";
 import { getSector, sectors } from "@/mocks/data/sectors";
 import { loc } from "@/lib/utils";
 
-export const metadata = { title: "Tenant directory" };
+export const metadata = { title: "Company directory" };
 
 export default async function TenantsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,10 +23,10 @@ export default async function TenantsPage({ params }: { params: Promise<{ locale
     }));
   return (
     <>
-      <PageHero crumbs={[{ label: "Tenants" }]} eyebrow="Tenants" title="Companies operating in the park" lead="Manufacturers in Gelan Gura, with their activities and products. Company names in this demo are fictional placeholders.">
+      <PageHero crumbs={[{ label: "Resident companies" }]} eyebrow="Resident companies" title="Companies operating in the park" lead="Manufacturers in Gelan Gura, with their activities and products. Company names in this demo are fictional placeholders.">
         <div className="mt-8 flex flex-wrap gap-8">
           <ArrowLink href="/tenants/activities">Manufacturing activities</ArrowLink>
-          <ArrowLink href="/tenants/guidelines">Tenant guidelines</ArrowLink>
+          <ArrowLink href="/tenants/guidelines">Park operating guidelines</ArrowLink>
           <ArrowLink href="/register?type=tenant">Register your company</ArrowLink>
         </div>
       </PageHero>

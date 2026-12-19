@@ -23,7 +23,7 @@ export default function Page() {
   const issues = utilityStatus.filter((u) => u.status !== "operational");
   return (
     <div>
-      <PageHeader title="Utility status" description="Service status of park infrastructure and the utility and maintenance work orders raised by tenants." />
+      <PageHeader title="Utility status" />
       <KpiGrid>
         <Kpi label="Services operational" value={`${utilityStatus.length - issues.length} / ${utilityStatus.length}`} />
         <Kpi label="Outages" value={issues.filter((i) => i.status === "outage").length} tone={issues.some((i) => i.status === "outage") ? "danger" : undefined} />

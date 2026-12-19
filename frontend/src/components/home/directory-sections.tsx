@@ -29,7 +29,6 @@ export async function TenantsSection({ locale }: { locale: string }) {
             <LineReveal as="h2" lines={[t("tenantsTitle")]} className="display-lg mt-8 text-[clamp(28px,3vw,44px)] text-primary" />
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
-            <p className="text-[17px] leading-relaxed text-ink-soft">{t("tenantsLead")}</p>
             <Link href="/tenants" className="arrow-nudge inline-flex items-center gap-2 self-start border-b border-ink pb-1 text-[15px] font-semibold hover:border-primary hover:text-primary">
               {t("tenantDirectory")} <span aria-hidden className="arrow">→</span>
             </Link>

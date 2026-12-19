@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const types = [
   { id: "investor", label: "Investor", desc: "Explore opportunities and apply for space" },
-  { id: "tenant", label: "Tenant", desc: "A company operating in the park" },
+  { id: "tenant", label: "Resident company", desc: "A company operating in the park" },
   { id: "supplier", label: "Manufacturer / Supplier", desc: "List products in the B2B marketplace" },
   { id: "buyer", label: "Buyer", desc: "Find products and contact manufacturers" },
 ] as const;
@@ -47,7 +47,7 @@ export function RegisterForm() {
         <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-success">Account created</p>
         <h1 className="mt-3 font-serif text-[32px] font-semibold">Verify your email address</h1>
         <p className="mt-3 text-[15px] text-muted">
-          We sent a verification link to <strong className="text-ink">{done}</strong>. {type === "tenant" ? "Tenant accounts are activated after the Tenant Services office confirms your lease." : "Follow the link to activate your account."}
+          We sent a verification link to <strong className="text-ink">{done}</strong>. {type === "tenant" ? "Resident company accounts are activated after the Resident Company Services office confirms your lease." : "Follow the link to activate your account."}
         </p>
         <Link href="/login" className="mt-8 inline-block text-[15px] font-medium text-primary underline underline-offset-2">Go to sign in →</Link>
       </div>

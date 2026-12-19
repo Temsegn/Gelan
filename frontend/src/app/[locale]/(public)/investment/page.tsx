@@ -28,7 +28,7 @@ export default async function InvestmentPage({ params }: { params: Promise<{ loc
   const avail = sheds.filter((s) => s.status === "available").length;
   return (
     <>
-      <PageHero crumbs={[{ label: "Invest" }]} eyebrow="Invest" title="Establish your manufacturing operation in Gelan Gura" lead="Serviced land, ready-built factory sheds and one-stop support on the Addis Ababa–Adama industrial corridor." image={{ src: "/images/aerial-gg.jpg", alt: "Addis Ababa", brief: "Aerial view of factory sheds and roads" }}>
+      <PageHero crumbs={[{ label: "Invest" }]} eyebrow="Invest" title="Establish your manufacturing operation in Gelan Gura" lead="Serviced land, ready-built factory sheds and dedicated investor support on the Addis Ababa–Adama industrial corridor." image={{ src: "/images/aerial-gg.jpg", alt: "Addis Ababa", brief: "Aerial view of factory sheds and roads" }}>
         <div className="btn-row mt-6">
           <Button asChild size="lg">
             <Link href="/investment/inquiry">Make an inquiry <span aria-hidden className="arrow">→</span></Link>

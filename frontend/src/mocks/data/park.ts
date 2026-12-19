@@ -72,8 +72,8 @@ export const advantages: Advantage[] = [
     id: "facilitation",
     title: { en: "Business facilitation", am: "የንግድ ማመቻቸት" },
     body: {
-      en: "A one-stop service for registration, licensing, allocation, utility connections and aftercare — from first inquiry to production.",
-      am: "ከመጀመሪያ ጥያቄ እስከ ምርት ድረስ ለምዝገባ፣ ፈቃድ፣ ድልድል፣ የአገልግሎት ግንኙነት እና ድህረ-እንክብካቤ የአንድ መስኮት አገልግሎት።",
+      en: "A single point of contact for registration, licensing, allocation, utility connections and aftercare — from first inquiry to production.",
+      am: "ከመጀመሪያ ጥያቄ እስከ ምርት ድረስ ለምዝገባ፣ ፈቃድ፣ ድልድል፣ የአገልግሎት ግንኙነት እና ድህረ-እንክብካቤ አንድ የመገኛ ነጥብ።",
     },
   },
 ];
@@ -112,7 +112,7 @@ export const portals: PortalLink[] = [
   {
     id: "helpdesk",
     name: { en: "Helpdesk", am: "የእገዛ ዴስክ" },
-    audience: { en: "Investors, tenants and the public", am: "ለሁሉም" },
+    audience: { en: "Investors, resident companies and the public", am: "ለሁሉም" },
     description: {
       en: "Submit an inquiry or complaint and follow it to resolution.",
       am: "ጥያቄ ወይም ቅሬታ ያስገቡ እና እስከ መፍትሄ ይከታተሉ።",
@@ -123,7 +123,7 @@ export const portals: PortalLink[] = [
 
 export const departments: Department[] = [
   { id: "investment", name: { en: "Investment Promotion & Facilitation", am: "የኢንቨስትመንት ማስተዋወቅ እና ማመቻቸት" }, email: "investment@gelangura.example", phone: "+251 11 000 0101" },
-  { id: "tenant", name: { en: "Tenant Services & Aftercare", am: "የተከራዮች አገልግሎት" }, email: "tenants@gelangura.example", phone: "+251 11 000 0102" },
+  { id: "tenant", name: { en: "Resident Company Services & Aftercare", am: "የፓርኩ ኩባንያዎች አገልግሎት" }, email: "tenants@gelangura.example", phone: "+251 11 000 0102" },
   { id: "infrastructure", name: { en: "Infrastructure & Utilities", am: "መሠረተ ልማት እና አገልግሎቶች" }, email: "utilities@gelangura.example", phone: "+251 11 000 0103" },
   { id: "communications", name: { en: "Communications & Media", am: "ኮሙኒኬሽን" }, email: "media@gelangura.example", phone: "+251 11 000 0104" },
 ];

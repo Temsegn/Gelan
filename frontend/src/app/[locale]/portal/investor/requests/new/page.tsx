@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/portal/ui";
 export default function Page() {
   return (
     <div>
-      <PageHeader back={{ href: "/portal/investor/requests", label: "Service requests" }} title="New service request" description="Request one-stop facilitation support from the park." />
+      <PageHeader back={{ href: "/portal/investor/requests", label: "Service requests" }} title="New service request" />
       <ServiceRequestForm allowed={["service-request", "complaint"]} />
     </div>
   );

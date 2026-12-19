@@ -18,7 +18,7 @@ export async function Footer() {
         ["About the Park", "/about"],
         ["Infrastructure", "/infrastructure"],
         ["Industrial Sectors", "/sectors"],
-        ["Tenant Directory", "/tenants"],
+        ["Company Directory", "/tenants"],
         ["News and Resources", "/media"],
       ],
     },

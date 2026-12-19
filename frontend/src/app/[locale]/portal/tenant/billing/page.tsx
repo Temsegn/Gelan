@@ -11,7 +11,7 @@ export default function Page() {
   const unpaid = invoices.filter((i) => i.status === "unpaid");
   return (
     <div>
-      <PageHeader title="Billing and payments" description="Invoices for lease, service charges and metered utilities." />
+      <PageHeader title="Billing and payments" />
       <p className="mb-6 border-l-2 border-info bg-info/5 px-5 py-3 text-[14px]">
         Shown for information. Online payment will be enabled only when integration with the park&apos;s finance system is approved.
       </p>

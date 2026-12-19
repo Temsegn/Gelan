@@ -23,7 +23,7 @@ export default function Page() {
   const officers = demoUsers.filter((u) => rows.some((r) => r.assigneeId === u.id)).map((u) => ({ name: u.name, value: rows.filter((r) => r.assigneeId === u.id && isClosed(r)).length }));
   return (
     <div>
-      <PageHeader back={{ href: "/admin/helpdesk", label: "Helpdesk" }} title="Service performance report" description="Volumes, resolution and SLA compliance for helpdesk tickets and complaints." />
+      <PageHeader back={{ href: "/admin/helpdesk", label: "Helpdesk" }} title="Service performance report" />
       <KpiGrid>
         <Kpi label="Tickets received" value={rows.length} />
         <Kpi label="Resolved" value={closed.length} tone="success" />

@@ -23,7 +23,7 @@ export const PERIODS = [
 ] as const;
 export type PeriodId = (typeof PERIODS)[number]["id"];
 
-export const DEPARTMENTS = ["All departments", "Investment", "Tenant Services", "Infrastructure", "Customer Service", "Marketplace", "Human Resources"];
+export const DEPARTMENTS = ["All departments", "Investment", "Resident Company Services", "Infrastructure", "Customer Service", "Marketplace", "Human Resources"];
 
 const DAY = 86400000;
 const fmtShort = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });

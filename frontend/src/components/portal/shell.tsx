@@ -619,7 +619,7 @@ function CommandPalette({ open, onOpenChange, portal, nav, user }: { open: boole
     if (portal === "admin") {
       const cases = db.cases.filter((c) => c.status !== "draft" && caseVisible(db, user.role, c));
       out.push(...cases.filter((c) => m(c.ref, c.title, c.ownerOrg, c.ownerName)).slice(0, 6).map((c) => ({ id: c.ref, group: "Records", label: c.title, hint: `${c.ref} · ${caseKinds[c.kind].label}`, href: caseHref(c, "staff") })));
-      if (canWith(db, user.role, "tenant-services")) out.push(...tenants.filter((t) => m(t.name, t.shedCode)).slice(0, 4).map((t) => ({ id: `t-${t.slug}`, group: "Tenants", label: t.name, hint: `Shed ${t.shedCode}`, href: `/admin/tenants?q=${encodeURIComponent(t.name)}` })));
+      if (canWith(db, user.role, "tenant-services")) out.push(...tenants.filter((t) => m(t.name, t.shedCode)).slice(0, 4).map((t) => ({ id: `t-${t.slug}`, group: "Resident companies", label: t.name, hint: `Shed ${t.shedCode}`, href: `/admin/tenants?q=${encodeURIComponent(t.name)}` })));
       if (canWith(db, user.role, "users")) out.push(...demoUsers.filter((u) => m(u.name, u.email, u.department)).slice(0, 4).map((u) => ({ id: `u-${u.id}`, group: "People", label: u.name, hint: roleLabels[u.role], href: `/admin/users?q=${encodeURIComponent(u.email)}` })));
       if (canWith(db, user.role, "cms")) out.push(...db.content.filter((c) => m(c.title)).slice(0, 4).map((c) => ({ id: `c-${c.id}`, group: "Content", label: c.title, hint: c.type, href: `/admin/cms/${c.id}` })));
     } else {
@@ -677,7 +677,7 @@ function CommandPalette({ open, onOpenChange, portal, nav, user }: { open: boole
               aria-expanded
               aria-controls="cmd-list"
               aria-activedescendant={hits[idx] ? `cmd-${idx}` : undefined}
-              placeholder={portal === "admin" ? "Search pages, references, tenants, people…" : "Search pages and your records…"}
+              placeholder={portal === "admin" ? "Search pages, references, resident companies, people…" : "Search pages and your records…"}
               className="h-12 flex-1 bg-transparent text-[14.5px] outline-none placeholder:text-subtle"
             />
             <kbd className="rounded border border-rule px-1.5 text-[11px] text-subtle">Esc</kbd>

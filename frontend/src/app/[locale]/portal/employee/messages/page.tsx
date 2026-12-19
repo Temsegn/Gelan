@@ -14,7 +14,7 @@ export default function Page() {
   const ch = channels.find((c) => c.id === active)!;
   return (
     <div>
-      <PageHeader title="Staff messages" description="Internal channels for staff communication." />
+      <PageHeader title="Staff messages" />
       <div className="grid min-h-[520px] border border-rule bg-white md:grid-cols-[240px_1fr]">
         <ul className="border-b border-rule md:border-b-0 md:border-r">
           {channels.map((c) => (

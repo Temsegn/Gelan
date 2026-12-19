@@ -7,7 +7,7 @@ import { useDB } from "@/lib/db/store";
 
 const reports: { id: string; title: string; desc: string; kinds: CaseKind[] }[] = [
   { id: "investment", title: "Investment pipeline", desc: "Inquiries and applications by status, sector and country.", kinds: ["investment-inquiry", "investment-application"] },
-  { id: "tenant", title: "Tenant service requests", desc: "Volumes, resolution times and open items by department.", kinds: ["utility-request", "maintenance-request", "service-request"] },
+  { id: "tenant", title: "Resident company service requests", desc: "Volumes, resolution times and open items by department.", kinds: ["utility-request", "maintenance-request", "service-request"] },
   { id: "complaints", title: "Complaints & helpdesk", desc: "Complaints and tickets with SLA compliance.", kinds: ["complaint", "ticket"] },
   { id: "marketplace", title: "Marketplace activity", desc: "Buyer inquiries and connection requests.", kinds: ["product-inquiry", "connection"] },
   { id: "hr", title: "Leave summary", desc: "Leave requests by department and status.", kinds: ["leave"] },

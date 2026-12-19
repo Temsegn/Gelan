@@ -23,7 +23,7 @@ export default function Page() {
     <div>
       <PageHeader
         title="Helpdesk"
-        description="Inquiries and complaints from all channels, categorised and routed to departments."
+       
         actions={
           <>
             <div role="group" aria-label="View" className="flex border border-rule-strong text-[13px]">

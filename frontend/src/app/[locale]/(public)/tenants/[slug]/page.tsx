@@ -38,7 +38,7 @@ export default async function TenantPage({ params }: Props) {
 
   return (
     <>
-      <PageHero crumbs={[{ label: "Tenants", href: "/tenants" }, { label: t.name }]} eyebrow={loc(sector?.name, locale)} title={t.name} lead={loc(t.description, locale)} />
+      <PageHero crumbs={[{ label: "Resident companies", href: "/tenants" }, { label: t.name }]} eyebrow={loc(sector?.name, locale)} title={t.name} lead={loc(t.description, locale)} />
       <WithRail
         rail={
           <>
@@ -56,12 +56,12 @@ export default async function TenantPage({ params }: Props) {
           </>
         }
       >
-        <Photo src={img} alt={`${t.name} production`} brief={`${t.name}: production floor (supplied by tenant)`} available={photoAvailable(img)} ratio="16/9" />
+        <Photo src={img} alt={`${t.name} production`} brief={`${t.name}: production floor (supplied by resident company)`} available={photoAvailable(img)} ratio="16/9" />
         <section className="mt-12">
           <h2 className="text-[clamp(22px,2.2vw,28px)]">About the company</h2>
           <div className="prose-cms mt-5">
-            <p>{loc(t.description, locale)} The company operates from {t.shedCode ? `shed ${t.shedCode}` : "the park"} and has been a tenant since {t.since}.</p>
-            <p>Profile content is supplied and maintained by the company through the Company Portal and approved by Tenant Services before publication.</p>
+            <p>{loc(t.description, locale)} The company operates from {t.shedCode ? `shed ${t.shedCode}` : "the park"} and has been a resident company since {t.since}.</p>
+            <p>Profile content is supplied and maintained by the company through the Company Portal and approved by Resident Company Services before publication.</p>
           </div>
         </section>
         <section className="mt-12">

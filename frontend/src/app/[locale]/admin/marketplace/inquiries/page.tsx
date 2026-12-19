@@ -10,7 +10,7 @@ export default function Page() {
   if (!db) return <Skeleton />;
   return (
     <div>
-      <PageHeader title="Marketplace inquiries & connections" description="Oversight of buyer inquiries and business connection requests between companies." />
+      <PageHeader title="Marketplace inquiries & connections" />
       <CaseTable cases={db.cases.filter((c) => marketplaceKinds.includes(c.kind))} viewer="staff" showOwner showKind exportName="marketplace-inquiries" />
     </div>
   );

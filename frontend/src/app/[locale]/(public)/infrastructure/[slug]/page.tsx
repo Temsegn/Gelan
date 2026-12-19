@@ -18,14 +18,14 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const detail: Record<string, string[]> = {
-  power: ["Power is supplied from the national grid through the park's substation and distributed on a medium-voltage network to each shed and plot.", "Tenants request new connections or capacity changes through the Company Portal. Planned maintenance is announced in advance."],
-  water: ["Industrial and domestic water is supplied through a treated water network with on-site storage.", "Consumption is metered per tenant."],
+  power: ["Power is supplied from the national grid through the park's substation and distributed on a medium-voltage network to each shed and plot.", "Resident companies request new connections or capacity changes through the Company Portal. Planned maintenance is announced in advance."],
+  water: ["Industrial and domestic water is supplied through a treated water network with on-site storage.", "Consumption is metered per resident company."],
   roads: ["Internal roads are asphalt and designed for heavy goods vehicles, with turning space at each shed.", "The park connects to the national road network toward Addis Ababa and the Djibouti corridor."],
-  wastewater: ["A central effluent treatment plant receives wastewater from tenants. Tenants with high-strength effluent may be required to pre-treat on site.", "Discharge standards follow national environmental regulations."],
-  telecom: ["Fibre connectivity is available to tenant facilities through licensed operators."],
+  wastewater: ["A central effluent treatment plant receives wastewater from resident companies. Resident companies with high-strength effluent may be required to pre-treat on site.", "Discharge standards follow national environmental regulations."],
+  telecom: ["Fibre connectivity is available to resident company facilities through licensed operators."],
   buildings: ["Sheds are single-storey steel-frame buildings with concrete floors, loading doors and office space, delivered ready for fit-out."],
   security: ["The park is fenced, with controlled gates and security patrols. Fire hydrants are provided across the internal road network."],
-  "common-facilities": ["The administration building houses the park management and the one-stop service centre, where investors and tenants access government services."],
+  "common-facilities": ["The administration building houses the park management and the Business Services Centre, where investors and resident companies access government services."],
 };
 
 export default async function InfraDetail({ params }: Props) {
@@ -45,7 +45,7 @@ export default async function InfraDetail({ params }: Props) {
         rail={
           <>
             {section && <RailNav title={section.title} links={section.links} current={`/infrastructure/${slug}`} />}
-            <RailCta title="Tenant service request" body="Tenants can request connections, capacity changes and maintenance online." href="/portal/tenant/requests/new" label="Submit a request" />
+            <RailCta title="Resident company service request" body="Resident companies can request connections, capacity changes and maintenance online." href="/portal/tenant/requests/new" label="Submit a request" />
           </>
         }
       >

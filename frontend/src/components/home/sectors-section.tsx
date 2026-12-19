@@ -36,7 +36,6 @@ export async function SectorsSection({ locale }: { locale: string }) {
       t={{
         mark: t("sectorsEyebrow"),
         title: t("sectorsTitle"),
-        lead: t("sectorsLead"),
         hint: t("sectorsHint"),
         explore: t("sectorsExplore"),
         priority: t("sectorsPriority"),

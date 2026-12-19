@@ -15,7 +15,7 @@ export default function Page() {
   const submitted = all.filter((c) => c.status !== "draft");
   return (
     <div>
-      <PageHeader title="Investment applications" description="Formal applications for factory sheds or land, with status tracking and document requests." actions={<BtnLink href="/portal/investor/applications/new">Start application</BtnLink>} />
+      <PageHeader title="Investment applications" actions={<BtnLink href="/portal/investor/applications/new">Start application</BtnLink>} />
       {drafts.length > 0 && (
         <Panel title="Drafts" className="mb-6">
           <ul className="divide-y divide-rule">

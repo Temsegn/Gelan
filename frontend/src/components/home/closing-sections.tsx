@@ -23,7 +23,6 @@ export async function ServicesGateway({ locale }: { locale: string }) {
           <div className="lg:sticky lg:top-32">
             <SectionMark index="08" label={t("servicesEyebrow")} light />
             <LineReveal as="h2" lines={[t("servicesTitle")]} className="display-lg mt-8 text-[clamp(26px,2.8vw,40px)] !text-white" />
-            <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-white/70">{t("servicesLead")}</p>
           </div>
         </div>
         <ul className="border-t border-white/30 lg:col-span-8">

@@ -21,7 +21,7 @@ function Inner() {
   const open = rows.filter((c) => !isClosed(c));
   return (
     <div>
-      <PageHeader title={kind === "profile-update" ? "Tenant profile approvals" : kind === "investment-inquiry" ? "Investment inquiries" : kind === "investment-application" ? "Investment applications" : "Investment queue"} description="Review inquiries and applications, request documents, evaluate and allocate facilities." />
+      <PageHeader title={kind === "profile-update" ? "Resident company profile approvals" : kind === "investment-inquiry" ? "Investment inquiries" : kind === "investment-application" ? "Investment applications" : "Investment queue"} />
       <KpiGrid>
         <Kpi label="Open" value={open.length} />
         <Kpi label="Unassigned" value={open.filter((c) => !c.assigneeId).length} tone={open.some((c) => !c.assigneeId) ? "warning" : undefined} />

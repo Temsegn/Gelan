@@ -18,7 +18,7 @@ export function NotificationsPage() {
   const list = db.notifications.filter((n) => n.userId === user.id && (filter === "all" || !n.read));
   return (
     <div>
-      <PageHeader title="Notifications" description="Status changes, messages and notices related to your account." actions={<Btn variant="outline" onClick={() => markNotificationsRead(user.id)}>Mark all as read</Btn>} />
+      <PageHeader title="Notifications" actions={<Btn variant="outline" onClick={() => markNotificationsRead(user.id)}>Mark all as read</Btn>} />
       <div className="mb-4 flex gap-2 text-[13px]">
         {(["all", "unread"] as const).map((f) => (
           <button key={f} type="button" onClick={() => setFilter(f)} className={cn("h-8 border px-3 capitalize", filter === f ? "border-ink bg-ink text-white" : "border-rule-strong")}>

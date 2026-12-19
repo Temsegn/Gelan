@@ -18,7 +18,7 @@ const roleSummary: Partial<Record<Role, string>> = {
   "content-editor": "Creates and updates website content. Cannot publish.",
   "content-approver": "Reviews and approves content for publication.",
   "investment-officer": "Handles investment inquiries, applications and shed allocation.",
-  "tenant-officer": "Handles tenant operations, service requests and profile approvals.",
+  "tenant-officer": "Handles resident company operations, service requests and profile approvals.",
   "infrastructure-officer": "Operates utilities and works on utility and maintenance requests.",
   "support-officer": "Manages helpdesk tickets and complaints.",
   "hr-officer": "Manages leave approvals and employee records.",
@@ -184,7 +184,7 @@ export default function Page() {
               {(
                 [
                   ["Registered Investor", "Investor Portal — own inquiries, applications, requests and messages only"],
-                  ["Registered Tenant", "Company Portal — own company, facility, requests and billing"],
+                  ["Registered Resident Company", "Company Portal — own company, facility, requests and billing"],
                   ["Manufacturer / Supplier", "B2B Marketplace — own products, received inquiries and connections"],
                   ["Public website visitor", "Public pages, inquiry and helpdesk forms, tracking by reference and email"],
                 ] as const

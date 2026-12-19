@@ -167,12 +167,12 @@ const adminGroups: SideGroup[] = [
     ],
   },
   {
-    title: "Tenant services",
+    title: "Resident company services",
     icon: Building2,
     links: [
       { label: "Service requests", href: "/admin/tenant-services", badge: "tenant-q", module: "tenant-services" },
       { label: "Profile approvals", href: "/admin/tenant-services?kind=profile-update", badge: "profile-q", module: "tenant-services" },
-      { label: "Tenants", href: "/admin/tenants", module: "tenant-services" },
+      { label: "Resident companies", href: "/admin/tenants", module: "tenant-services" },
     ],
   },
   { title: "Infrastructure", icon: Zap, links: [{ label: "Utility status", href: "/admin/infrastructure", badge: "infra-alerts", module: "infrastructure" }] },

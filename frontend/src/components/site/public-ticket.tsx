@@ -7,7 +7,7 @@ import type { CaseKind, Priority } from "@/lib/cases";
 import { FileDrop } from "@/components/portal/ui";
 import { cn } from "@/lib/utils";
 
-const categories = ["General inquiry", "Website or portal issue", "Account and login", "Investment information", "Tenant services", "Media and press", "Other"];
+const categories = ["General inquiry", "Website or portal issue", "Account and login", "Investment information", "Resident company services", "Media and press", "Other"];
 
 /** Public helpdesk ticket / complaint / feedback — creates a case staff see in /admin/helpdesk. */
 export function PublicTicketForm({ defaultKind = "ticket" }: { defaultKind?: "ticket" | "complaint" }) {

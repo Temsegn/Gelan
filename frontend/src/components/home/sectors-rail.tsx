@@ -20,7 +20,6 @@ export interface SectorPanel {
 export interface SectorsRailStrings {
   mark: string;
   title: string;
-  lead: string;
   hint: string;
   explore: string;
   priority: string;
@@ -77,7 +76,6 @@ export function SectorsRail({ panels, t }: { panels: SectorPanel[]; t: SectorsRa
           {t.mark}
         </p>
         <h2 className="display-lg mt-8 text-[clamp(26px,2.8vw,40px)] !text-white">{t.title}</h2>
-        <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed text-white/70">{t.lead}</p>
       </div>
       <div className="mt-10 flex items-center justify-between gap-6">
         <span className="survey text-white/50">{t.hint}</span>

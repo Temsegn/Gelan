@@ -90,13 +90,13 @@ export const caseKinds: Record<CaseKind, KindConfig> = {
   },
   "utility-request": { label: "Utility service request", prefix: "UT", statuses: ["submitted", "assigned", "in-progress", "resolved", "closed"], closed: ["resolved", "closed"], department: "Infrastructure", slaHours: 72 },
   "maintenance-request": { label: "Maintenance request", prefix: "MR", statuses: ["submitted", "assigned", "in-progress", "resolved", "closed"], closed: ["resolved", "closed"], department: "Infrastructure", slaHours: 48 },
-  "service-request": { label: "Service request", prefix: "SR", statuses: ["submitted", "assigned", "in-progress", "resolved", "closed"], closed: ["resolved", "closed"], department: "Tenant Services", slaHours: 120 },
+  "service-request": { label: "Service request", prefix: "SR", statuses: ["submitted", "assigned", "in-progress", "resolved", "closed"], closed: ["resolved", "closed"], department: "Resident Company Services", slaHours: 120 },
   complaint: { label: "Complaint", prefix: "CMP", statuses: ["received", "investigating", "resolved", "closed"], closed: ["resolved", "closed"], department: "Customer Service", slaHours: 120 },
   ticket: { label: "Helpdesk ticket", prefix: "TKT", statuses: ["open", "assigned", "in-progress", "awaiting-customer", "resolved", "closed"], closed: ["resolved", "closed"], department: "Customer Service", slaHours: 48 },
   leave: { label: "Leave request", prefix: "LV", statuses: ["pending", "approved", "rejected", "cancelled"], closed: ["approved", "rejected", "cancelled"], department: "Human Resources", slaHours: 72 },
   "product-inquiry": { label: "Product inquiry", prefix: "PIQ", statuses: ["new", "replied", "closed"], closed: ["replied", "closed"], department: "Marketplace", slaHours: 72 },
   connection: { label: "Business connection request", prefix: "CON", statuses: ["pending", "accepted", "declined"], closed: ["accepted", "declined"], department: "Marketplace", slaHours: 120 },
-  "profile-update": { label: "Profile update", prefix: "PRF", statuses: ["pending", "approved", "rejected"], closed: ["approved", "rejected"], department: "Tenant Services", slaHours: 72 },
+  "profile-update": { label: "Profile update", prefix: "PRF", statuses: ["pending", "approved", "rejected"], closed: ["approved", "rejected"], department: "Resident Company Services", slaHours: 72 },
 };
 
 const toneMap: Record<string, Tone> = {

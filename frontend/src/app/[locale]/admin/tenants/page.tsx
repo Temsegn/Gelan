@@ -26,9 +26,9 @@ function Inner() {
   const jobs = (t: Tenant) => employmentByTenant.find((e) => e.company === t.name)?.employees ?? 0;
   return (
     <div>
-      <PageHeader title="Tenants" description="Companies operating in the park, their facilities and open requests." />
+      <PageHeader title="Resident companies" />
       <KpiGrid cols={3}>
-        <Kpi label="Registered tenants" value={tenants.length} />
+        <Kpi label="Registered resident companies" value={tenants.length} />
         <Kpi label="With open requests" value={tenants.filter((t) => openFor(t) > 0).length} />
         <Kpi label="Employment" value={employmentByTenant.reduce((s, e) => s + e.employees, 0).toLocaleString()} />
       </KpiGrid>
@@ -78,7 +78,7 @@ function Inner() {
             <section className="-mx-6">
               <h3 className="px-6 text-[13.5px] font-semibold">Requests</h3>
               <div className="mt-2 border-y border-rule">
-                <QueueList cases={casesFor(sel)} showKind empty="No requests from this tenant." />
+                <QueueList cases={casesFor(sel)} showKind empty="No requests from this resident company." />
               </div>
             </section>
           </div>

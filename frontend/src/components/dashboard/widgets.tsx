@@ -314,7 +314,7 @@ export function OccupancyUnits({ occ }: { occ: { operational: number; occupied: 
 
 export const SERIES_ORDER = ["#1F7A55", "#C8891C", "#2F6FB0", "#C2562E", "#7A5BB5", "#2A9D8F"];
 
-export function Breakdown({ data, unit = "tenants" }: { data: { name: string; value: number }[]; unit?: string }) {
+export function Breakdown({ data, unit = "resident companies" }: { data: { name: string; value: number }[]; unit?: string }) {
   const total = data.reduce((s, d) => s + d.value, 0);
   const reduce = useReducedMotion();
   return (

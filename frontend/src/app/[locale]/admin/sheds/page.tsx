@@ -26,7 +26,7 @@ export default function Page() {
   const tenantOf = (s: Shed) => tenants.find((t) => t.shedCode === s.code);
   return (
     <div>
-      <PageHeader title="Factory sheds" description="Allocation status of every shed in the register." />
+      <PageHeader title="Factory sheds" />
       <KpiGrid>
         <Kpi label="Operational sheds" value={operational} sub={`${count("under-construction")} under construction`} />
         <Kpi label="Occupied" value={count("occupied")} sub={`${Math.round((count("occupied") / operational) * 100)}% occupancy`} />
@@ -54,7 +54,7 @@ export default function Page() {
           exportName="sheds"
           canExport={canWith(db, me.role, "investment", "export")}
           onRowClick={setSel}
-          searchPlaceholder="Search shed or tenant"
+          searchPlaceholder="Search shed or resident company"
           columns={[
             { key: "c", header: "Shed", cell: (s) => <span className="num font-medium">{s.code}</span>, value: (s) => s.code, sortable: true },
             { key: "z", header: "Zone", cell: (s) => `${s.zone} · Phase ${s.phase}`, value: (s) => s.zone, sortable: true },
@@ -62,7 +62,7 @@ export default function Page() {
             { key: "pl", header: "Plot m²", align: "right", hidden: true, cell: (s) => s.plotSqm.toLocaleString(), value: (s) => s.plotSqm, sortable: true },
             { key: "p", header: "Power kVA", align: "right", cell: (s) => s.powerKva, value: (s) => s.powerKva, sortable: true },
             { key: "s", header: "Status", cell: (s) => <StatusChip tone={tone[s.status]}>{statusLabel(s.status)}</StatusChip>, value: (s) => s.status },
-            { key: "t", header: "Tenant", cell: (s) => tenantOf(s)?.name ?? <span className="text-subtle">—</span>, value: (s) => tenantOf(s)?.name ?? "" },
+            { key: "t", header: "Resident company", cell: (s) => tenantOf(s)?.name ?? <span className="text-subtle">—</span>, value: (s) => tenantOf(s)?.name ?? "" },
           ]}
           filters={[
             { key: "s", label: "Status", options: ["available", "reserved", "occupied", "under-construction"], match: (s, v) => s.status === v },
@@ -87,7 +87,7 @@ export default function Page() {
           <DL
             items={[
               { label: "Status", value: <StatusChip tone={tone[sel.status]}>{statusLabel(sel.status)}</StatusChip> },
-              { label: "Tenant", value: tenantOf(sel)?.name },
+              { label: "Resident company", value: tenantOf(sel)?.name },
               { label: "Floor area", value: `${sel.areaSqm.toLocaleString()} m²` },
               { label: "Plot", value: `${sel.plotSqm.toLocaleString()} m²` },
               { label: "Clear height", value: `${sel.heightM} m` },

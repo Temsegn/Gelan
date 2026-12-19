@@ -10,7 +10,7 @@ import { caseHref, createCase } from "@/lib/db/store";
 const kinds: { value: CaseKind; label: string; categories: string[]; desc: string }[] = [
   { value: "utility-request", label: "Utility service request", categories: ["Power", "Water", "Telecom", "Wastewater"], desc: "New connections, capacity increases and meter issues" },
   { value: "maintenance-request", label: "Maintenance request", categories: ["Building", "Electrical", "Plumbing", "Roads & drainage", "Safety"], desc: "Repairs to sheds, common areas and infrastructure" },
-  { value: "service-request", label: "Facilitation / service request", categories: ["Business registration", "Licensing & permits", "Customs", "Work permits", "Access cards", "Construction & installation"], desc: "One-stop service support" },
+  { value: "service-request", label: "Facilitation / service request", categories: ["Business registration", "Licensing & permits", "Customs", "Work permits", "Access cards", "Construction & installation"], desc: "Business Services Centre support" },
   { value: "complaint", label: "Complaint", categories: ["Service quality", "Utilities", "Billing", "Security", "Other"], desc: "Formal complaint to the park administration" },
 ];
 

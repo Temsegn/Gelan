@@ -16,7 +16,7 @@ const fill: Record<ShedStatus, string> = {
 
 const facilities = [
   { id: "gate", label: "Main gate & security", x: 20, y: 268, w: 70, h: 44, href: "/infrastructure/security" },
-  { id: "admin", label: "Administration & one-stop centre", x: 110, y: 250, w: 120, h: 80, href: "/infrastructure/common-facilities" },
+  { id: "admin", label: "Administration & Business Services Centre", x: 110, y: 250, w: 120, h: 80, href: "/infrastructure/common-facilities" },
   { id: "sub", label: "Substation", x: 850, y: 40, w: 90, h: 70, href: "/infrastructure/power" },
   { id: "water", label: "Water reservoir", x: 850, y: 470, w: 90, h: 70, href: "/infrastructure/water" },
   { id: "etp", label: "Wastewater treatment", x: 850, y: 300, w: 90, h: 90, href: "/infrastructure/wastewater" },

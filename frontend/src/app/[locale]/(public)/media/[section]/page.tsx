@@ -12,8 +12,8 @@ import type { NewsKind } from "@/types";
 type Props = { params: Promise<{ locale: string; section: string }> };
 
 const lists: Record<string, { kind: NewsKind; title: string; lead: string; cms?: "news" | "announcement" | "event" }> = {
-  news: { kind: "news", title: "News", lead: "News about the park, investment and tenants.", cms: "news" },
-  announcements: { kind: "announcement", title: "Announcements and notices", lead: "Official notices for tenants, investors and the public.", cms: "announcement" },
+  news: { kind: "news", title: "News", lead: "News about the park, investment and resident companies.", cms: "news" },
+  announcements: { kind: "announcement", title: "Announcements and notices", lead: "Official notices for resident companies, investors and the public.", cms: "announcement" },
   press: { kind: "press", title: "Press releases", lead: "Official statements from park administration." },
   events: { kind: "event", title: "Events", lead: "Forums, visits and meetings organised by the park.", cms: "event" },
 };

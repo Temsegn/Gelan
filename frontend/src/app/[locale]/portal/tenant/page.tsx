@@ -23,7 +23,7 @@ export default function TenantOverview() {
 
   return (
     <div>
-      <PageHeader title={tenant?.name ?? user.org ?? "Tenant"} description={`Shed ${tenant?.shedCode ?? "—"} · Tenant since ${tenant?.since ?? "—"}`} actions={<BtnLink href="/portal/tenant/requests/new">New request</BtnLink>} />
+      <PageHeader title={tenant?.name ?? user.org ?? "Resident company"} description={`Shed ${tenant?.shedCode ?? "—"} · Resident since ${tenant?.since ?? "—"}`} actions={<BtnLink href="/portal/tenant/requests/new">New request</BtnLink>} />
       <KpiGrid>
         <Kpi label="Open requests" value={open.length} href="/portal/tenant/requests" />
         <Kpi label="In progress" value={open.filter((c) => c.status === "in-progress").length} />

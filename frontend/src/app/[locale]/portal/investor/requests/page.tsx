@@ -12,7 +12,7 @@ export default function Page() {
   const rows = db.cases.filter((c) => c.ownerId === user.id && !["investment-application", "investment-inquiry"].includes(c.kind));
   return (
     <div>
-      <PageHeader title="Service requests" description="Facilitation, licensing, registration and other one-stop services." actions={<BtnLink href="/portal/investor/requests/new">New request</BtnLink>} />
+      <PageHeader title="Service requests" actions={<BtnLink href="/portal/investor/requests/new">New request</BtnLink>} />
       {rows.length ? <CaseTable cases={rows} viewer="owner" showKind /> : <Empty title="No service requests" body="Request support with business registration, licensing, permits and more." action={<BtnLink href="/portal/investor/requests/new">New request</BtnLink>} />}
     </div>
   );

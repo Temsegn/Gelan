@@ -16,7 +16,7 @@ export default function Page() {
   const rows = tab === "open" ? mine.filter((c) => !isClosed(c)) : tab === "closed" ? mine.filter(isClosed) : mine;
   return (
     <div>
-      <PageHeader title="Service requests" description="Utility, maintenance, facilitation requests and complaints — tracked to resolution." actions={<BtnLink href="/portal/tenant/requests/new">New request</BtnLink>} />
+      <PageHeader title="Service requests" actions={<BtnLink href="/portal/tenant/requests/new">New request</BtnLink>} />
       <TabBar active={tab} onChange={setTab} tabs={[{ id: "open", label: "Open", count: mine.filter((c) => !isClosed(c)).length }, { id: "closed", label: "Resolved & closed", count: mine.filter(isClosed).length }, { id: "all", label: "All", count: mine.length }]} />
       <CaseTable cases={rows} viewer="owner" showKind exportName="my-requests" />
     </div>

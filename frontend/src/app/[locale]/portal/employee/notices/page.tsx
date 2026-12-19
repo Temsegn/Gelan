@@ -8,7 +8,7 @@ type N = (typeof adminNotices)[number];
 export default function Page() {
   return (
     <div>
-      <PageHeader title="Administrative notices" description="Formal circulars from the General Manager's office." />
+      <PageHeader title="Administrative notices" />
       <DataTable<N>
         rows={adminNotices}
         columns={[

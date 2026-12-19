@@ -17,7 +17,7 @@ export default function Page() {
   const sum = (rows: BillingRow[]) => rows.reduce((s, r) => s + r.amount, 0);
   return (
     <div>
-      <PageHeader title="Billing overview" description="Tenant invoices and receivables. Read-only until the ERP / finance integration is approved." />
+      <PageHeader title="Billing overview" description="Resident company invoices and receivables. Read-only until the ERP / finance integration is approved." />
       <KpiGrid cols={4}>
         <Kpi label="Outstanding" value={fmtETB(sum(out))} sub={`${out.length} unpaid invoices`} />
         <Kpi label="Overdue" value={overdue.length} sub={overdue.length ? fmtETB(sum(overdue)) : "None"} tone={overdue.length ? "danger" : undefined} />
@@ -30,11 +30,11 @@ export default function Page() {
           getRowId={(r) => r.id}
           exportName="receivables"
           canExport={canWith(db, me.role, "finance", "export")}
-          searchPlaceholder="Search invoice or tenant"
+          searchPlaceholder="Search invoice or resident company"
           dateRange={{ label: "Due", value: (r) => r.due }}
           columns={[
             { key: "r", header: "Invoice", cell: (r) => <span className="num">{r.ref}</span>, value: (r) => r.ref },
-            { key: "t", header: "Tenant", cell: (r) => r.tenant, value: (r) => r.tenant, sortable: true },
+            { key: "t", header: "Resident company", cell: (r) => r.tenant, value: (r) => r.tenant, sortable: true },
             { key: "p", header: "Period", cell: (r) => <span className="text-muted">{r.period}</span>, value: (r) => r.period },
             { key: "i", header: "Item", cell: (r) => r.item, value: (r) => r.item },
             { key: "a", header: "Amount", align: "right", cell: (r) => fmtETB(r.amount), value: (r) => r.amount, sortable: true },

@@ -16,7 +16,7 @@ export default function SupplierOverview() {
   const conns = received.filter((c) => c.kind === "connection");
   return (
     <div>
-      <PageHeader title={user.org ?? "Supplier"} description="B2B Marketplace — manage your catalogue and respond to buyers." actions={<BtnLink href="/portal/supplier/products/new">Add product</BtnLink>} />
+      <PageHeader title={user.org ?? "Supplier"} actions={<BtnLink href="/portal/supplier/products/new">Add product</BtnLink>} />
       <KpiGrid>
         <Kpi label="Published products" value={products.filter((p) => p.status === "approved").length} href="/portal/supplier/products" />
         <Kpi label="Awaiting approval" value={products.filter((p) => p.status === "pending").length} tone="warning" />

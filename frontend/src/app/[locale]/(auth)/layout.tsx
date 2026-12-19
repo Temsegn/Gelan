@@ -13,7 +13,7 @@ export default async function AuthLayout({ children, params }: { children: React
         </Link>
         <div>
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/60">Digital services</p>
-          <p className="mt-5 max-w-[22ch] font-serif text-[38px] font-semibold leading-tight">One account for investors, tenants, suppliers and staff.</p>
+          <p className="mt-5 max-w-[22ch] font-serif text-[38px] font-semibold leading-tight">One account for investors, resident companies, suppliers and staff.</p>
           <ul className="mt-10 space-y-3 border-t border-white/20 pt-8 text-[15px] text-white/80">
             <li>Investor Portal — inquiries, applications, tracking</li>
             <li>Company Portal — utilities, maintenance, billing</li>

@@ -14,7 +14,7 @@ export default function Page() {
   const tone = (s: string) => (s === "operational" ? "success" : s === "degraded" ? "warning" : "danger") as never;
   return (
     <div>
-      <PageHeader title="Factory and facility information" description="Specifications of your allocated facility and the status of shared utilities." actions={<BtnLink href="/portal/tenant/requests/new?kind=utility-request" variant="outline">Request utility change</BtnLink>} />
+      <PageHeader title="Factory and facility information" actions={<BtnLink href="/portal/tenant/requests/new?kind=utility-request" variant="outline">Request utility change</BtnLink>} />
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel title={`Shed ${shed.code}`}>
           <DL

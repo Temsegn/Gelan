@@ -48,7 +48,7 @@ const publicPeople = [
 const staffByDept: Record<string, string> = {
   Investment: "u-invest",
   Infrastructure: "u-infra",
-  "Tenant Services": "u-tenantoff",
+  "Resident Company Services": "u-tenantoff",
   "Customer Service": "u-support",
   "Human Resources": "u-hr",
   Marketplace: "u-tenantoff",
@@ -183,7 +183,7 @@ function seedCases(): CaseRecord[] {
   // Investor draft
   out.push(mk("investment-application", { title: "Horizon Agro — Phase II expansion (draft)", owner: investors[0], status: "draft", daysAgo: 2, category: sectorNames[0], fields: [["Sector", sectorNames[0]]] }));
 
-  // Tenant service requests
+  // Resident company service requests
   const reqStatuses = ["submitted", "assigned", "in-progress", "in-progress", "resolved", "closed"];
   const utilTitles = ["Additional 200 kVA power allocation", "Industrial water meter replacement", "Fibre internet connection", "Three-phase connection for new line"];
   const maintTitles = ["Roof leak above production bay", "Loading dock door not closing", "Drainage blockage at shed entrance", "Perimeter lighting failure", "Fire hydrant inspection"];
@@ -203,7 +203,7 @@ function seedCases(): CaseRecord[] {
           fields: [
             ["Company", tc.org],
             ["Shed", tc.shed],
-            ["Description", "Details provided by the tenant in the request form."],
+            ["Description", "Details provided by the resident company in the request form."],
           ],
           docs: k === 0 ? ["Photo-1.jpg"] : [],
           thread: tc.id === "u-tenant" && k === 0 ? [["customer", "The issue is affecting line 2. Please treat as urgent."], ["staff", "A technician has been assigned and will visit today at 14:00."]] : [],
@@ -342,12 +342,12 @@ function seedContent(): ContentItem[] {
     ["page", "About the Park", "published", 40, true],
     ["page", "Investment Procedures", "published", 33, true],
     ["page", "Investment Incentives", "in-review", 2, false],
-    ["page", "Tenant Guidelines", "published", 60, false],
+    ["page", "Park Operating Guidelines", "published", 60, false],
     ["page", "Privacy Notice", "draft", 1, false],
     ["news", "Design review begins for Phase II expansion", "published", 9, true],
     ["news", "Investor delegation tours available factory sheds", "published", 20, false],
-    ["news", "Tenant leather manufacturer completes first export shipment", "approved", 3, false],
-    ["news", "Park hosts quarterly tenant coordination meeting", "draft", 0, false],
+    ["news", "Resident leather manufacturer completes first export shipment", "approved", 3, false],
+    ["news", "Park hosts quarterly resident company coordination meeting", "draft", 0, false],
     ["announcement", "Scheduled power maintenance — North Zone", "published", 5, true],
     ["announcement", "Call for applications: factory shed allocation", "published", 17, false],
     ["announcement", "Holiday office hours — Genna", "in-review", 1, true],
@@ -434,8 +434,8 @@ export const employees = [
   { id: "e-2", name: "Eden Solomon", title: "Accountant", department: "Finance", email: "eden.s@gelangura.example", phone: "+251 11 000 0121", location: "Administration Building" },
   { id: "e-3", name: "Biniam Tesfay", title: "Electrical Technician", department: "Infrastructure", email: "biniam.t@gelangura.example", phone: "+251 11 000 0122", location: "Substation" },
   { id: "e-4", name: "Martha Lemma", title: "Records Officer", department: "Administration", email: "martha.l@gelangura.example", phone: "+251 11 000 0123", location: "Administration Building" },
-  { id: "e-5", name: "Ephrem Kassa", title: "Investment Officer", department: "Investment", email: "ephrem.k@gelangura.example", phone: "+251 11 000 0124", location: "One-Stop Centre" },
-  { id: "e-6", name: "Selamawit Abebe", title: "Receptionist", department: "Customer Service", email: "selamawit.a@gelangura.example", phone: "+251 11 000 0125", location: "One-Stop Centre" },
+  { id: "e-5", name: "Ephrem Kassa", title: "Investment Officer", department: "Investment", email: "ephrem.k@gelangura.example", phone: "+251 11 000 0124", location: "Business Services Centre" },
+  { id: "e-6", name: "Selamawit Abebe", title: "Receptionist", department: "Customer Service", email: "selamawit.a@gelangura.example", phone: "+251 11 000 0125", location: "Business Services Centre" },
 ];
 
 export const internalAnnouncements = [
@@ -471,7 +471,7 @@ export const staffChannels = [
     { by: "Meron Haile", at: ago(1, 3), body: "Horizon Agro will upload their financials next week." },
     { by: "Ephrem Kassa", at: ago(1, 1), body: "Noted. I will prepare the evaluation sheet." },
   ] },
-  { id: "ch-3", name: "Tenant services", messages: [{ by: "Abebe Kebede", at: ago(0, 5), body: "Roof leak at A-01 — Tigist's team is on site." }] },
+  { id: "ch-3", name: "Resident company services", messages: [{ by: "Abebe Kebede", at: ago(0, 5), body: "Roof leak at A-01 — Tigist's team is on site." }] },
 ];
 
 /* ---------------- Tenant billing & facility ---------------- */
@@ -531,7 +531,7 @@ export function buildSeed(): DemoDB {
   counter = 1000;
   const cases = seedCases();
   return {
-    version: 4,
+    version: 5,
     cases,
     products: seedProducts(),
     content: seedContent(),

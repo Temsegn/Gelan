@@ -109,7 +109,7 @@ function institutionalMetrics(d: Dash): Metric[] {
       ),
       href: "/admin/sheds",
     },
-    { label: "Registered tenants", icon: Building2, value: tenants.length, context: `${d.sectorDist.length} industrial sectors`, href: "/admin/tenants" },
+    { label: "Registered resident companies", icon: Building2, value: tenants.length, context: `${d.sectorDist.length} industrial sectors`, href: "/admin/tenants" },
     {
       label: "Open service requests",
       icon: Wrench,
@@ -138,7 +138,7 @@ function attentionFor(d: Dash, role: Role): Attention[] {
   if (docs && can("investment")) out.push({ tone: "warn", text: <><span className="num font-medium">{docs}</span> {docs === 1 ? "application is" : "applications are"} waiting on investor documents</>, href: "/admin/investment?kind=investment-application" });
   if (can("marketplace", "approve") && d.market.pending) out.push({ tone: "info", text: <><span className="num font-medium">{d.market.pending}</span> products awaiting approval</>, href: "/admin/marketplace", action: "Approve" });
   if (can("cms", "approve") && d.cms.review.length) out.push({ tone: "info", text: <><span className="num font-medium">{d.cms.review.length}</span> content items awaiting publication approval</>, href: "/admin/cms", action: "Review" });
-  if (can("tenant-services", "approve") && d.profileQ.length) out.push({ tone: "info", text: <><span className="num font-medium">{d.profileQ.length}</span> tenant profile changes awaiting approval</>, href: "/admin/tenant-services?kind=profile-update" });
+  if (can("tenant-services", "approve") && d.profileQ.length) out.push({ tone: "info", text: <><span className="num font-medium">{d.profileQ.length}</span> resident company profile changes awaiting approval</>, href: "/admin/tenant-services?kind=profile-update" });
   return out;
 }
 
@@ -158,7 +158,7 @@ function exportIndicators(d: Dash, period: PeriodId, dept: string, role: Role) {
     ["Sheds reserved", d.occupancy.reserved],
     ["Sheds available", d.occupancy.available],
     ["Occupancy rate %", d.occupancy.pct],
-    ["Registered tenants", tenants.length],
+    ["Registered resident companies", tenants.length],
     ["Service requests received", d.tenantReqs.length],
     ["Service requests open", open(d.tenantReqs).length],
     ["Complaints", d.complaints.length],
@@ -166,7 +166,7 @@ function exportIndicators(d: Dash, period: PeriodId, dept: string, role: Role) {
     ["Products awaiting approval", d.market.pending],
     ["Buyer inquiries", d.market.inquiries],
     ["Connection requests", d.market.connections],
-    ["Total employment (tenants)", d.employmentTotal],
+    ["Total employment (resident companies)", d.employmentTotal],
   ]);
 }
 
@@ -191,13 +191,13 @@ const OccupancyBlock = ({ d, className }: { d: Dash; className?: string }) => (
 );
 
 const SectorBlock = ({ d, className }: { d: Dash; className?: string }) => (
-  <Panel className={className} title="Industrial sector distribution" sub={`${tenants.length} registered tenants`}>
-    <Donut data={d.sectorDist} centerValue={tenants.length} centerLabel="tenants" />
+  <Panel className={className} title="Industrial sector distribution" sub={`${tenants.length} registered resident companies`}>
+    <Donut data={d.sectorDist} centerValue={tenants.length} centerLabel="resident companies" />
   </Panel>
 );
 
 const RequestsBlock = ({ d, className }: { d: Dash; className?: string }) => (
-  <ChartPanel className={className} title="Tenant service requests" sub={`By type · ${d.tenantReqs.length} total`} table={{ columns: ["Type", "Requests"], rows: d.reqByType.map((x) => [x.name, x.value]) }}>
+  <ChartPanel className={className} title="Resident company service requests" sub={`By type · ${d.tenantReqs.length} total`} table={{ columns: ["Type", "Requests"], rows: d.reqByType.map((x) => [x.name, x.value]) }}>
     <HBar data={d.reqByType} color={SERIES[0]} />
   </ChartPanel>
 );
@@ -265,7 +265,7 @@ const VisitorsBlock = ({ className }: { className?: string }) => (
 const EmploymentBlock = ({ d, role, className }: { d: Dash; role: Role; className?: string }) => (
   <section className={cn("min-w-0", className)}>
     <div className="mb-2 flex items-baseline justify-between">
-      <h3 className="text-[13.5px] font-semibold">Employment by tenant</h3>
+      <h3 className="text-[13.5px] font-semibold">Employment by resident company</h3>
       <p className="text-[12px] text-muted">
         Total <span className="num font-medium text-ink">{d.employmentTotal.toLocaleString()}</span>
       </p>
@@ -367,7 +367,7 @@ export function ExecutiveDashboard() {
   if (!d) return <Skeleton rows={10} />;
   const decisions = d.visible.filter((c) => c.kind === "investment-application" && ["evaluation", "approved"].includes(c.status));
   const metrics = institutionalMetrics(d).filter((m) => m.label !== "Registered investors");
-  metrics.splice(4, 0, { label: "Jobs created by tenants", icon: UserCheck, value: d.employmentTotal.toLocaleString(), context: `Across ${tenants.length} tenant companies` });
+  metrics.splice(4, 0, { label: "Jobs created by resident companies", icon: UserCheck, value: d.employmentTotal.toLocaleString(), context: `Across ${tenants.length} resident companies` });
   return (
     <div>
       <DashHeader greeting={user.name.split(" ")[0]} title="Management Dashboard" subtitle={`${roleLabels[user.role]} · Executive overview of the park.`} period={period} onPeriod={setPeriod} onExport={() => exportIndicators(d, period, "All departments", user.role)} canExport={canWith(d.db, user.role, "dashboard", "export")} />
@@ -429,12 +429,12 @@ export function ExecutiveDashboard() {
         </Panel>
 
         <SectionLabel>Employment</SectionLabel>
-        <ChartPanel className="xl:col-span-7" title="Employment by tenant" sub={`${d.employmentTotal.toLocaleString()} jobs`} table={{ columns: ["Company", "Sector", "Employees"], rows: d.employment.map((e) => [e.company, e.sector, e.employees]) }}>
+        <ChartPanel className="xl:col-span-7" title="Employment by resident company" sub={`${d.employmentTotal.toLocaleString()} jobs`} table={{ columns: ["Company", "Sector", "Employees"], rows: d.employment.map((e) => [e.company, e.sector, e.employees]) }}>
           <HBar data={[...d.employment].sort((a, b) => b.employees - a.employees).map((e) => ({ name: e.company, value: e.employees }))} color={SERIES[0]} />
         </ChartPanel>
         <Panel className="xl:col-span-5" title="Institutional reports" actions={<PanelLink href="/admin/reports">All reports</PanelLink>}>
           <ul className="divide-y divide-rule text-[13.5px]">
-            {["Quarterly investment performance", "Shed occupancy and allocation", "Tenant service levels", "Employment and industrial development"].map((r) => (
+            {["Quarterly investment performance", "Shed occupancy and allocation", "Resident company service levels", "Employment and industrial development"].map((r) => (
               <li key={r}>
                 <Link href="/admin/reports" className="flex items-center justify-between py-2.5 hover:text-primary">
                   <span className="flex items-center gap-2">
@@ -536,7 +536,7 @@ export function InvestmentDashboard() {
   );
 }
 
-/* ───────────── Tenant services officer ───────────── */
+/* ───────────── Resident company services officer ───────────── */
 
 export function TenantServicesDashboard() {
   const user = useSession();
@@ -549,7 +549,7 @@ export function TenantServicesDashboard() {
   const awaitingTenant = o.filter((c) => c.status === "awaiting-customer" || c.status === "documents-requested");
   return (
     <div>
-      <DashHeader greeting={user.name.split(" ")[0]} title="Tenant Services Dashboard" subtitle={`${roleLabels[user.role]} · Requests, approvals and tenant relations.`} period={period} onPeriod={setPeriod} deptLocked="Tenant Services" onDept={() => undefined} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Resident Company Services Dashboard" subtitle={`${roleLabels[user.role]} · Requests, approvals and resident company relations.`} period={period} onPeriod={setPeriod} deptLocked="Resident Company Services" onDept={() => undefined} />
       <KpiBand
         items={[
           { label: "Open service requests", icon: Wrench, value: o.length, context: `${d.tenantReqs.length} received in period`, href: "/admin/tenant-services" },
@@ -565,16 +565,16 @@ export function TenantServicesDashboard() {
           <QueueList cases={[...o].sort((a, b) => ["breached", "due-soon", "ok", "met"].indexOf(slaState(a)) - ["breached", "due-soon", "ok", "met"].indexOf(slaState(b)))} showKind limit={7} moreHref="/admin/tenant-services" />
         </Panel>
         <div className="space-y-4 xl:col-span-5">
-          <Panel title="Pending tenant approvals" bodyClass="p-0" actions={<PanelLink href="/admin/tenant-services?kind=profile-update">Approvals</PanelLink>}>
+          <Panel title="Pending resident company approvals" bodyClass="p-0" actions={<PanelLink href="/admin/tenant-services?kind=profile-update">Approvals</PanelLink>}>
             <QueueList cases={d.profileQ} empty="No profile changes awaiting approval." limit={4} />
           </Panel>
-          <Panel title="Waiting on tenants" sub="Requests paused for a tenant response" bodyClass="p-0">
-            <QueueList cases={awaitingTenant} empty="Nothing is waiting on a tenant." limit={4} />
+          <Panel title="Waiting on resident companies" sub="Requests paused for a resident company response" bodyClass="p-0">
+            <QueueList cases={awaitingTenant} empty="Nothing is waiting on a resident company." limit={4} />
           </Panel>
         </div>
         <RequestsBlock d={d} className="xl:col-span-5" />
         <ComplaintBlock d={d} className="xl:col-span-7" />
-        <Panel className="xl:col-span-7" title="Tenant directory" sub={`${tenants.length} registered tenants`} actions={<PanelLink href="/admin/tenants">Directory</PanelLink>} bodyClass="p-0">
+        <Panel className="xl:col-span-7" title="Company directory" sub={`${tenants.length} registered resident companies`} actions={<PanelLink href="/admin/tenants">Directory</PanelLink>} bodyClass="p-0">
           <table className="w-full text-[13px]">
             <thead>
               <tr className="border-b border-rule text-left text-[12px] text-muted">
@@ -768,7 +768,7 @@ export function FinanceDashboard() {
   const byTenant = Array.from(billingRows.filter((r) => r.status === "unpaid").reduce((m, r) => m.set(r.tenant, (m.get(r.tenant) ?? 0) + r.amount), new Map<string, number>())).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value);
   return (
     <div>
-      <DashHeader greeting={user.name.split(" ")[0]} title="Finance Dashboard" subtitle={`${roleLabels[user.role]} · Tenant billing and receivables.`} period={period} onPeriod={setPeriod} deptLocked="Finance" onDept={() => undefined} />
+      <DashHeader greeting={user.name.split(" ")[0]} title="Finance Dashboard" subtitle={`${roleLabels[user.role]} · Resident company billing and receivables.`} period={period} onPeriod={setPeriod} deptLocked="Finance" onDept={() => undefined} />
       <KpiBand
         items={[
           { label: "Outstanding receivables", icon: Wallet, value: fmtETB(d.finance.outstanding), context: `${d.finance.unpaid} unpaid invoices`, href: "/admin/finance" },
@@ -778,7 +778,7 @@ export function FinanceDashboard() {
         ]}
       />
       <div className="mt-4 grid gap-4 xl:grid-cols-12">
-        <ChartPanel className="xl:col-span-5" title="Outstanding by tenant" sub="ETB" table={{ columns: ["Tenant", "Outstanding (ETB)"], rows: byTenant.map((x) => [x.name, x.value]) }}>
+        <ChartPanel className="xl:col-span-5" title="Outstanding by resident company" sub="ETB" table={{ columns: ["Resident company", "Outstanding (ETB)"], rows: byTenant.map((x) => [x.name, x.value]) }}>
           <HBar data={byTenant} color={SERIES[0]} />
         </ChartPanel>
         <div className="min-w-0 xl:col-span-7">
@@ -787,12 +787,12 @@ export function FinanceDashboard() {
             getRowId={(r) => r.id}
             exportName="outstanding-invoices"
             canExport={canWith(d.db, user.role, "finance", "export")}
-            searchPlaceholder="Search invoice or tenant"
+            searchPlaceholder="Search invoice or resident company"
             pageSize={8}
             defaultSort={{ key: "d", dir: 1 }}
             columns={[
               { key: "r", header: "Invoice", cell: (r) => <span className="num">{r.ref}</span>, value: (r) => r.ref },
-              { key: "t", header: "Tenant", cell: (r) => r.tenant, value: (r) => r.tenant, sortable: true },
+              { key: "t", header: "Resident company", cell: (r) => r.tenant, value: (r) => r.tenant, sortable: true },
               { key: "a", header: "Amount", align: "right", cell: (r) => fmtETB(r.amount), value: (r) => r.amount, sortable: true },
               { key: "d", header: "Due", cell: (r) => <span className={cn(isOverdue(r, TODAY) && "font-medium text-danger")}>{fmtDate(r.due)}</span>, value: (r) => r.due, sortable: true },
             ]}

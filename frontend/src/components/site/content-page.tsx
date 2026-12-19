@@ -190,7 +190,7 @@ export function BlockView({ block: b, locale }: { block: Block; locale: string }
           <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
             {[
               ["Park overview", "/images/aerial-gg.jpg"],
-              ["Inside a tenant factory", "/images/sector-light-gg.jpg"],
+              ["Inside a resident company factory", "/images/sector-light-gg.jpg"],
               ["Investment procedures explained", "/images/park-estate-walk.jpg"],
               ["Infrastructure walk-through", "/images/infra-sheds-gg.jpg"],
             ].map(([t, src]) => (
@@ -270,7 +270,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 function OrgChart() {
   const units = [
     ["Investment Promotion & Facilitation", "Inquiries, applications, allocation"],
-    ["Tenant Services & Aftercare", "Service requests, complaints, relations"],
+    ["Resident Company Services & Aftercare", "Service requests, complaints, relations"],
     ["Infrastructure & Utilities", "Power, water, roads, wastewater, ICT"],
     ["Finance & Administration", "Finance, procurement, HR, legal"],
     ["Communications & Media", "Website, media, events"],
